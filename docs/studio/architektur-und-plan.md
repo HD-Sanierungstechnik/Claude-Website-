@@ -165,20 +165,17 @@ als viele mittelmäßige Funktionen bauen.
 
 ---
 
-## 6. Offene Entscheidungen (brauchen deine Antwort)
+## 6. Entscheidungen und offene Punkte
 
-1. **Wo läuft das Studio, und wer nutzt es?** (Lokal / eigener Server / erst lokal, dann Server;
-   nur du oder ein Team mit Login) → per Auswahlkarte gefragt.
-2. **API-Schlüssel:** Hast du einen Anthropic-API-Schlüssel (Claude) und einen Google-AI-Studio-Schlüssel
-   (Gemini / Nano Banana 3)? Beide werden nur in `.env` eingetragen, nie hier im Chat.
-3. **Wo sollen fertige Kundenseiten gehostet werden?** Beim Kunden vorhanden, bei dir zentral,
-   oder offen pro Projekt? (Für DSGVO empfehle ich Hosting in der EU.)
-4. **Kontaktformulare:** Sollen Anfragen per E-Mail ankommen (einfach), oder zusätzlich im Studio
-   gesammelt werden?
-5. **Bilder, wenn der Kunde keine hat:** Stockfoto-Dienste (z. B. Unsplash/Pexels-API) als Notlösung
-   erlauben, oder nur echte Kundenbilder + Bild-KI-Bearbeitung?
-6. **Video-KI:** Sollen auch Videos per KI erzeugt werden, oder nur hochgeladene Videos aufbereitet?
-   (Der Leitfaden deckt nur Bild-KI ab; für Video müsste ich einen Dienst erst prüfen.)
+1. **Wo läuft das Studio, und wer nutzt es?** Noch offen (Auswahlkarte). Empfehlung: erst lokal, später EU-Server.
+2. **API-Schlüssel:** Noch keine vorhanden. Benötigt werden ein Anthropic-Schlüssel (Claude) ab Phase 1
+   und ein Google-AI-Studio-Schlüssel (Gemini / Nano Banana 3) ab Phase 5. Phase 0 braucht keinen.
+3. **Hosting der Kundenseiten:** je nach Projekt. Das Studio exportiert deshalb eine fertige statische Seite,
+   die auf jedem Hosting läuft.
+4. **Kontaktformulare:** nur per E-Mail.
+5. **Stockfotos:** als Notlösung erlaubt (Bildsprache-Regeln gelten trotzdem).
+6. **Video-KI:** gewünscht. Ein passender Dienst wird vor Phase 5 per Recherche ausgewählt
+   (Qualität, Preis, Nutzungsrechte, Konsistenz mit den Bildern).
 7. **Pilotprojekt:** Kfz-Werkstatt Thomas Kern (Abenberg). Die heutige Seite ist eine AUTOFIT-Netzwerkseite
    ohne eigene Fotos. **Entschieden:** Die neue Seite ist eigenständig (ohne AUTOFIT-Logo und -Maskottchen).
    Echte Fotos und Videos liefert der Nutzer später; bis dahin werden Platzhalter klar als solche markiert.
