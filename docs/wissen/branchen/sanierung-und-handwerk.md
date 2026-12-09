@@ -1,6 +1,6 @@
 # Anwendung: Sanierung und Handwerk (HD Sanierungstechnik)
 
-Typ: Branchenwissen · Quellen: [Q1], [Q2], [Q3], [eigen]
+Typ: Branchenwissen · Quellen: [Q1], [Q2], [Q3], [Q4], [eigen]
 
 Sanierung lebt von **sichtbarer Veränderung** und **Vertrauen**. Daraus folgt:
 
@@ -14,7 +14,11 @@ Sanierung lebt von **sichtbarer Veränderung** und **Vertrauen**. Daraus folgt:
 - **Scroll-Film „Schaden verschwindet“** [Q3-Ableitung]: Ein Raum, in dem beim Scrollen die
   Feuchtigkeit zurückgeht, Flecken verschwinden und der Raum wieder hell wird. Am besten aus echtem
   Zeitraffer oder echten Vorher/Nachher-Fotos; KI-Version nur als gekennzeichnete Visualisierung.
-- **Ablauf als Sticky-Szene:** Anruf, Begutachtung, Trocknung/Sanierung, Übergabe. Nimmt die Angst vor dem Unbekannten.
+- **Typografische Leistungsliste** [Q4-Ableitung]: „Wasserschaden / Schimmel / Brandschaden /
+  Trocknung“ als große Wörter; dahinter erscheint je ein echtes Projektfoto. Klarer als ein Kartenraster.
+- **Dampf/Feuchtigkeit als Übergang** [Q4-Ableitung]: statt Wolken z. B. abziehende Feuchtigkeit oder
+  Trocknungsnebel als Übergang aus dem Hero.
+- **Ablauf als Sticky-Szene:** Anruf, Begutachtung, Trocknung/Sanierung, Übergabe. Nimmt die Angst vor dem Unbekannten. Kurz und menschlich formuliert („Anrufen. Wir schauen es uns an. Wir machen es wieder gut.“) [Q4-Ableitung].
 - **Ein Ziel:** Anfrage oder Anruf. Bei Notfällen (Wasserschaden) Notfall-Button immer sichtbar,
   Telefonnummer per Klick wählbar.
 - **Vertrauen vor Effekt:** Echte Teamfotos, Zertifikate, Versicherungspartner, echte Bewertungen, Einsatzgebiet.

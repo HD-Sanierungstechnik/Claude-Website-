@@ -3,7 +3,7 @@
 Zentrale, fortlaufend gepflegte Wissensbasis für alle Kundenprojekte (Websites, Werbung, Kurzvideos).
 Gespeist aus Transkripten und Lernmaterialien, **kritisch bewertet**, nicht blind übernommen.
 
-Letzte Aktualisierung: 9. Dezember 2026 · Quellen eingearbeitet: 3
+Letzte Aktualisierung: 9. Dezember 2026 · Quellen eingearbeitet: 4
 
 ---
 
@@ -36,6 +36,8 @@ Letzte Aktualisierung: 9. Dezember 2026 · Quellen eingearbeitet: 3
 | [scroll-animationen.md](techniken/scroll-animationen.md) | Scroll-getriebene Szenen, Einblendungen |
 | [scroll-video-und-bildsequenz.md](techniken/scroll-video-und-bildsequenz.md) | Hero-Film, der im Takt des Scrollens abläuft |
 | [mikrointeraktionen.md](techniken/mikrointeraktionen.md) | Hover, Buttons, Cursor-Effekte |
+| [layout-und-komposition.md](techniken/layout-und-komposition.md) | Rhythmus, editoriales Raster, typografische Listen, Footer |
+| [masken-und-texteffekte.md](techniken/masken-und-texteffekte.md) | Bild in Schrift, Formmasken, Text-Reveal, Szenenübergänge |
 | [interaktive-hero-und-3d.md](techniken/interaktive-hero-und-3d.md) | Konfiguratoren, 3D-Modelle, Alternativen |
 | [designsystem-farbe-typografie.md](techniken/designsystem-farbe-typografie.md) | Tokens, Farbwelt, Schrift, Abstände |
 | [bild-und-video.md](techniken/bild-und-video.md) | Bildkonsistenz, Bild-KI, Stock, Video |
@@ -70,6 +72,7 @@ Letzte Aktualisierung: 9. Dezember 2026 · Quellen eingearbeitet: 3
 | Q1 | [q01-ebenen-bild-ki.md](quellen/q01-ebenen-bild-ki.md) | Ebenen-Websites mit Bild-KI („Nano Banana 3“) |
 | Q2 | [q02-10000-euro-website.md](quellen/q02-10000-euro-website.md) | „10.000-$-Website“ ohne Code mit Claude Code |
 | Q3 | [q03-scroll-video-skill.md](quellen/q03-scroll-video-skill.md) | Scroll-Video-Websites mit Claude-Skill und Bild-/Video-KI |
+| Q4 | [q04-referenz-immobilien-find.md](quellen/q04-referenz-immobilien-find.md) | Referenzanalyse Immobilien-Website (Bildschirmaufnahme) |
 
 ---
 
@@ -88,7 +91,8 @@ Letzte Aktualisierung: 9. Dezember 2026 · Quellen eingearbeitet: 3
 
 ## Neue Quelle einarbeiten (Ablauf)
 
-1. Material vollständig lesen. Werbeteile markieren und ignorieren.
+1. Material vollständig lesen. Werbeteile markieren und ignorieren. Bei Videos ohne Transkript:
+   Standbilder ziehen und im Protokoll vermerken, dass nur Standbilder ausgewertet wurden.
 2. Quellenprotokoll `quellen/qNN-thema.md` anlegen: Kernaussagen, Bewertung, was übernommen
    und was verworfen wurde, wohin es eingearbeitet wurde.
 3. Erkenntnisse in die bestehenden Themen-Dateien einarbeiten. **Erst prüfen, ob es schon drinsteht**;
