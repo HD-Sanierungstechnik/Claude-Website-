@@ -13,7 +13,7 @@ import Pfeil from "./Pfeil.astro";
       <address>{WERKSTATT.name}<br />{WERKSTATT.strasse}<br />{WERKSTATT.plz} {WERKSTATT.ort}</address>
       <div class="links">
         <a class="pille" href={WERKSTATT.routeLink} target="_blank" rel="noopener">Route planen<span class="pfeil"><Pfeil /></span></a>
-        <a class="pille pille--rand" href={`mailto:${WERKSTATT.email}`}>E-Mail schreiben</a>
+        <a class="pille pille--rand" href={WERKSTATT.osmLink} target="_blank" rel="noopener">OpenStreetMap</a>
       </div>
     </div>
   </div>

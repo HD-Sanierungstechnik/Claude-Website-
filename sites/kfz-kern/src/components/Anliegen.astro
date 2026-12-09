@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import { ANLIEGEN } from "../data/werkstatt";
 import Titel from "./Titel.astro";
 import Pfeil from "./Pfeil.astro";
+import { anfrageLink } from "../data/seiten";
 import bild from "../assets/bilder/silhouette.jpg";
 ---
 <section class="anl hell" id="anliegen" aria-labelledby="anl-titel">
@@ -27,7 +28,7 @@ import bild from "../assets/bilder/silhouette.jpg";
             <div class="antwort">
               <p>{a.antwort}</p>
               <p class="leist">{a.leistungen.join(" · ")}</p>
-              <a class="pille" href="#anfrage" data-anliegen={a.id}>Genau das anfragen<span class="pfeil"><Pfeil /></span></a>
+              <a class="pille" href={anfrageLink(a.id)}>Genau das anfragen<span class="pfeil"><Pfeil /></span></a>
             </div>
           </details>
         </li>

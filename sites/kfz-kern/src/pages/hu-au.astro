@@ -1,0 +1,200 @@
+---
+// HU & AU: Planen. Einstieg als Wochenleiste, der Freitag füllt sich mit Bild. Dann der Prüftag als
+// waagerechte Bildfolge beim Scrollen, die Plakette zum Ablesen, was mitzubringen ist.
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Titel from "../components/Titel.astro";
+import Pfeil from "../components/Pfeil.astro";
+import { WERKSTATT } from "../data/werkstatt";
+import { anfrageLink } from "../data/seiten";
+import freitag from "../assets/bilder/halle-fenster.jpg";
+import s1 from "../assets/bilder/werkzeug-lampe.jpg";
+import s2 from "../assets/bilder/halle-weit.jpg";
+import s3 from "../assets/bilder/unter-der-buehne.jpg";
+import s4 from "../assets/bilder/bremse.jpg";
+import s5 from "../assets/bilder/abholung.jpg";
+
+const tage = [["Mo", 0], ["Di", 1], ["Mi", 2], ["Do", 3]] as const;
+const schritte = [
+  { bild: s1, alt: "Werkzeugwagen mit brennender Handlampe", titel: "Termin ausmachen", text: "Anrufen oder schreiben. Wir sagen Ihnen, wann Sie am Freitag kommen können." },
+  { bild: s2, alt: "Werkstatthalle im Gegenlicht mit Auto auf der Hebebühne", titel: "Auto bringen", text: "Zum vereinbarten Termin nach Kleinabenberg, mit Fahrzeugschein." },
+  { bild: s3, alt: "Mechaniker unter einem Auto auf der Hebebühne", titel: "Prüfung in der Halle", text: "Die Prüforganisation prüft direkt bei uns. Die Bremsen laufen über unseren eigenen Prüfstand." },
+  { bild: s4, alt: "Mechaniker mit Handlampe an Rad und Bremse", titel: "Mangel gefunden?", text: "Dann sind Sie schon in der richtigen Werkstatt. Wir sagen Ihnen, was es kostet, und reparieren erst nach Ihrer Freigabe." },
+  { bild: s5, alt: "Zwei Männer gehen an einem fertigen Auto vorbei", titel: "Neue Plakette", text: "Bestanden. Sie fahren mit neuer Plakette heim." },
+];
+const monate = Array.from({ length: 12 }, (_, i) => i + 1);
+---
+<Base
+  title="HU und AU in Abenberg: freitags in der Werkstatt"
+  krume="HU & AU"
+  description="Hauptuntersuchung und Abgasuntersuchung freitags direkt in der Kfz-Werkstatt Thomas Kern in Kleinabenberg bei Abenberg. Für Benziner und Diesel, mit Termin. So läuft der Prüftag."
+>
+  <section class="kopf hell" aria-labelledby="hu-titel">
+    <div class="innen">
+      <ol class="woche" role="list" aria-label="Wochentage, freitags ist Prüftag">
+        {tage.map(([t, n]) => <li class="tag" data-wochentag={n}><span>{t}</span></li>)}
+        <li class="tag tag--fr" data-wochentag="4">
+          <Image src={freitag} alt="" widths={[600, 1100]} sizes="(min-width: 900px) 45vw, 60vw" loading="eager" class="tag__bild" />
+          <span class="tag__fr">Fr</span>
+          <span class="tag__was">Prüftag HU und AU</span>
+        </li>
+      </ol>
+      <div class="kopf__unten">
+        <div>
+          <p class="label" data-auf>HU und AU in Abenberg</p>
+          <Titel id="hu-titel" ebene="h1" zeilen={["Freitag ist", "*Prüftag."]} class="kopf__titel" />
+        </div>
+        <div class="kopf__rechts">
+          <p class="lead" data-auf>Hauptuntersuchung und Abgasuntersuchung macht eine amtlich anerkannte Prüforganisation direkt in unserer Werkstatt. Für Benziner und Diesel, mit Termin.</p>
+          <div class="knoepfe" data-auf style="--i:1">
+            <a class="pille" href={anfrageLink("hu-au")}>Prüftermin anfragen<span class="pfeil"><Pfeil /></span></a>
+            <a class="pille pille--rand" href={WERKSTATT.telefonLink} data-ziel="anruf-hu">{WERKSTATT.telefonAnzeige}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ablauf dunkel" data-szene aria-labelledby="ablauf-titel">
+    <div class="ablauf__buehne">
+      <div class="innen ablauf__kopf">
+        <h2 id="ablauf-titel" class="ablauf__titel">So läuft <em class="zwei">der Prüftag.</em></h2>
+        <p class="ablauf__fort" aria-hidden="true"><span></span></p>
+      </div>
+      <ol class="spur" role="list">
+        {schritte.map((s, i) => (
+          <li class="schritt">
+            <figure><Image src={s.bild} alt={s.alt} widths={[600, 1000]} sizes="(min-width: 900px) 34vw, 78vw" loading="lazy" /></figure>
+            <p class="schritt__nr">{String(i + 1).padStart(2, "0")}</p>
+            <h3>{s.titel}</h3>
+            <p class="schritt__text">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="plakette hell" aria-labelledby="pl-titel">
+    <div class="innen plakette__raster">
+      <div class="scheibe" aria-hidden="true">
+        {monate.map((m) => <span class:list={["mon", { oben: m === 12 }]} style={`--m:${m}`}>{m}</span>)}
+        <span class="jahr">27</span>
+      </div>
+      <div class="plakette__text">
+        <p class="label" data-auf>Wann ist sie fällig?</p>
+        <Titel id="pl-titel" zeilen={["Ein Blick", "*aufs Kennzeichen."]} class="pl__titel" />
+        <p class="lead" data-auf>Die Zahl in der Mitte der Plakette ist das Jahr, die Zahl oben der Monat. Hier: Dezember 2027. Bei Autos ist die HU alle zwei Jahre fällig, beim neuen Auto zum ersten Mal nach drei Jahren.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mit hell" aria-labelledby="mit-titel">
+    <div class="innen mit__raster">
+      <Titel id="mit-titel" zeilen={["Das bringen", "*Sie mit."]} class="mit__titel" />
+      <div>
+        <ul class="haken" role="list">
+          <li data-auf>Zulassungsbescheinigung Teil I (Fahrzeugschein)</li>
+          <li data-auf style="--i:1">Den Bericht der letzten Hauptuntersuchung, wenn Sie ihn haben</li>
+        </ul>
+        <dl class="fakten">
+          <div><dt class="label">Für</dt><dd>Benziner und Diesel</dd></div>
+          <div><dt class="label">Wann</dt><dd>Freitags, mit Termin</dd></div>
+          <div><dt class="label">Wo</dt><dd>{WERKSTATT.strasse}, {WERKSTATT.plz} {WERKSTATT.ort}</dd></div>
+          <div><dt class="label">Prüforganisation</dt><dd><span class="fehlt">wird ergänzt</span></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="ende dunkel" aria-labelledby="ende-titel">
+    <div class="innen ende__in">
+      <Titel id="ende-titel" zeilen={["Prüftermin", "*ausmachen."]} class="ende__titel" />
+      <div class="knoepfe" data-auf>
+        <a class="pille pille--hell" href={WERKSTATT.telefonLink} data-ziel="anruf-hu-ende">{WERKSTATT.telefonAnzeige}<span class="pfeil"><Pfeil /></span></a>
+        <a class="pille pille--rand" href={anfrageLink("hu-au")}>Lieber schreiben</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .kopf { padding: clamp(100px, 11vw, 150px) 0 clamp(80px, 10vw, 150px); }
+  .woche { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr) 3.2fr; gap: clamp(6px, 1vw, 14px); height: clamp(260px, 42vh, 460px); }
+  .tag { position: relative; overflow: hidden; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--linie-hell); display: grid; align-items: end; padding: 14px; }
+  .tag span { font-size: clamp(1.25rem, 1rem + 1.6vw, 2.75rem); letter-spacing: -.04em; color: var(--nebel-dunkel); }
+  :global(.tag.heute)::after { content: "heute"; position: absolute; top: 12px; left: 14px; font-size: .75rem; color: var(--lampe); font-weight: 600; }
+  .tag--fr { box-shadow: none; color: var(--weiss); align-content: end; gap: 4px; }
+  .tag--fr :global(.tag__bild) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.7); }
+  :global(.js) .tag--fr :global(.tag__bild) { animation: freitag 1.6s var(--ease-film) both .2s; }
+  @keyframes freitag { from { clip-path: inset(100% 0 0 0); transform: scale(1.15); } }
+  .tag__fr, .tag__was { position: relative; }
+  .tag--fr .tag__fr { font-size: clamp(3rem, 2rem + 6vw, 8rem); font-weight: 600; letter-spacing: -.06em; line-height: .85; color: var(--weiss); }
+  .tag--fr .tag__was { font-size: var(--fs-klein); color: rgba(238,241,240,.85); }
+  .kopf__unten { display: grid; gap: 32px; margin-top: clamp(40px, 6vw, 80px); align-items: end; }
+  .kopf :global(.kopf__titel) { font-size: var(--fs-riesig); line-height: .86; margin-top: 18px; }
+  .kopf__rechts { display: grid; gap: 28px; }
+  .knoepfe { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  /* Prüftag als waagerechte Fahrt: die Spur bewegt sich mit dem senkrechten Scrollen */
+  .ablauf { position: relative; height: 100%; }
+  :global(.js) .ablauf { height: 420vh; }
+  .ablauf__buehne { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); padding: clamp(80px, 9vw, 120px) 0; }
+  :global(.js) .ablauf__buehne { position: sticky; top: 0; height: 100svh; overflow: hidden; align-content: center; padding: 72px 0 32px; }
+  .ablauf__kopf { display: flex; justify-content: space-between; align-items: end; gap: 24px; }
+  .ablauf__titel { font-size: var(--fs-h2); }
+  .ablauf__fort { flex: none; width: clamp(120px, 18vw, 260px); height: 2px; background: var(--linie-dunkel); }
+  .ablauf__fort span { display: block; height: 100%; background: var(--weiss); transform-origin: left; transform: scaleX(var(--p, 0)); }
+  .spur { list-style: none; margin: 0; padding: 0 var(--rand); display: flex; justify-self: start; gap: clamp(16px, 2.4vw, 40px); width: max-content; }
+  :global(.js) .spur { transform: translateX(calc(var(--p, 0) * (-100% + 100vw))); will-change: transform; }
+  .schritt { width: clamp(260px, 34vw, 520px); display: grid; gap: 10px; align-content: start; }
+  .schritt figure { margin: 0 0 10px; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 4px; }
+  .schritt figure :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .schritt__nr { font-size: var(--fs-klein); color: var(--nebel); }
+  .schritt h3 { font-size: var(--fs-h3); }
+  .schritt__text { color: rgba(238,241,240,.72); max-width: 34ch; }
+  .schritt:nth-child(even) { padding-top: clamp(24px, 6vh, 72px); }
+
+  .plakette { padding: clamp(100px, 12vw, 180px) 0; background: var(--weiss-2); }
+  .plakette__raster { display: grid; gap: 56px; align-items: center; }
+  .scheibe { position: relative; width: min(78vw, 420px); aspect-ratio: 1; border-radius: 50%; background: var(--nacht); color: var(--weiss); margin-inline: auto; box-shadow: 0 40px 80px -40px rgba(11,13,14,.45); }
+  .mon { position: absolute; left: 50%; top: 50%; font-size: clamp(.9rem, .6rem + 1vw, 1.375rem); font-weight: 600; transform: translate(-50%, -50%) rotate(calc(var(--m) * 30deg)) translateY(calc(min(78vw, 420px) * -.4)) rotate(calc(var(--m) * -30deg)); color: rgba(238,241,240,.5); }
+  .mon.oben { color: var(--weiss); }
+  .mon.oben::after { content: ""; position: absolute; left: 50%; top: -14px; width: 0; height: 0; margin-left: -6px; border: 6px solid transparent; border-top-color: var(--lampe); }
+  .jahr { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 800; font-stretch: 75%; font-size: clamp(4rem, 2rem + 8vw, 8rem); letter-spacing: -.05em; }
+  :global(.js) .scheibe { transition: transform 1.4s var(--ease-film); }
+  .plakette__text { display: grid; gap: 22px; }
+  .plakette :global(.pl__titel) { font-size: var(--fs-h2); }
+
+  .mit { padding: clamp(100px, 12vw, 180px) 0; }
+  .mit__raster { display: grid; gap: 48px; }
+  .mit :global(.mit__titel) { font-size: var(--fs-h2); }
+  .haken { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .haken li { position: relative; padding: 18px 0 18px 48px; font-size: var(--fs-h3); letter-spacing: -.035em; line-height: 1.15; border-bottom: 1px solid var(--linie-hell); }
+  .haken li::before { content: ""; position: absolute; left: 0; top: 20px; width: 28px; height: 28px; border-radius: 50%; background: var(--nacht) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23eef1f0' stroke-width='1.8'/%3E%3C/svg%3E") center/14px no-repeat; }
+  .fakten { margin: 48px 0 0; display: grid; gap: 0; }
+  .fakten > div { display: grid; grid-template-columns: 9rem 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--linie-hell); }
+  .fakten dd { margin: 0; }
+
+  .ende { padding: clamp(100px, 12vw, 180px) 0; }
+  .ende__in { display: grid; gap: 32px; justify-items: start; }
+  .ende :global(.ende__titel) { font-size: var(--fs-riesig); line-height: .88; }
+  .ende .pille--rand { color: var(--weiss); }
+
+  @media (min-width: 900px) {
+    .kopf__unten { grid-template-columns: 7fr 5fr; gap: 5vw; }
+    .plakette__raster { grid-template-columns: 5fr 6fr; gap: 7vw; }
+    .mit__raster { grid-template-columns: 5fr 7fr; gap: 7vw; }
+  }
+  @media (max-width: 700px) {
+    .woche { grid-template-columns: repeat(4, 1fr) 2.6fr; height: 220px; }
+    .tag { padding: 8px; }
+    .tag--fr .tag__was { display: none; }
+    :global(.tag.heute)::after { top: 8px; left: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .ablauf { height: auto; }
+    :global(.js) .ablauf__buehne { position: static; height: auto; overflow: visible; padding: 96px 0; }
+    :global(.js) .spur { transform: none; width: auto; flex-direction: column; }
+    .schritt { width: auto; }
+  }
+</style>

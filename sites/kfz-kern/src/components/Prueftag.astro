@@ -1,6 +1,5 @@
 ---
 import { Image } from "astro:assets";
-import { WERKSTATT } from "../data/werkstatt";
 import Titel from "./Titel.astro";
 import Pfeil from "./Pfeil.astro";
 import gross from "../assets/bilder/halle-fenster.jpg";
@@ -29,7 +28,7 @@ import klein from "../assets/bilder/vergaser.jpg";
       <div data-auf style="--i:1"><dt class="label">Wo</dt><dd>In unserer Werkstatt</dd></div>
       <div data-auf style="--i:2"><dt class="label">Wann</dt><dd>Freitags, mit Termin</dd></div>
     </dl>
-    <a class="pille" href={WERKSTATT.telefonLink} data-ziel="anruf-prueftag">Prüftermin ausmachen<span class="pfeil"><Pfeil /></span></a>
+    <a class="pille" href="/hu-au/">So läuft der Prüftag<span class="pfeil"><Pfeil /></span></a>
   </div>
 </section>
 

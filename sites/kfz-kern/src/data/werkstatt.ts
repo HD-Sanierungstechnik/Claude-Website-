@@ -114,11 +114,12 @@ export const ANLIEGEN: Anliegen[] = [
   },
 ];
 
-export type Gruppe = { titel: string; eintraege: { name: string; text: string }[] };
+export type Gruppe = { id: string; titel: string; eintraege: { name: string; text: string }[] };
 
 // Alle 22 Leistungen der alten Seite, in vier Gruppen sortiert und neu formuliert.
 export const LEISTUNGEN: Gruppe[] = [
   {
+    id: "wartung",
     titel: "Wartung und Prüfung",
     eintraege: [
       { name: "Inspektion", text: "Nach Herstellervorgaben, alle Marken und Baujahre" },
@@ -132,6 +133,7 @@ export const LEISTUNGEN: Gruppe[] = [
     ],
   },
   {
+    id: "reparatur",
     titel: "Reparatur und Technik",
     eintraege: [
       { name: "Reparaturen aller Marken", text: "Diagnose und Reparatur, jedes Alter" },
@@ -143,6 +145,7 @@ export const LEISTUNGEN: Gruppe[] = [
     ],
   },
   {
+    id: "karosserie",
     titel: "Karosserie und Lack",
     eintraege: [
       { name: "Unfallinstandsetzung", text: "Unfallschäden fachgerecht beseitigen" },
@@ -152,6 +155,7 @@ export const LEISTUNGEN: Gruppe[] = [
     ],
   },
   {
+    id: "nachruesten",
     titel: "Nachrüsten",
     eintraege: [
       { name: "Anhängerkupplung", text: "Nachrüstung" },

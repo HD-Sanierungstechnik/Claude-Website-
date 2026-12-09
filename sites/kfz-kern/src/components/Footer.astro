@@ -1,5 +1,6 @@
 ---
 import { WERKSTATT } from "../data/werkstatt";
+import { SEITEN } from "../data/seiten";
 ---
 <footer class="ftr dunkel">
   <div class="innen spalten">
@@ -15,9 +16,13 @@ import { WERKSTATT } from "../data/werkstatt";
       <p class="label">Öffnungszeiten</p>
       <p>Mo–Fr 8:00–12:00 und 12:45–18:00<br />HU/AU freitags</p>
     </div>
+    <nav aria-label="Seiten">
+      <p class="label">Seiten</p>
+      <p><a href="/">Start</a>{SEITEN.map((s) => <><br /><a href={s.pfad}>{s.name}</a></>)}</p>
+    </nav>
     <nav aria-label="Rechtliches">
       <p class="label">Rechtliches</p>
-      <p><a href="impressum.html">Impressum</a><br /><a href="datenschutz.html">Datenschutz</a></p>
+      <p><a href="/impressum/">Impressum</a><br /><a href="/datenschutz/">Datenschutz</a></p>
     </nav>
   </div>
   <p class="innen nachweis">Fotos und Videos sind Symbolbilder (Pexels-Lizenz) und zeigen nicht die Werkstatt Kern.</p>
@@ -25,12 +30,12 @@ import { WERKSTATT } from "../data/werkstatt";
 </footer>
 <div class="leiste" data-leiste>
   <a class="pille pille--hell" href={WERKSTATT.telefonLink} data-ziel="anruf-leiste">Anrufen</a>
-  <a class="pille pille--rand" href="#anfrage">Anfrage</a>
+  <a class="pille pille--rand" href="/kontakt/#anfrage">Anfrage</a>
 </div>
 
 <style>
   .ftr { padding: clamp(72px, 9vw, 120px) 0 0; overflow: hidden; border-top: 1px solid var(--linie-dunkel); font-size: .9375rem; }
-  .spalten { display: grid; gap: 36px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .spalten { display: grid; gap: 36px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
   .spalten .label { margin-bottom: 10px; }
   .spalten p { color: rgba(238,241,240,.8); line-height: 1.6; }
   .spalten a { text-decoration: none; }

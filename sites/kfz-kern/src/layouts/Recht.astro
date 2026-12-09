@@ -1,22 +1,17 @@
 ---
 import Base from "./Base.astro";
-import Nav from "../components/Nav.astro";
-import Footer from "../components/Footer.astro";
-interface Props { title: string; entwurf?: string }
-const { title, entwurf } = Astro.props;
+interface Props { title: string; entwurf?: string; robots?: string; description?: string }
+const { title, entwurf, robots = "noindex,follow", description } = Astro.props;
 ---
-<Base title={`${title} · Kfz-Werkstatt Thomas Kern`} description={`${title} der Kfz-Werkstatt Thomas Kern, Abenberg.`} robots="noindex,follow">
-  <Nav fest />
-  <main id="inhalt" class="recht">
+<Base title={title} krume={title} description={description ?? `${title} der Kfz-Werkstatt Thomas Kern, Abenberg.`} robots={robots}>
+  <div class="recht">
     <div class="recht__in">
-      <a class="zurueck" href="./">← Zur Startseite</a>
+      <a class="zurueck" href="/">← Zur Startseite</a>
       <h1>{title}</h1>
       {entwurf && <p class="entwurf"><span class="label">Entwurf</span> {entwurf}</p>}
       <slot />
     </div>
-  </main>
-  <Footer />
-  <script>import "../scripts/main.ts";</script>
+  </div>
 </Base>
 <style>
   .recht { padding: 140px 0 120px; }

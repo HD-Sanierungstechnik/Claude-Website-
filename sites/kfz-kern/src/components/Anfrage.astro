@@ -1,18 +1,13 @@
 ---
 import { ANLIEGEN, WERKSTATT } from "../data/werkstatt";
-import Titel from "./Titel.astro";
 import Pfeil from "./Pfeil.astro";
 ---
-<section class="afr dunkel" id="anfrage" aria-labelledby="afr-titel">
-  <div class="innen raster">
-    <div class="links">
-      <p class="label">Anfrage</p>
-      <Titel id="afr-titel" zeilen={["Erzählen Sie", "*uns kurz,", "*was los ist."]} class="titel" />
-      <p class="text" data-auf>Dauert eine Minute. Thomas Kern meldet sich bei Ihnen und macht den Termin mit Ihnen aus.</p>
-      <p class="text klein" data-auf style="--i:1">Der Termin gilt, sobald wir ihn bestätigt haben. Schneller geht’s am Telefon: <a href={WERKSTATT.telefonLink}>{WERKSTATT.telefonAnzeige}</a></p>
-    </div>
-
-    <form action="anfrage.php" method="post" novalidate class="form">
+<div class="afr dunkel" id="anfrage" data-dunkel-flaeche>
+  <div class="afr__kopf">
+    <h2 id="afr-titel" class="afr__titel">Erzählen Sie uns kurz, <em class="zwei">was los ist.</em></h2>
+    <p class="afr__text">Dauert eine Minute. Thomas Kern meldet sich und macht den Termin mit Ihnen aus. Der Termin gilt, sobald wir ihn bestätigt haben.</p>
+  </div>
+    <form action="/anfrage.php" method="post" novalidate class="form" aria-labelledby="afr-titel">
       <fieldset>
         <legend>Was ist zu tun?</legend>
         <div class="chips">
@@ -39,22 +34,18 @@ import Pfeil from "./Pfeil.astro";
 
       <label class="dsgvo">
         <input type="checkbox" name="datenschutz" value="ja" required />
-        <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage per E-Mail an die Werkstatt gehen. Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>. *</span>
+        <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage per E-Mail an die Werkstatt gehen. Mehr in der <a href="/datenschutz/">Datenschutzerklärung</a>. *</span>
       </label>
       <p class="fehler" data-fehler role="alert" hidden></p>
       <button class="pille pille--hell" type="submit">Anfrage abschicken<span class="pfeil"><Pfeil /></span></button>
     </form>
-  </div>
-</section>
+</div>
 
 <style>
-  .afr { padding: clamp(96px, 12vw, 180px) 0; }
-  .raster { display: grid; gap: 56px; }
-  .links { display: grid; gap: 22px; align-content: start; }
-  section :global(.titel) { font-size: var(--fs-h2); }
-  .text { font-size: var(--fs-lead); line-height: 1.35; letter-spacing: -.02em; color: rgba(238,241,240,.8); max-width: 26ch; }
-  .text.klein { font-size: var(--fs-klein); max-width: 40ch; color: rgba(238,241,240,.6); }
-  .text a { color: var(--weiss); }
+  .afr { padding: clamp(28px, 4vw, 56px); border-radius: clamp(18px, 2vw, 28px); display: grid; gap: 36px; }
+  .afr__kopf { display: grid; gap: 14px; }
+  .afr__titel { font-size: clamp(1.9rem, 1.2rem + 2.4vw, 3.4rem); }
+  .afr__text { font-size: var(--fs-klein); color: rgba(238,241,240,.65); max-width: 46ch; }
   .form { display: grid; gap: 30px; }
   fieldset { border: 0; margin: 0; padding: 0; }
   legend { font-size: var(--fs-klein); color: var(--nebel); margin-bottom: 14px; padding: 0; }
@@ -86,5 +77,4 @@ import Pfeil from "./Pfeil.astro";
   .fehler { color: var(--lampe); font-size: var(--fs-klein); }
   .form .pille { justify-self: start; }
   @media (min-width: 700px) { .zwei-spalten { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 1000px) { .raster { grid-template-columns: 5fr 7fr; gap: 8vw; } .links { position: sticky; top: 110px; align-self: start; } }
 </style>

@@ -1,0 +1,47 @@
+---
+// Startseite: breites Filmband als Brücke zur Seite Werkstatt.
+import Video from "./Video.astro";
+import Pfeil from "./Pfeil.astro";
+import { PLAETZE, playerDaten, VIDEOS, dauerText } from "../data/medien";
+const film = VIDEOS[PLAETZE.werkstattHero];
+---
+<section class="fb dunkel" data-sicht aria-labelledby="fb-titel">
+  <div class="fb__band">
+    <Video id={PLAETZE.startFilmband} class="fb__video" />
+    <div class="fb__schleier" aria-hidden="true"></div>
+    <div class="innen fb__text">
+      <p class="label" data-auf>Einblick</p>
+      <h2 id="fb-titel" class="zeilen fb__titel" data-zeilen>
+        <span><span style="--z:0">Licht dahin,</span></span>
+        <span><span style="--z:1"><em class="zwei">wo es klemmt.</em></span></span>
+      </h2>
+      <div class="fb__knoepfe" data-auf style="--i:2">
+        <button class="pille pille--hell" type="button" data-film={playerDaten(PLAETZE.werkstattHero)}>
+          <span class="spiel" aria-hidden="true"></span>Film ansehen · {dauerText(film.dauer)}
+        </button>
+        <a class="pille pille--rand" href="/werkstatt/">Die Werkstatt<span class="pfeil"><Pfeil /></span></a>
+      </div>
+    </div>
+    <p class="fb__hinweis hinweis-symbol">Symbolvideo</p>
+  </div>
+</section>
+
+<style>
+  .fb { --p: .5; padding: clamp(24px, 3vw, 48px) 0; }
+  .fb__band {
+    position: relative; overflow: hidden; display: grid; align-items: end;
+    min-height: clamp(520px, 42.85vw, 86vh); margin-inline: auto;
+    width: calc(100% - 2 * clamp(0px, (0.5 - var(--p)) * 30vw, 12vw));
+    border-radius: calc(clamp(0, .5 - var(--p), .5) * 40px);
+  }
+  .fb__band :global(.fb__video) { position: absolute; inset: 0; transform: scale(calc(1.12 - var(--p) * .12)); }
+  .fb__schleier { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,13,14,.82) 0%, rgba(11,13,14,.35) 55%, rgba(11,13,14,.1) 100%); }
+  .fb__text { position: relative; display: grid; gap: 22px; justify-items: start; padding: 0 0 clamp(40px, 6vw, 88px); }
+  .fb__titel { font-size: var(--fs-h2); }
+  .fb__titel em.zwei { color: var(--weiss); }
+  .fb__knoepfe { display: flex; flex-wrap: wrap; gap: 12px; }
+  .fb__knoepfe .pille--rand { color: var(--weiss); }
+  .spiel { width: 0; height: 0; border-left: 10px solid currentColor; border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+  .fb__hinweis { position: absolute; right: var(--rand); bottom: 16px; }
+  @media (max-width: 700px) { .fb__schleier { background: linear-gradient(180deg, rgba(11,13,14,.15) 0%, rgba(11,13,14,.85) 70%); } .fb__band { min-height: 92svh; } }
+</style>

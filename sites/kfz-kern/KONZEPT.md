@@ -1,5 +1,9 @@
 # Kfz-Werkstatt Thomas Kern · Konzept v2 „Halle im Morgenlicht“
 
+> **v3 (Mehrseiter):** Aus dem Einseiter sind fünf Seiten mit eigener Dramaturgie geworden (Start, Leistungen,
+> HU & AU, Werkstatt, Kontakt), dazu ein Videosystem (`src/data/medien.ts`, `npm run video`) und
+> Seitenübergänge. Bedienung und Seitenübersicht: README.md. Das Gestaltungssystem unten gilt unverändert.
+
 Stand: 9. Dezember 2026 · Ersetzt die erste Fassung („Werkstattauftrag“). Grundlage: VIDEO 2 des Nutzers
 (Bildschirmaufnahme einer Immobilien-Website „FIND“), ausgewertet über Standbilder (2 pro Sekunde).
 

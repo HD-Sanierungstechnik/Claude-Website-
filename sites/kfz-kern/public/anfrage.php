@@ -16,17 +16,17 @@ function feld(string $name, int $max = 500): string {
 }
 function zurueck(string $ziel): never { header('Location: ' . $ziel, true, 303); exit; }
 
-if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') zurueck('./#anfrage');
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') zurueck('/kontakt/#anfrage');
 
 // Spamschutz: Honigtopf muss leer sein, Formular muss mindestens 3 s offen gewesen sein.
-if (feld('website') !== '') zurueck('danke.html');
+if (feld('website') !== '') zurueck('/danke/');
 $ts = (int) feld('ts', 20);
-if ($ts > 0 && time() - $ts < 3) zurueck('danke.html');
+if ($ts > 0 && time() - $ts < 3) zurueck('/danke/');
 
 $name    = feld('name', 120);
 $telefon = feld('telefon', 60);
 $email   = feld('email', 160);
-if ($name === '' || $telefon === '' || feld('datenschutz') !== 'ja') zurueck('./#anfrage');
+if ($name === '' || $telefon === '' || feld('datenschutz') !== 'ja') zurueck('/kontakt/#anfrage');
 if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) $email = '';
 
 $anliegen = array_filter(array_map(
@@ -59,4 +59,4 @@ $header = [
 if ($email !== '') $header[] = 'Reply-To: ' . $email;
 
 $ok = mail(EMPFAENGER, '=?UTF-8?B?' . base64_encode(BETREFF . ': ' . $name) . '?=', $text, implode("\r\n", $header));
-zurueck($ok ? 'danke.html' : './?fehler=1#anfrage');
+zurueck($ok ? '/danke/' : '/kontakt/?fehler=1#anfrage');
