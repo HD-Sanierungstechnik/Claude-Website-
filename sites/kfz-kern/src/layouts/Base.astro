@@ -1,0 +1,52 @@
+---
+import "../styles/global.css";
+import { WERKSTATT } from "../data/werkstatt";
+
+interface Props { title: string; description: string; robots?: string }
+const { title, description, robots = "index,follow" } = Astro.props;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "AutoRepair",
+  name: WERKSTATT.name,
+  telephone: "+49 9178 9961448",
+  email: WERKSTATT.email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: WERKSTATT.strasse,
+    postalCode: WERKSTATT.plz,
+    addressLocality: WERKSTATT.ort,
+    addressCountry: "DE",
+  },
+  openingHoursSpecification: [
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday"], opens: "08:00", closes: "12:00" },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday"], opens: "12:45", closes: "18:00" },
+  ],
+};
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <meta name="theme-color" content="#16191c" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_DE" />
+    <script is:inline>document.documentElement.classList.add("js");</script>
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+    <slot />
+    <style>
+      .skip { position: absolute; left: 16px; top: -60px; z-index: 100; padding: 10px 16px; background: var(--signal); color: var(--ink); font-weight: 700; text-decoration: none; }
+      .skip:focus { top: 12px; }
+    </style>
+  </body>
+</html>

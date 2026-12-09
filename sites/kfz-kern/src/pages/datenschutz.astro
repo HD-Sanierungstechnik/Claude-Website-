@@ -1,0 +1,18 @@
+---
+import Recht from "../layouts/Recht.astro";
+import { WERKSTATT } from "../data/werkstatt";
+---
+<Recht title="Datenschutz" entwurf="Vorlage, die den tatsächlichen Aufbau der Seite beschreibt (keine Cookies, keine Analyse, keine eingebetteten Dienste). Vor dem Go-live mit Hosting-Anbieter ergänzen und rechtlich prüfen lassen.">
+  <h2>Verantwortlicher</h2>
+  <p>{WERKSTATT.name}, {WERKSTATT.inhaber}, {WERKSTATT.strasse}, {WERKSTATT.plz} {WERKSTATT.ort}, Telefon {WERKSTATT.telefonAnzeige}, E-Mail {WERKSTATT.email}</p>
+  <h2>Aufruf der Website</h2>
+  <p>Beim Aufruf verarbeitet der Hosting-Anbieter technisch notwendige Daten (IP-Adresse, Zeitpunkt, aufgerufene Seite, Browser) in Server-Protokollen, um die Seite sicher auszuliefern (Art. 6 Abs. 1 lit. f DSGVO). Hosting-Anbieter: <span class="fehlt">wird ergänzt</span>.</p>
+  <h2>Keine Cookies, keine Analyse</h2>
+  <p>Diese Website setzt keine Cookies, nutzt keine Analyse- oder Werbedienste und bindet keine externen Inhalte ein. Schriften werden vom eigenen Server geladen.</p>
+  <h2>Anfrageformular und E-Mail</h2>
+  <p>Wenn Sie den Auftragszettel ausfüllen oder uns schreiben, verwenden wir Ihre Angaben (Name, Telefon, optional E-Mail, Fahrzeug, Anliegen) nur, um Ihre Anfrage zu bearbeiten und einen Termin auszumachen (Art. 6 Abs. 1 lit. b DSGVO). Die Angaben werden per E-Mail an die Werkstatt übermittelt und gelöscht, sobald sie dafür nicht mehr gebraucht werden und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
+  <h2>Externe Links</h2>
+  <p>„Route planen“ öffnet einen Kartendienst in einem neuen Fenster. Erst dann gelten dessen Datenschutzbestimmungen.</p>
+  <h2>Ihre Rechte</h2>
+  <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie das Recht auf Beschwerde bei einer Aufsichtsbehörde, in Bayern beim Bayerischen Landesamt für Datenschutzaufsicht (BayLDA).</p>
+</Recht>

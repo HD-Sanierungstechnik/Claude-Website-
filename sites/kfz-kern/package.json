@@ -1,0 +1,16 @@
+{
+  "name": "kfz-kern-website",
+  "private": true,
+  "type": "module",
+  "description": "Website Kfz-Werkstatt Thomas Kern, Abenberg (statisch, Astro)",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "astro": "^7.4.14"
+  }
+}

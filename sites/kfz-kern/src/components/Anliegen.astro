@@ -1,0 +1,74 @@
+---
+import { ANLIEGEN } from "../data/werkstatt";
+---
+<section class="anl" id="anliegen" aria-labelledby="anl-titel">
+  <div class="wrap anl__in">
+    <div class="sec-head anl__kopf">
+      <h2 id="anl-titel" data-reveal style="--i:1">Was hat Ihr Auto?</h2>
+      <p data-reveal style="--i:2">Sie müssen nicht wissen, wie das Teil heißt. Kreuzen Sie an, was Ihnen auffällt. Den Rest finden wir.</p>
+    </div>
+
+    <ol class="anl__liste" role="list">
+      {ANLIEGEN.map((a, i) => (
+        <li data-reveal style={`--i:${i % 4}`}>
+          <details name="anliegen" class="punkt" open={i === 0}>
+            <summary>
+              <span class="kaestchen" aria-hidden="true"><span class="kreuz">✕</span></span>
+              <span class="punkt__frage">{a.frage}</span>
+              <span class="punkt__nr label" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+            </summary>
+            <div class="punkt__body">
+              <p>{a.antwort}</p>
+              <ul class="chips" aria-label="Passende Leistungen">
+                {a.leistungen.map((l) => <li>{l}</li>)}
+              </ul>
+              <a class="link-arrow" href="#anfrage" data-anliegen={a.id}>Genau das anfragen <span aria-hidden="true">→</span></a>
+            </div>
+          </details>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .anl { padding: var(--s-10) 0; background: var(--paper); }
+  .anl__in { display: grid; gap: var(--s-5); }
+  .anl__liste { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+  .anl__liste > li { border-bottom: 1px solid var(--paper-line); }
+  .punkt summary {
+    display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--s-5);
+    padding: var(--s-5) var(--s-2); cursor: pointer; list-style: none;
+    transition: background-color var(--t-fast);
+  }
+  .punkt summary::-webkit-details-marker { display: none; }
+  .punkt summary:hover { background: var(--paper-hi); }
+  .punkt__frage { font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); font-weight: 700; font-stretch: 80%; line-height: 1.15; }
+  .punkt__nr { color: var(--steel-500); }
+  .kaestchen {
+    position: relative; display: grid; place-items: center;
+    width: 30px; height: 30px; border: 2px solid var(--ink); border-radius: 2px; background: var(--paper-hi);
+  }
+  .kreuz {
+    font-size: 1.6rem; line-height: 1; font-weight: 700; color: var(--pen);
+    transform: scale(.3) rotate(-20deg); opacity: 0;
+    transition: transform var(--t-fast) var(--ease), opacity var(--t-fast);
+  }
+  .punkt[open] .kreuz { transform: scale(1) rotate(-6deg); opacity: 1; }
+  .punkt__body { display: grid; gap: var(--s-4); justify-items: start; padding: 0 var(--s-2) var(--s-6) calc(30px + var(--s-5) + var(--s-2)); max-width: 44rem; color: var(--ink-soft); }
+  .chips { display: flex; flex-wrap: wrap; gap: var(--s-2); list-style: none; margin: 0; padding: 0; }
+  .chips li { font-family: var(--mono); font-size: var(--fs-xs); padding: 5px 10px; border: 1px solid var(--paper-line); border-radius: 2px; background: var(--paper-hi); color: var(--ink); }
+  .punkt__body .link-arrow { color: var(--ink); }
+  .js .punkt[open] .punkt__body { animation: auf var(--t-slow) var(--ease); }
+  @keyframes auf { from { opacity: 0; transform: translateY(-6px); } }
+
+  @media (min-width: 960px) {
+    .anl__in { grid-template-columns: 5fr 7fr; gap: var(--s-9); align-items: start; }
+    .anl__kopf { position: sticky; top: 120px; }
+  }
+  @media (max-width: 559px) {
+    .punkt summary { gap: var(--s-4); }
+    .punkt__nr { display: none; }
+    .punkt__body { padding-left: var(--s-2); }
+  }
+</style>

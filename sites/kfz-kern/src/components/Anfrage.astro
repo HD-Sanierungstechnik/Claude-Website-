@@ -1,0 +1,150 @@
+---
+import { ANLIEGEN, WERKSTATT } from "../data/werkstatt";
+---
+<section class="afr on-dark" id="anfrage" aria-labelledby="afr-titel">
+  <div class="wrap afr__in">
+    <div class="sec-head afr__kopf">
+      <h2 id="afr-titel" data-reveal style="--i:1">Füllen Sie den Auftrags&shy;zettel aus.</h2>
+      <p data-reveal style="--i:2">Dauert eine Minute. Thomas Kern meldet sich bei Ihnen und macht den Termin mit Ihnen aus.</p>
+      <p class="afr__oder" data-reveal style="--i:3">Schneller geht’s am Telefon: <a href={WERKSTATT.telefonLink}>{WERKSTATT.telefonAnzeige}</a></p>
+    </div>
+
+    <form class="zettel" action="anfrage.php" method="post" data-reveal style="--i:1" novalidate>
+      <div class="zettel__kopf">
+        <span class="label">Werkstattauftrag · Anfrage</span>
+        <span class="label zettel__nr" aria-hidden="true">Datum <span data-auftragsdatum></span></span>
+      </div>
+
+      <fieldset class="feld feld--anliegen">
+        <legend>Was ist zu tun? <span class="opt">mehrere möglich</span></legend>
+        <div class="boxen">
+          {ANLIEGEN.map((a) => (
+            <label class="box">
+              <input type="checkbox" name="anliegen[]" value={a.frage} data-anliegen-box={a.id} />
+              <span class="box__k" aria-hidden="true"><span>✕</span></span>
+              <span>{a.frage}</span>
+            </label>
+          ))}
+          <label class="box">
+            <input type="checkbox" name="anliegen[]" value="Etwas anderes" />
+            <span class="box__k" aria-hidden="true"><span>✕</span></span>
+            <span>Etwas anderes</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="reihe">
+        <label class="feld">
+          <span>Fahrzeug <span class="opt">Marke, Modell, Baujahr</span></span>
+          <input name="fahrzeug" autocomplete="off" placeholder="z. B. VW Golf 7, 2016" />
+        </label>
+        <label class="feld">
+          <span>Wunschtermin <span class="opt">optional</span></span>
+          <input name="wunschtermin" placeholder="z. B. nächste Woche vormittags" />
+        </label>
+      </div>
+
+      <label class="feld">
+        <span>Was fällt Ihnen auf? <span class="opt">optional</span></span>
+        <textarea name="nachricht" rows="3" placeholder="z. B. Beim Bremsen quietscht es vorne links."></textarea>
+      </label>
+
+      <div class="reihe">
+        <label class="feld">
+          <span>Ihr Name *</span>
+          <input name="name" autocomplete="name" required />
+        </label>
+        <label class="feld">
+          <span>Telefon *</span>
+          <input name="telefon" type="tel" autocomplete="tel" inputmode="tel" required />
+        </label>
+      </div>
+      <label class="feld">
+        <span>E-Mail <span class="opt">optional</span></span>
+        <input name="email" type="email" autocomplete="email" />
+      </label>
+
+      <!-- Spamschutz ohne Tracking: Honigtopf + Zeitstempel -->
+      <div class="hp" aria-hidden="true">
+        <label>Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+      </div>
+      <input type="hidden" name="ts" value="" data-ts />
+
+      <label class="dsgvo">
+        <input type="checkbox" name="datenschutz" value="ja" required />
+        <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage per E-Mail an die Werkstatt gehen. Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>. *</span>
+      </label>
+
+      <p class="fehler" data-fehler role="alert" hidden></p>
+
+      <div class="zettel__fuss">
+        <button class="btn" type="submit">Anfrage abschicken</button>
+        <span class="hinweis">Der Termin gilt, sobald wir ihn bestätigt haben.</span>
+      </div>
+    </form>
+  </div>
+</section>
+
+<style>
+  .afr { padding: var(--s-10) 0; background: var(--graphite-950); color: var(--paper); }
+  .afr__in { display: grid; gap: var(--s-7); align-items: start; }
+  .afr__oder { font-size: var(--fs-base) !important; }
+  .afr__oder a { color: var(--paper); font-family: var(--mono); font-weight: 500; }
+
+  .zettel {
+    position: relative; color: var(--ink);
+    background: var(--paper-hi);
+    border-radius: 2px;
+    padding: var(--s-6) clamp(var(--s-5), 4vw, var(--s-7)) var(--s-7);
+    box-shadow: 0 40px 80px -40px rgba(0,0,0,.9);
+    display: grid; gap: var(--s-6);
+  }
+  .zettel::before { /* Lochrand wie ein Abreißblock */
+    content: ""; position: absolute; left: 0; right: 0; top: -6px; height: 12px;
+    background: radial-gradient(circle at 8px 6px, var(--graphite-950) 4px, transparent 4.5px) 0 0 / 22px 12px repeat-x;
+  }
+  .zettel__kopf { display: flex; justify-content: space-between; gap: var(--s-4); padding-bottom: var(--s-3); border-bottom: 2px solid var(--ink); }
+  .zettel__nr { color: var(--pen); }
+
+  .feld { display: grid; gap: 6px; border: 0; margin: 0; padding: 0; min-width: 0; }
+  .feld > span, legend { font-weight: 650; font-size: var(--fs-sm); }
+  legend { padding: 0; margin-bottom: var(--s-3); }
+  .opt { font-weight: 400; color: var(--steel-500); font-size: var(--fs-xs); margin-left: 6px; }
+  input:not([type="checkbox"]), textarea {
+    width: 100%; font: 500 1.0625rem/1.4 var(--font); color: var(--pen);
+    background: transparent; border: 0; border-bottom: 1.5px solid var(--steel-400);
+    padding: 10px 2px; border-radius: 0; resize: vertical;
+    transition: border-color var(--t-fast);
+  }
+  input::placeholder, textarea::placeholder { color: var(--steel-400); font-weight: 400; }
+  input:focus, textarea:focus { outline: none; border-bottom-color: var(--pen); box-shadow: 0 2px 0 var(--pen); }
+  input[aria-invalid="true"] { border-bottom-color: #c0392b; }
+  .reihe { display: grid; gap: var(--s-6); }
+
+  .boxen { display: grid; gap: var(--s-2) var(--s-5); }
+  .box { position: relative; display: flex; align-items: center; gap: var(--s-3); cursor: pointer; padding: 6px 0; font-size: var(--fs-sm); line-height: 1.3; }
+  .box input, .dsgvo input { position: absolute; opacity: 0; width: 22px; height: 22px; margin: 0; cursor: pointer; }
+  .box__k { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border: 1.5px solid var(--ink); border-radius: 2px; background: #fff; }
+  .box__k span { color: var(--pen); font-weight: 700; font-size: 1.2rem; line-height: 1; opacity: 0; transform: scale(.3) rotate(-25deg); transition: transform var(--t-fast) var(--ease), opacity var(--t-fast); }
+  .box input:checked + .box__k span { opacity: 1; transform: scale(1) rotate(-6deg); }
+  .box input:focus-visible + .box__k { outline: 3px solid var(--pen); outline-offset: 2px; }
+
+  .dsgvo { position: relative; display: flex; gap: var(--s-3); font-size: var(--fs-xs); color: var(--ink-soft); line-height: 1.5; cursor: pointer; }
+  .dsgvo::before { content: ""; flex: none; width: 22px; height: 22px; border: 1.5px solid var(--ink); border-radius: 2px; background: #fff; }
+  .dsgvo:has(input:checked)::before { content: "✕"; display: grid; place-items: center; color: var(--pen); font-weight: 700; font-size: 1.2rem; }
+  .dsgvo:has(input:focus-visible)::before { outline: 3px solid var(--pen); outline-offset: 2px; }
+
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .fehler { color: #b3261e; font-weight: 600; font-size: var(--fs-sm); }
+  .zettel__fuss { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-5); padding-top: var(--s-2); }
+  .hinweis { font-size: var(--fs-xs); color: var(--steel-500); }
+
+  @media (min-width: 640px) {
+    .reihe { grid-template-columns: 1fr 1fr; }
+    .boxen { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 1000px) {
+    .afr__in { grid-template-columns: 4fr 7fr; gap: var(--s-9); }
+    .afr__kopf { position: sticky; top: 120px; }
+  }
+</style>

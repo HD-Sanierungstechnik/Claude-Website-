@@ -1,0 +1,74 @@
+---
+import { WERKSTATT } from "../data/werkstatt";
+const monate = Array.from({ length: 12 }, (_, i) => i + 1);
+---
+<section class="pt on-dark" id="prueftag" aria-labelledby="pt-titel">
+  <div class="wrap pt__in">
+    <div>
+      <div class="sec-head">
+        <h2 id="pt-titel" data-reveal style="--i:1">Freitag ist Prüftag.</h2>
+        <p data-reveal style="--i:2">
+          Hauptuntersuchung und Abgasuntersuchung macht bei uns eine amtlich anerkannte Prüforganisation,
+          direkt in der Werkstatt. Sie bringen Ihr Auto einmal her und fahren mit neuer Plakette wieder heim.
+        </p>
+      </div>
+      <ul class="pt__fakten" role="list">
+        <li data-reveal style="--i:0"><span class="label">Für</span>Benziner und Diesel</li>
+        <li data-reveal style="--i:1"><span class="label">Wo</span>In unserer Werkstatt</li>
+        <li data-reveal style="--i:2"><span class="label">Wann</span>Freitags, mit Termin</li>
+      </ul>
+      <a class="btn pt__btn" href={WERKSTATT.telefonLink} data-reveal style="--i:3" data-ziel="anruf-prueftag">
+        Prüftermin ausmachen
+        <span class="mono">{WERKSTATT.telefonAnzeige}</span>
+      </a>
+    </div>
+
+    <div class="pt__scheibe" aria-hidden="true" data-reveal style="--i:1">
+      <svg viewBox="0 0 400 400" class="scheibe" data-dreh>
+        <circle cx="200" cy="200" r="196" fill="#202428" stroke="#3a4046" stroke-width="2" />
+        <circle cx="200" cy="200" r="132" fill="none" stroke="#3a4046" stroke-width="2" />
+        {monate.map((m) => {
+          const w = ((m - 1) / 12) * Math.PI * 2 - Math.PI / 2;
+          const x = 200 + Math.cos(w) * 164;
+          const y = 200 + Math.sin(w) * 164;
+          const l1 = { x: 200 + Math.cos(w + Math.PI / 12) * 132, y: 200 + Math.sin(w + Math.PI / 12) * 132 };
+          const l2 = { x: 200 + Math.cos(w + Math.PI / 12) * 196, y: 200 + Math.sin(w + Math.PI / 12) * 196 };
+          return (
+            <g>
+              <line x1={l1.x} y1={l1.y} x2={l2.x} y2={l2.y} stroke="#3a4046" stroke-width="2" />
+              <text x={x} y={y} text-anchor="middle" dominant-baseline="central" class="mon">{m}</text>
+            </g>
+          );
+        })}
+      </svg>
+      <div class="scheibe__mitte">
+        <span class="label">jeden</span>
+        <strong>Freitag</strong>
+        <span class="label">HU · AU</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pt { padding: var(--s-10) 0; background: var(--graphite-900); color: var(--paper); overflow: hidden; }
+  .pt__in { display: grid; gap: var(--s-8); align-items: center; }
+  .pt__fakten { list-style: none; padding: 0; margin: 0 0 var(--s-7); display: grid; gap: 0; max-width: 30rem; border-top: 1px solid rgba(255,255,255,.12); }
+  .pt__fakten li { display: grid; grid-template-columns: 5rem 1fr; padding: var(--s-4) 0; border-bottom: 1px solid rgba(255,255,255,.12); font-size: var(--fs-lg); font-weight: 600; font-stretch: 85%; }
+  .pt__fakten .label { color: var(--steel-400); padding-top: 6px; }
+  .pt__btn { flex-wrap: wrap; }
+  .pt__btn .mono { font-family: var(--mono); font-weight: 500; font-size: var(--fs-sm); opacity: .8; }
+
+  .pt__scheibe { position: relative; width: min(100%, 440px); margin-inline: auto; aspect-ratio: 1; }
+  .scheibe { width: 100%; height: 100%; will-change: transform; }
+  .mon { fill: var(--steel-300); font: 600 30px var(--font); font-stretch: 70%; }
+  .scheibe__mitte {
+    position: absolute; inset: 22%; border-radius: 50%;
+    display: grid; place-content: center; text-align: center; gap: 6px;
+    background: var(--paper); color: var(--ink);
+    box-shadow: 0 0 0 10px rgba(246,197,0,.0), 0 30px 60px -20px rgba(0,0,0,.6);
+  }
+  .scheibe__mitte strong { font-size: clamp(2rem, 1.2rem + 3vw, 3.25rem); font-weight: 900; font-stretch: 62%; text-transform: uppercase; line-height: .9; }
+  .scheibe__mitte .label { color: var(--steel-500); }
+  @media (min-width: 960px) { .pt__in { grid-template-columns: 7fr 5fr; gap: var(--s-9); } }
+</style>

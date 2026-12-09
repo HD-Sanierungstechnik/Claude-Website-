@@ -1,0 +1,76 @@
+---
+import { WERKSTATT, OEFFNUNGSZEITEN } from "../data/werkstatt";
+import Platzhalter from "./Platzhalter.astro";
+const fmt = (z: [string, string]) => `${z[0]} – ${z[1]}`;
+---
+<section class="anf" id="anfahrt" aria-labelledby="anf-titel">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="anf-titel" data-reveal style="--i:1">So finden Sie uns.</h2>
+    </div>
+    <div class="anf__grid">
+      <div class="adresse" data-reveal>
+        <span class="label">Adresse</span>
+        <address>
+          <strong>{WERKSTATT.name}</strong><br />
+          {WERKSTATT.strasse}<br />
+          {WERKSTATT.plz} {WERKSTATT.ort}
+        </address>
+        <div class="adresse__links">
+          <a class="link-arrow" href={WERKSTATT.routeLink} target="_blank" rel="noopener">Route planen <span aria-hidden="true">↗</span></a>
+          <a class="link-arrow" href={WERKSTATT.telefonLink}>{WERKSTATT.telefonAnzeige}</a>
+          <a class="link-arrow" href={`mailto:${WERKSTATT.email}`}>E-Mail schreiben</a>
+        </div>
+      </div>
+
+      <div class="zeiten" data-reveal style="--i:1">
+        <span class="label">Öffnungszeiten</span>
+        <table>
+          <caption class="sr-only">Öffnungszeiten der Werkstatt</caption>
+          <tbody>
+            {OEFFNUNGSZEITEN.map((t, i) => (
+              <tr data-tag={i}>
+                <th scope="row">{t.name}</th>
+                <td>
+                  {t.zeiten === null && <span class="offen-frage">wird ergänzt</span>}
+                  {t.zeiten && t.zeiten.length === 0 && <span class="zu">geschlossen</span>}
+                  {t.zeiten && t.zeiten.length > 0 && t.zeiten.map((z) => <span class="slot">{fmt(z)}</span>)}
+                  {t.hinweis && <span class="hinweis">{t.hinweis}</span>}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="zeiten__fuss">Mittagspause 12:00 bis 12:45 Uhr.</p>
+      </div>
+
+      <Platzhalter class="anf__ph" ton="hell" motiv="Außenansicht von der Straße: Einfahrt, Schild und Tor, so dass man die Werkstatt beim ersten Besuch sofort erkennt." format="Querformat 16:9" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .anf { padding: var(--s-10) 0; background: var(--paper-hi); border-top: 1px solid var(--paper-line); }
+  .anf__grid { display: grid; gap: var(--s-7); }
+  .label { color: var(--steel-500); display: block; margin-bottom: var(--s-4); }
+  address { font-style: normal; font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.1rem); line-height: 1.2; font-stretch: 80%; }
+  address strong { font-weight: 800; }
+  .adresse__links { display: flex; flex-wrap: wrap; gap: var(--s-4) var(--s-6); margin-top: var(--s-6); }
+  table { width: 100%; border-collapse: collapse; border-top: 2px solid var(--ink); }
+  tr { border-bottom: 1px solid var(--paper-line); }
+  th, td { padding: var(--s-3) 0; text-align: left; vertical-align: top; }
+  th { font-weight: 600; width: 38%; }
+  td { font-family: var(--mono); font-size: var(--fs-sm); display: flex; flex-wrap: wrap; gap: 4px var(--s-4); }
+  .zu { color: var(--steel-500); }
+  .offen-frage { background: var(--signal); padding: 1px 8px; border-radius: 2px; font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .06em; }
+  .hinweis { flex-basis: 100%; color: var(--pen); font-family: var(--font); font-weight: 600; }
+  :global(tr.heute) { background: var(--paper); }
+  :global(tr.heute) th { position: relative; }
+  :global(tr.heute) th::after { content: "heute"; display: block; margin-top: 2px; font: 500 var(--fs-xs) var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--pen); }
+  .zeiten__fuss { margin-top: var(--s-3); font-size: var(--fs-sm); color: var(--ink-soft); }
+  .anf__grid :global(.anf__ph) { aspect-ratio: 4 / 3; min-height: 0; }
+  @media (min-width: 900px) {
+    .anf__grid { grid-template-columns: 1fr 1fr; column-gap: var(--s-9); }
+    .anf__grid :global(.anf__ph) { grid-column: 1 / -1; aspect-ratio: 21 / 8; }
+  }
+</style>

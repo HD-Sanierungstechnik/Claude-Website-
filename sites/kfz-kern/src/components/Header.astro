@@ -1,0 +1,62 @@
+---
+import { WERKSTATT } from "../data/werkstatt";
+import Status from "./Status.astro";
+const nav = [
+  ["Anliegen", "#anliegen"],
+  ["Leistungen", "#leistungen"],
+  ["Prüftag", "#prueftag"],
+  ["Anfahrt", "#anfahrt"],
+];
+---
+<header class="hdr on-dark">
+  <div class="wrap hdr__in">
+    <a class="mark" href="./" aria-label={`${WERKSTATT.name}, zur Startseite`}>
+      <span class="mark__name">Kern</span>
+      <span class="mark__sub label">Kfz-Werkstatt<br />Kleinabenberg</span>
+    </a>
+    <nav class="hdr__nav" aria-label="Hauptnavigation">
+      {nav.map(([t, h]) => <a href={h}>{t}</a>)}
+    </nav>
+    <div class="hdr__right">
+      <Status kompakt />
+      <a class="hdr__tel" href={WERKSTATT.telefonLink}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>
+        <span>{WERKSTATT.telefonAnzeige}</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .hdr {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--graphite-950) 88%, transparent);
+    backdrop-filter: blur(10px) saturate(1.2);
+    color: var(--paper);
+    border-bottom: 1px solid rgba(255,255,255,.07);
+  }
+  .hdr__in { display: flex; align-items: center; gap: var(--s-6); min-height: 68px; }
+  .mark { display: flex; align-items: center; gap: var(--s-3); text-decoration: none; }
+  .mark__name {
+    font-weight: 900; font-stretch: 62%; font-size: 2.1rem; line-height: 1; letter-spacing: -0.01em;
+    text-transform: uppercase; padding-bottom: 3px; border-bottom: 4px solid var(--signal);
+  }
+  .mark__sub { color: var(--steel-300); line-height: 1.3; font-size: 0.6875rem; }
+  .hdr__nav { display: none; gap: var(--s-6); margin-left: auto; }
+  .hdr__nav a { text-decoration: none; font-weight: 500; font-size: var(--fs-sm); color: var(--steel-300); transition: color var(--t-fast); }
+  .hdr__nav a:hover { color: var(--paper); }
+  .hdr__right { display: flex; align-items: center; gap: var(--s-5); margin-left: auto; }
+  .hdr__tel {
+    display: inline-flex; align-items: center; gap: var(--s-2);
+    min-height: 44px; padding: 0 var(--s-4);
+    font-family: var(--mono); font-size: var(--fs-sm); font-weight: 500; text-decoration: none;
+    color: var(--ink); background: var(--signal); border-radius: var(--radius);
+    transition: background-color var(--t-fast);
+  }
+  .hdr__tel:hover { background: var(--signal-hi); }
+  .hdr__tel svg { width: 18px; }
+  .hdr__right :global(.status) { display: none; }
+  @media (max-width: 559px) { .hdr__tel span { display: none; } .hdr__tel { padding: 0 14px; } }
+  @media (min-width: 900px) { .hdr__right :global(.status) { display: inline-flex; } }
+  @media (min-width: 1100px) { .hdr__nav { display: flex; } .hdr__right { margin-left: 0; } }
+</style>
