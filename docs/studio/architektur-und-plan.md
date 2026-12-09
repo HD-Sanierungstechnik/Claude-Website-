@@ -180,8 +180,8 @@ als viele mittelmäßige Funktionen bauen.
 6. **Video-KI:** Sollen auch Videos per KI erzeugt werden, oder nur hochgeladene Videos aufbereitet?
    (Der Leitfaden deckt nur Bild-KI ab; für Video müsste ich einen Dienst erst prüfen.)
 7. **Pilotprojekt:** Kfz-Werkstatt Thomas Kern (Abenberg). Die heutige Seite ist eine AUTOFIT-Netzwerkseite
-   ohne eigene Fotos. Offen: eigene Werkstattfotos vorhanden? Eigenständige Seite oder weiter AUTOFIT-Partner
-   (Logo/Maskottchen gehören dem Netzwerk)?
+   ohne eigene Fotos. **Entschieden:** Die neue Seite ist eigenständig (ohne AUTOFIT-Logo und -Maskottchen).
+   Echte Fotos und Videos liefert der Nutzer später; bis dahin werden Platzhalter klar als solche markiert.
 
 ## 7. Bewusste Entscheidungen von mir (bitte prüfen)
 
