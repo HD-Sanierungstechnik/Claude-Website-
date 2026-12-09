@@ -154,7 +154,7 @@ Jede Phase endet mit etwas, das du anfassen und bewerten kannst.
 | **0 Fundament** | PR 1 mergen; Monorepo, Linting, Tests, CI; Studio-Designsprache (Farben, Schrift, Raster) entwerfen | Klickbarer Studio-Rahmen, Designsprache zur Abnahme |
 | **1 Projekte, Briefing, Medien** | Projektliste, Workspaces, Briefing-Formular, Upload, Medienanalyse | Echtes Projekt anlegen und Medien analysiert sehen |
 | **2 Creative Direction** | Konzept-Schema, Prompts, Verbotsliste, drei Richtungen, Moodboard, Konzeptansicht | Drei Richtungen für ein echtes Projekt |
-| **3 Site-Kit + Build** | Technik-Bausteine (Ebenen, Scroll, Formulare, SEO), Build-Agent, Vorschau, Tests, Kritiker | **Pilot: erste komplette Seite** (Vorschlag: HD Sanierungstechnik selbst) |
+| **3 Site-Kit + Build** | Technik-Bausteine (Ebenen, Scroll, Formulare, SEO), Build-Agent, Vorschau, Tests, Kritiker | **Pilot: erste komplette Seite** (Kfz-Werkstatt Thomas Kern, Abenberg; Ausgangsseite: autofit.com/kern-thomas) |
 | **4 Bearbeitung + Versionen** | Abschnitt anklicken, gezielte Änderungen, Vorher/Nachher, Git-Versionen | Die sechs Beispiel-Anweisungen aus deiner Liste funktionieren |
 | **5 Bild-KI + Video** | Nano-Banana-Anbindung, Ebenen-Pipeline, Freigabe-Ansicht, Videoaufbereitung | Hero mit echten Ebenen und Text dahinter |
 | **6 Abgabe + Hosting** | Export, Veröffentlichung, Formulare live, Impressum/Datenschutz | Erste Seite online |
@@ -179,8 +179,9 @@ als viele mittelmäßige Funktionen bauen.
    erlauben, oder nur echte Kundenbilder + Bild-KI-Bearbeitung?
 6. **Video-KI:** Sollen auch Videos per KI erzeugt werden, oder nur hochgeladene Videos aufbereitet?
    (Der Leitfaden deckt nur Bild-KI ab; für Video müsste ich einen Dienst erst prüfen.)
-7. **Pilotprojekt:** Einverstanden, dass wir mit der Website von HD Sanierungstechnik als erstem
-   echten Projekt testen?
+7. **Pilotprojekt:** Kfz-Werkstatt Thomas Kern (Abenberg). Die heutige Seite ist eine AUTOFIT-Netzwerkseite
+   ohne eigene Fotos. Offen: eigene Werkstattfotos vorhanden? Eigenständige Seite oder weiter AUTOFIT-Partner
+   (Logo/Maskottchen gehören dem Netzwerk)?
 
 ## 7. Bewusste Entscheidungen von mir (bitte prüfen)
 
