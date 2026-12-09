@@ -1,0 +1,61 @@
+---
+import { Image } from "astro:assets";
+import Titel from "./Titel.astro";
+import b1 from "../assets/bilder/handlampe.jpg";
+import b2 from "../assets/bilder/werkzeug-lampe.jpg";
+import b3 from "../assets/bilder/bremse.jpg";
+import b4 from "../assets/bilder/abholung.jpg";
+const schritte = [
+  { bild: b1, alt: "Mechaniker leuchtet mit einer Handlampe unter das Auto", titel: "Anrufen", text: "Oder den Auftragszettel unten ausfüllen. Sie sagen, was Ihnen auffällt." },
+  { bild: b2, alt: "Werkzeugwagen mit Schraubenschlüsseln und brennender Handlampe", titel: "Termin", text: "Wir machen einen Termin aus. HU und AU gibt es freitags im Haus." },
+  { bild: b3, alt: "Mechaniker arbeitet mit Handlampe an Rad und Bremse", titel: "Reparatur", text: "Diagnose und Reparatur, für alle Marken und Baujahre." },
+  { bild: b4, alt: "Zwei Männer gehen an einem fertigen Auto in der Halle vorbei", titel: "Abholen", text: "Sie holen Ihr Auto ab und fahren weiter." },
+];
+---
+<section class="ablauf hell" aria-labelledby="ablauf-titel">
+  <div class="innen kopf">
+    <Titel id="ablauf-titel" zeilen={["Vom Anruf", "*bis zur Abholung."]} class="titel" />
+  </div>
+  <div class="pfeile" data-sicht aria-hidden="true">
+    {schritte.map((s, i) => (
+      <div class="chevron" style={`--i:${i}`}>
+        <Image src={s.bild} alt="" widths={[400, 700]} sizes="(min-width: 900px) 28vw, 50vw" />
+      </div>
+    ))}
+  </div>
+  <ol class="innen schritte">
+    {schritte.map((s, i) => (
+      <li data-auf style={`--i:${i}`}>
+        <span class="nr">{String(i + 1).padStart(2, "0")}</span>
+        <h3>{s.titel}</h3>
+        <p>{s.text}</p>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .ablauf { padding: 0 0 clamp(96px, 12vw, 180px); overflow: hidden; }
+  section :global(.titel) { font-size: var(--fs-h2); }
+  .pfeile {
+    --p: 1;
+    display: flex; justify-content: center; margin: clamp(48px, 7vw, 96px) 0 clamp(40px, 5vw, 72px);
+    padding-inline: var(--rand);
+  }
+  .chevron {
+    --k: clamp(0, calc(var(--p) * 3 - var(--i) * .35 - .4), 1);
+    flex: 0 0 auto; width: clamp(120px, 26vw, 400px); aspect-ratio: 1 / 1.08; margin-left: calc(clamp(120px, 26vw, 400px) * -.2);
+    clip-path: polygon(0 0, 62% 0, 100% 50%, 62% 100%, 0 100%, 38% 50%);
+    transform: translateX(calc((1 - var(--k)) * 40vw)); opacity: var(--k);
+  }
+  .chevron:first-child { margin-left: 0; }
+  .chevron :global(img) { width: 100%; height: 100%; object-fit: cover; filter: saturate(.85); transition: transform 1.2s var(--ease), filter .6s; }
+  .chevron:hover :global(img) { transform: scale(1.08); filter: saturate(1.05); }
+  .schritte { list-style: none; padding: 0; display: grid; gap: 32px; }
+  .schritte li { display: grid; gap: 8px; border-top: 1px solid var(--linie-hell); padding-top: 18px; }
+  .nr { font-size: var(--fs-klein); color: var(--nebel-dunkel); font-variant-numeric: tabular-nums; }
+  .schritte h3 { font-size: var(--fs-h3); }
+  .schritte p { color: #4a5557; max-width: 26ch; }
+  @media (min-width: 760px) { .schritte { grid-template-columns: repeat(4, 1fr); } }
+  @media (max-width: 759px) { .schritte { grid-template-columns: 1fr 1fr; } }
+</style>

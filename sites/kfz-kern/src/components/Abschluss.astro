@@ -1,0 +1,35 @@
+---
+import { WERKSTATT } from "../data/werkstatt";
+import Pfeil from "./Pfeil.astro";
+---
+<section class="ab dunkel" data-sicht aria-labelledby="ab-titel">
+  <div class="rahmen">
+    <video class="video" muted loop playsinline preload="none" poster="media/fenster.jpg" data-src="media/fenster.mp4" aria-hidden="true"></video>
+    <div class="schleier" aria-hidden="true"></div>
+    <div class="innen text">
+      <h2 id="ab-titel" class="zeilen titel" data-zeilen>
+        <span><span style="--z:0">Quietscht’s? Leuchtet’s?</span></span>
+        <span><span style="--z:1"><em class="zwei">Rufen Sie an.</em></span></span>
+      </h2>
+      <div class="knoepfe" data-auf style="--i:2">
+        <a class="pille pille--hell" href={WERKSTATT.telefonLink} data-ziel="anruf-abschluss">{WERKSTATT.telefonAnzeige}<span class="pfeil"><Pfeil /></span></a>
+        <a class="pille pille--rand" href="#anfrage">Lieber schreiben</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ab { --p: .5; padding: 0; }
+  .rahmen {
+    position: relative; min-height: 100svh; display: grid; align-items: end; overflow: hidden;
+    clip-path: inset(calc(clamp(0, .5 - var(--p), .5) * 16%) calc(clamp(0, .5 - var(--p), .5) * 12%));
+  }
+  .video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(calc(1.15 - var(--p) * .15)); }
+  .schleier { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,13,14,.2) 0%, rgba(11,13,14,.15) 45%, rgba(11,13,14,.85) 100%); }
+  .text { position: relative; padding: 0 0 clamp(56px, 8vw, 110px); display: grid; gap: 32px; }
+  .titel { font-size: clamp(2.8rem, 1.2rem + 6vw, 8rem); }
+  .titel em.zwei { color: var(--weiss); }
+  .knoepfe { display: flex; flex-wrap: wrap; gap: 12px; }
+  .knoepfe .pille--rand { color: var(--weiss); }
+</style>

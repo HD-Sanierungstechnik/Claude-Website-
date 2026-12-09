@@ -12,11 +12,11 @@ renameSync(join(out, "_astro"), join(out, "assets"));
 
 for (const f of readdirSync(out)) {
   if (!f.endsWith(".html")) continue;
-  let s = readFileSync(join(out, f), "utf8").replaceAll('"/_astro/', '"assets/').replaceAll('href="./"', 'href="index.html"');
+  let s = readFileSync(join(out, f), "utf8").replaceAll("/_astro/", "assets/").replaceAll('href="./"', 'href="index.html"');
   s = s.replace("<head>", '<head><script>document.documentElement.dataset.vorschau=""</script>');
   s = s.replace(
     /<title>(.*?)<\/title>/,
-    '<title>$1</title><meta name="claude:search" content="Vorschau der neuen Website einer freien Kfz-Werkstatt in Abenberg. Besucher wählen ihr Anliegen, sehen Leistungen, Öffnungszeiten und den Prüftag und füllen einen Auftragszettel aus. Dunkles Graphit mit Signalgelb, markierte Foto-Platzhalter. Werkstatt-Website, Handwerker-Homepage.">',
+    '<title>$1</title><meta name="claude:search" content="Vorschau der neuen Website einer freien Kfz-Werkstatt in Abenberg. Besucher wählen ihr Anliegen, sehen Leistungen, Öffnungszeiten und den Prüftag und füllen einen Auftragszettel aus. Filmische Werkstattbilder, große Schrift, Wechsel aus Dunkel und Hell. Werkstatt-Website, Handwerker-Homepage.">',
   );
   writeFileSync(join(out, f), s);
 }

@@ -10,7 +10,7 @@ npm install
 npm run dev                         # http://localhost:4321
 npm run build                       # fertige Seite in dist/
 node tools/vorschau.mjs             # Freigabe-Vorschau mit relativen Pfaden in dist-vorschau/
-python3 -m http.server 4321 -d dist & node e2e/screenshots.mjs   # Screenshots 375–1440 px + Überlauf-/Konsolenprüfung
+python3 -m http.server 4321 -d dist & node e2e/screenshots.mjs   # Screenshots (z. B. node e2e/screenshots.mjs http://localhost:4321/ 1440,768,390) + Überlauf-/Konsolenprüfung
 ```
 
 ## Veröffentlichen
@@ -25,5 +25,9 @@ Ohne PHP: `action` im Formular (`src/components/Anfrage.astro`) auf einen EU-For
 
 ## Fotos und Videos einsetzen
 
-Die Platzhalter (`<Platzhalter …>`) beschreiben jeweils das gewünschte Motiv. Echte Bilder als
-WebP/AVIF unter `src/assets/` ablegen und mit Astros `<Image>` statt des Platzhalters einbinden.
+Alle Fotos (`src/assets/bilder/`) und Videos (`public/media/`) stammen aus einer einzigen Pexels-Serie
+(freie Lizenz) und sind im Footer als Symbolbilder gekennzeichnet. Die Personen sind Modelle, nicht
+Thomas Kern. Für echte Aufnahmen die Dateien unter gleichem Namen und ähnlichem Bildausschnitt ersetzen:
+Fotos als JPG in `src/assets/bilder/` (Astro erzeugt WebP), Videos als H.264-MP4 ohne Ton, 8–12 s,
+Hero in 1920 px quer (`halle.mp4`) und 720 px hoch (`halle-hoch.mp4`), jeweils mit Standbild als JPG.
+Welche Motive fehlen, steht in `KONZEPT.md`. Danach den Symbolbild-Hinweis in `Footer.astro` und `Intro.astro` anpassen.

@@ -1,0 +1,92 @@
+---
+import { getImage } from "astro:assets";
+import { WERKSTATT } from "../data/werkstatt";
+import Pfeil from "./Pfeil.astro";
+import fuellung from "../assets/bilder/halle-werkbank.jpg";
+const bild = await getImage({ src: fuellung, width: 1800, format: "webp", quality: 72 });
+---
+<section class="szene dunkel" data-szene aria-labelledby="hero-titel">
+  <div class="buehne">
+    <div class="video-ebene">
+      <video class="video" autoplay muted loop playsinline preload="auto" poster="media/halle.jpg" data-video aria-hidden="true">
+        <source src="media/halle-hoch.mp4" type="video/mp4" media="(max-aspect-ratio: 4/5)" />
+        <source src="media/halle.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <div class="schleier" aria-hidden="true"></div>
+    <div class="nacht" aria-hidden="true"></div>
+
+    <div class="text">
+      <p class="ueber" data-auf>Freie Kfz-Werkstatt · Kleinabenberg bei Abenberg</p>
+      <h1 id="hero-titel" class="zeilen titel" data-zeilen>
+        <span><span style="--z:1">Wir finden,</span></span>
+        <span><span style="--z:2"><em class="zwei">was Ihr Auto hat.</em></span></span>
+      </h1>
+      <p class="unter" data-auf style="--i:3">Reparatur und Wartung für alle Marken. Freitags HU und AU direkt in der Werkstatt.</p>
+      <div class="knoepfe" data-auf style="--i:4">
+        <a class="pille pille--hell" href={WERKSTATT.telefonLink} data-ziel="anruf-hero">Anrufen · {WERKSTATT.telefonAnzeige}<span class="pfeil"><Pfeil /></span></a>
+        <a class="pille pille--rand" href="#anfrage">Anfrage schreiben</a>
+      </div>
+    </div>
+
+    <div class="marke" aria-hidden="true">
+      <span class="marke__wort" style={`background-image:url(${bild.src})`}>KERN</span>
+      <span class="marke__unter">Kfz-Werkstatt in Abenberg</span>
+    </div>
+
+    <div class="hinweis" aria-hidden="true"><span></span>Scrollen</div>
+    <div class="weiss" aria-hidden="true"></div>
+  </div>
+</section>
+
+<style>
+  .szene { position: relative; height: 100svh; --p: 0; --w: clamp(0, calc((var(--p) - .86) * 7.2), 1); }
+  :global(.js) .szene { height: 260vh; }
+  .buehne { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; place-items: center; }
+  .video-ebene { position: absolute; inset: 0; transform: scale(calc(1.04 + var(--p) * .22)); transform-origin: 60% 40%; will-change: transform; }
+  .video { width: 100%; height: 100%; object-fit: cover; }
+  .schleier { position: absolute; inset: 0; background:
+      linear-gradient(180deg, rgba(11,13,14,.55) 0%, rgba(11,13,14,.05) 38%, rgba(11,13,14,.25) 62%, rgba(11,13,14,.85) 100%),
+      radial-gradient(90% 70% at 50% 50%, transparent 40%, rgba(11,13,14,.45) 100%); }
+  .nacht { position: absolute; inset: 0; background: var(--nacht); opacity: clamp(0, calc((var(--p) - .12) * 2.2), .82); }
+
+  .text {
+    position: relative; z-index: 2; width: min(100% - 2 * var(--rand), 1100px); text-align: center;
+    display: grid; justify-items: center; gap: 22px; padding-top: 6vh;
+    opacity: clamp(0, calc(1 - var(--p) * 4), 1); transform: translateY(calc(var(--p) * -140px));
+  }
+  .ueber { font-size: var(--fs-klein); color: rgba(238,241,240,.75); letter-spacing: .01em; }
+  .titel { font-size: clamp(3rem, 1.2rem + 7.2vw, 8.75rem); line-height: .92; }
+  .titel em.zwei { color: var(--weiss); }
+  .unter { max-width: 30rem; font-size: var(--fs-lead); line-height: 1.35; color: rgba(238,241,240,.82); letter-spacing: -.015em; }
+  .knoepfe { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px; }
+  .knoepfe .pille--rand { color: var(--weiss); }
+
+  .marke {
+    position: absolute; z-index: 5; inset: 0; display: grid; place-content: center; justify-items: center; gap: 1vw; pointer-events: none;
+    opacity: clamp(0, calc((var(--p) - .22) * 4), 1);
+    transform: scale(calc(1.5 - clamp(0, (var(--p) - .22) * 1.8, 1) * .5));
+  }
+  .marke__wort {
+    font-weight: 900; font-stretch: 100%; font-size: clamp(7rem, 31vw, 34rem); line-height: .8; letter-spacing: -.06em;
+    color: transparent; -webkit-background-clip: text; background-clip: text;
+    background-size: cover; background-position: 50% calc(30% + var(--p) * 30%);
+    filter: drop-shadow(0 30px 60px rgba(0,0,0,calc(.35 - var(--w) * .25)));
+  }
+  /* Beim Übergang ins Helle bleibt die Wortmarke stehen und die Unterzeile wechselt von Weiß zu Nacht */
+  .marke__unter { font-size: clamp(1.1rem, .8rem + 1.4vw, 2.2rem); letter-spacing: -.03em; color: rgb(calc(238 - 227 * var(--w)) calc(241 - 228 * var(--w)) calc(240 - 226 * var(--w))); }
+  .hinweis { position: absolute; bottom: 28px; left: 50%; translate: -50% 0; z-index: 2; display: grid; justify-items: center; gap: 10px; font-size: .75rem; color: rgba(238,241,240,.6); opacity: clamp(0, calc(1 - var(--p) * 8), 1); }
+  .hinweis span { width: 1px; height: 44px; background: linear-gradient(rgba(238,241,240,0), rgba(238,241,240,.8)); animation: tropfen 2.2s var(--ease) infinite; transform-origin: top; }
+  @keyframes tropfen { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+  .weiss { position: absolute; inset: 0; z-index: 4; background: var(--weiss); opacity: var(--w); }
+
+  @media (max-width: 640px) {
+    .knoepfe { flex-direction: column; width: 100%; }
+    .knoepfe .pille { justify-content: space-between; }
+    .knoepfe .pille--rand { justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .szene { height: 100svh; }
+    .marke, .weiss, .nacht { display: none; }
+  }
+</style>

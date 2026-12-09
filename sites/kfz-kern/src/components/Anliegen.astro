@@ -1,28 +1,33 @@
 ---
+import { Image } from "astro:assets";
 import { ANLIEGEN } from "../data/werkstatt";
+import Titel from "./Titel.astro";
+import Pfeil from "./Pfeil.astro";
+import bild from "../assets/bilder/silhouette.jpg";
 ---
-<section class="anl" id="anliegen" aria-labelledby="anl-titel">
-  <div class="wrap anl__in">
-    <div class="sec-head anl__kopf">
-      <h2 id="anl-titel" data-reveal style="--i:1">Was hat Ihr Auto?</h2>
-      <p data-reveal style="--i:2">Sie müssen nicht wissen, wie das Teil heißt. Kreuzen Sie an, was Ihnen auffällt. Den Rest finden wir.</p>
+<section class="anl hell" id="anliegen" aria-labelledby="anl-titel">
+  <div class="innen raster">
+    <div class="links">
+      <p class="label">Ihr Anliegen</p>
+      <Titel id="anl-titel" zeilen={["Was hat", "*Ihr Auto?"]} class="titel" />
+      <p class="text" data-auf>Sie müssen nicht wissen, wie das Teil heißt. Wählen Sie, was Ihnen auffällt. Den Rest finden wir.</p>
+      <figure class="bild" data-auf style="--i:2">
+        <Image src={bild} alt="Mechaniker stützt sich im Gegenlicht auf eine Motorhaube" widths={[400, 700]} sizes="(min-width: 960px) 22vw, 60vw" />
+      </figure>
     </div>
-
-    <ol class="anl__liste" role="list">
+    <ol class="liste" role="list">
       {ANLIEGEN.map((a, i) => (
-        <li data-reveal style={`--i:${i % 4}`}>
+        <li>
           <details name="anliegen" class="punkt" open={i === 0}>
             <summary>
-              <span class="kaestchen" aria-hidden="true"><span class="kreuz">✕</span></span>
-              <span class="punkt__frage">{a.frage}</span>
-              <span class="punkt__nr label" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <span class="nr">{String(i + 1).padStart(2, "0")}</span>
+              <span class="frage">{a.frage}</span>
+              <span class="plus" aria-hidden="true"></span>
             </summary>
-            <div class="punkt__body">
+            <div class="antwort">
               <p>{a.antwort}</p>
-              <ul class="chips" aria-label="Passende Leistungen">
-                {a.leistungen.map((l) => <li>{l}</li>)}
-              </ul>
-              <a class="link-arrow" href="#anfrage" data-anliegen={a.id}>Genau das anfragen <span aria-hidden="true">→</span></a>
+              <p class="leist">{a.leistungen.join(" · ")}</p>
+              <a class="pille" href="#anfrage" data-anliegen={a.id}>Genau das anfragen<span class="pfeil"><Pfeil /></span></a>
             </div>
           </details>
         </li>
@@ -32,43 +37,33 @@ import { ANLIEGEN } from "../data/werkstatt";
 </section>
 
 <style>
-  .anl { padding: var(--s-10) 0; background: var(--paper); }
-  .anl__in { display: grid; gap: var(--s-5); }
-  .anl__liste { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
-  .anl__liste > li { border-bottom: 1px solid var(--paper-line); }
-  .punkt summary {
-    display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--s-5);
-    padding: var(--s-5) var(--s-2); cursor: pointer; list-style: none;
-    transition: background-color var(--t-fast);
-  }
-  .punkt summary::-webkit-details-marker { display: none; }
-  .punkt summary:hover { background: var(--paper-hi); }
-  .punkt__frage { font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); font-weight: 700; font-stretch: 80%; line-height: 1.15; }
-  .punkt__nr { color: var(--steel-500); }
-  .kaestchen {
-    position: relative; display: grid; place-items: center;
-    width: 30px; height: 30px; border: 2px solid var(--ink); border-radius: 2px; background: var(--paper-hi);
-  }
-  .kreuz {
-    font-size: 1.6rem; line-height: 1; font-weight: 700; color: var(--pen);
-    transform: scale(.3) rotate(-20deg); opacity: 0;
-    transition: transform var(--t-fast) var(--ease), opacity var(--t-fast);
-  }
-  .punkt[open] .kreuz { transform: scale(1) rotate(-6deg); opacity: 1; }
-  .punkt__body { display: grid; gap: var(--s-4); justify-items: start; padding: 0 var(--s-2) var(--s-6) calc(30px + var(--s-5) + var(--s-2)); max-width: 44rem; color: var(--ink-soft); }
-  .chips { display: flex; flex-wrap: wrap; gap: var(--s-2); list-style: none; margin: 0; padding: 0; }
-  .chips li { font-family: var(--mono); font-size: var(--fs-xs); padding: 5px 10px; border: 1px solid var(--paper-line); border-radius: 2px; background: var(--paper-hi); color: var(--ink); }
-  .punkt__body .link-arrow { color: var(--ink); }
-  .js .punkt[open] .punkt__body { animation: auf var(--t-slow) var(--ease); }
-  @keyframes auf { from { opacity: 0; transform: translateY(-6px); } }
-
+  .anl { padding: clamp(96px, 12vw, 180px) 0; background: var(--weiss-2); }
+  .raster { display: grid; gap: 56px; }
+  .links { display: grid; gap: 22px; align-content: start; }
+  section :global(.titel) { font-size: var(--fs-h2); }
+  .text { font-size: var(--fs-lead); line-height: 1.35; letter-spacing: -.02em; max-width: 24ch; color: #3c4648; }
+  .bild { margin: 12px 0 0; width: min(62%, 300px); aspect-ratio: 4 / 5; overflow: hidden; }
+  .bild :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .liste { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linie-hell); }
+  .liste > li { border-bottom: 1px solid var(--linie-hell); }
+  summary { display: grid; grid-template-columns: 3rem 1fr auto; align-items: baseline; gap: 12px; padding: 26px 0; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  .nr { font-size: var(--fs-klein); color: var(--nebel-dunkel); font-variant-numeric: tabular-nums; }
+  .frage { font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.6rem); letter-spacing: -.04em; line-height: 1.05; transition: transform .5s var(--ease), color .4s; }
+  summary:hover .frage { transform: translateX(10px); }
+  .punkt[open] .frage { color: var(--nacht); }
+  .punkt:not([open]) .frage { color: #3c4648; }
+  .plus { position: relative; width: 22px; height: 22px; align-self: center; }
+  .plus::before, .plus::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; background: currentColor; transition: transform .5s var(--ease); }
+  .plus::after { transform: rotate(90deg); }
+  .punkt[open] .plus::after { transform: rotate(0); }
+  .antwort { display: grid; gap: 16px; justify-items: start; padding: 0 0 32px 3.75rem; max-width: 40rem; color: #3c4648; }
+  .leist { font-size: var(--fs-klein); color: var(--nebel-dunkel); }
+  :global(.js) .punkt[open] .antwort { animation: auf .8s var(--ease); }
+  @keyframes auf { from { opacity: 0; transform: translateY(-8px); } }
   @media (min-width: 960px) {
-    .anl__in { grid-template-columns: 5fr 7fr; gap: var(--s-9); align-items: start; }
-    .anl__kopf { position: sticky; top: 120px; }
+    .raster { grid-template-columns: 5fr 7fr; gap: 8vw; align-items: start; }
+    .links { position: sticky; top: 110px; }
   }
-  @media (max-width: 559px) {
-    .punkt summary { gap: var(--s-4); }
-    .punkt__nr { display: none; }
-    .punkt__body { padding-left: var(--s-2); }
-  }
+  @media (max-width: 600px) { .antwort { padding-left: 0; } summary { grid-template-columns: 2.25rem 1fr auto; } .bild { display: none; } }
 </style>

@@ -1,83 +1,78 @@
-# Kfz-Werkstatt Thomas Kern · Konzept und Art Direction
+# Kfz-Werkstatt Thomas Kern · Konzept v2 „Halle im Morgenlicht“
 
-Stand: 9. Dezember 2026 · Status: erste Fassung zur Freigabe, Fotos und Videos folgen.
+Stand: 9. Dezember 2026 · Ersetzt die erste Fassung („Werkstattauftrag“). Grundlage: VIDEO 2 des Nutzers
+(Bildschirmaufnahme einer Immobilien-Website „FIND“), ausgewertet über Standbilder (2 pro Sekunde).
 
-## Ziel und Zielgruppe
+## 1 · Analyse VIDEO 2 (was dort gestalterisch passiert)
 
-- **Ein Ziel:** Der Besucher ruft an (oder füllt den Auftragszettel aus). Jeder Abschnitt führt dorthin.
-- **Wer kommt:** Autofahrer aus Abenberg und Umgebung, meist mit einem konkreten Problem
-  (Warnleuchte, Geräusch, Plakette fällig, Reifenwechsel). Oft auf dem Handy, oft kurz vor oder nach der Arbeit.
-- **Was sie fühlen sollen:** „Die kennen sich aus, die sind ehrlich, da rufe ich jetzt an.“
-  Keine Autohaus-Glätte, kein Baukasten-Look.
-
-## Leitidee: der Werkstattauftrag
-
-Jede Werkstatt arbeitet mit dem Auftragszettel: Kästchen ankreuzen, Fahrzeug eintragen, unterschreiben.
-Die Seite übernimmt dieses vertraute Ding:
-
-- **„Was hat Ihr Auto?“** Kunden wählen ihr Symptom in ihrer Sprache („Die Bremse quietscht“), nicht
-  den Fachbegriff. Das Kästchen bekommt ein Kreuz in Kugelschreiberblau. Selbstwirksamkeit statt Leistungsliste.
-- **„Genau das anfragen“** kreuzt das passende Kästchen im Auftragszettel unten automatisch an.
-- **Der Auftragszettel** ist das Formular: Papier auf Graphit, Abreißrand, Linien statt Kästen.
-- **Prüftag Freitag** als eigene Szene mit Monatsscheibe (erinnert an die Plakette, ohne sie nachzubilden).
-  Die Scheibe dreht sich beim Scrollen leicht.
-- **Notizzettel im Hero** mit Klebestreifen: die wichtigste Besonderheit (HU/AU im Haus) als Ebene vor dem Bild.
-
-## Tokens
-
-| Token | Wert | Warum |
+| Thema | Beobachtung in VIDEO 2 | Prinzip dahinter |
 |---|---|---|
-| Graphit | `#16191c` / `#101214` | Werkstattboden, ruhig, hochwertig |
-| Auftragspapier | `#eef0ec` / `#f8f9f6` | kühles Papier, bewusst kein Cremeweiß |
-| Signalgelb | `#f6c500` | Bodenmarkierung an der Hebebühne; **nur für Handlungen** (Anrufen, Absenden) |
-| Kugelschreiberblau | `#2447a8` | nur für „Ausgefülltes“: Kreuze, Eingaben, Fokus |
-| Schrift | Archivo (variabel, schmal 62 % für Überschriften, normal für Text) | technisch, kräftig, gut lesbar; lokal gehostet |
-| Zahlen/Zeiten | IBM Plex Mono 500 | Telefonnummer, Öffnungszeiten, Formularkopf |
-| Bewegung | 180 ms Hover, 700 ms Einblendung, eine Kurve | ruhig; `prefers-reduced-motion` schaltet alles ab |
+| Hero | Vollflächiges Foto (Himmel, Gebäude), Headline mittig, kleine Unterzeile, schwarzer Pillen-Button | Ein Bild, ein Satz, eine Handlung |
+| Scroll-Szene | Beim Scrollen verschwindet die Headline, das Gebäude wächst, Wolken liegen als Ebene davor, dann erscheint eine riesige Wortmarke, **in deren Buchstaben ein Foto sitzt** | Marke als Bild, Ebenen, Kamera-Bewegung statt Fade |
+| Übergang | Wolken lösen sich in Weiß auf, danach heller Abschnitt | Abschnitte gehen ineinander über, kein harter Schnitt |
+| Typografie | Eine neutrale Grotesk, mittleres Gewicht, eng gesetzt; riesige Einzelwörter („Buy“, „Sell“, „Rent“) neben winzigem Fließtext; zweifarbige Headlines (schwarz + grau: „Real Estate, *Rewired.*“) | Extreme Größenkontraste, Headlines als Bild |
+| Text-Animation | Absätze färben sich Wort für Wort beim Scrollen von Grau zu Schwarz | Lesen wird zur Bewegung |
+| Bildformen | Große Pfeil-/Chevron-Formen als Bildmasken, die nacheinander einfahren | Bild bekommt Form und Richtung (Fortschritt) |
+| Layout | Asymmetrisch: Label links klein, Text rechts groß; kleines Hochformat neben großem Querformat; Sticky-Liste mit Schritten | Editorial statt Kartenraster |
+| Dunkler Teil | Schwarzer Abschnitt mit riesiger Liste, Pfeil je Zeile, **Foto erscheint als Streifen hinter der Zeile** | Hover belohnt, ohne zu überladen |
+| Wechsel | Hell, dunkel, hell, dunkel, ein abschließendes Vollbild mit Satz und Button, dunkler Footer | Rhythmus durch Kontrast |
+| Farbe | Fast nur Schwarz, Weiß, Grau; Farbe kommt aus den Fotos | Bilder tragen die Stimmung |
 
-Bewusst vermieden: Cremeweiß + Serif + Rostrot, Verläufe, Glas-Karten, drei Icon-Karten, Emoji,
-Floskeln, zentrierter Hero mit zwei gleichen Buttons, nummerierte Mono-Überschriften über jedem Abschnitt.
+VIDEO 1 zeigt die Oberfläche des Website-Studios (Cremeweiß, Serif, Rostrot) und wird bewusst nicht fortgeführt.
 
-## Aufbau
+## 2 · Übertragung auf die Werkstatt
 
-1. **Hero:** „Quietscht’s? Leuchtet’s? Plakette fällig?“, ein großer Anruf-Button mit Nummer,
-   Live-Status (geöffnet/geschlossen, Zeitzone Berlin), Video-Platzhalter, Notiz „Freitag ist Prüftag“.
-2. **Was hat Ihr Auto?** Acht Anliegen als ankreuzbare Liste, funktioniert ohne JavaScript (`<details>`).
-3. **22 Leistungen** in vier Gruppen, wie ein Teileverzeichnis.
-4. **Freitag ist Prüftag:** HU/AU im Haus.
-5. **Eine Werkstatt mit Namen:** Thomas Kern und die Werkstatt (Fotos und Text folgen).
-6. **So finden Sie uns:** Adresse, Route, Öffnungszeiten mit „heute“-Markierung.
-7. **Auftragszettel:** Anfrage per E-Mail.
-8. Fußzeile, Impressum, Datenschutz. Auf dem Handy erscheint unten eine Leiste „Anrufen / Anfrage“,
-   sobald der Anruf-Button im Hero aus dem Bild ist.
+**Leitidee: die Halle im Morgenlicht.** Wo VIDEO 2 Himmel und Wolken hat, hat die Werkstatt Nebel,
+Gegenlicht durch hohe Fenster und die orange Handlampe unter dem Auto. Alle Bilder und Videos stammen
+aus **einer** Foto- und Videoserie (eine Halle, ein Licht, dieselben Autos), damit die Bildsprache durchgehend
+gleich ist. Kühles Blaugrau, eine warme Lichtquelle.
 
-## Faktenbasis
+| VIDEO 2 | Kern-Website |
+|---|---|
+| Hero-Foto mit Gebäude | Video: Halle im Gegenlicht, Auto auf der Hebebühne, Mechaniker mit Handlampe |
+| Wortmarke FIND mit Foto | Wortmarke **KERN** mit Werkstattfoto in den Buchstaben, Video blendet dahinter ab |
+| Wolken → Weiß | Nebel → helles Nebelweiß |
+| „This isn't just about real estate.“ Wort für Wort | „Freie Werkstatt in Kleinabenberg …“ Wort für Wort |
+| Chevrons mit Bildern | Vier Pfeile mit Bildern: Anrufen › Termin › Reparatur › Abholen |
+| „Real Estate, Rewired.“ zweifarbig | „Was hat *Ihr Auto?*“, „Freitag ist *Prüftag.*“ |
+| Buy / Sell / Rent mit Bildstreifen | Wartung / Bremsen / Reifen / Diagnose / Karosserie / Nachrüsten, Bild oder Video hinter der Zeile |
+| Abschluss-Vollbild | Video am Fenster: „Quietscht's? Leuchtet's? *Rufen Sie an.*“ + Auftragszettel |
+| Footer | Dunkel, Kontakt, riesige Wortmarke |
 
-Alle Fakten stammen aus der bisherigen Seite (Startseite und Impressum) und stehen zentral in
-`src/data/werkstatt.ts`. Korrigiert gegenüber der alten Seite: Tippfehler („Wilkommen“, „Reperatuen“),
-der falsche Samstags-Eintrag „00:00 bis 00:00 Uhr“ (jetzt sichtbar „wird ergänzt“), doppelte Leistungen
-zusammengefasst, AUTOFIT-Logo und Maskottchen entfernt, veraltete Paragrafenangaben weggelassen.
+## 3 · Techniken aus der Wissensdatenbank, die sichtbar umgesetzt sind
 
-## Offen, vor dem Go-live mit Thomas Kern klären
+- **Ebenen und Tiefe** (`techniken/ebenen-und-parallax.md`): Hero-Szene mit Video-Ebene, Verlaufsebene, Text-Ebene und Wortmarke; Parallax nur dezent.
+- **Zoom in die Szene, Szenenwechsel** (`techniken/scroll-animationen.md`): Video skaliert beim Scrollen, Farbwelt wechselt von Nacht zu Nebelweiß.
+- **Bild-Einblendung mit Eigenbewegung** [Q2]: breites Bild öffnet sich beim Scrollen (Clip-Maske), Pfeilbilder fahren gestaffelt ein.
+- **Sticky-Szene**: „Was hat Ihr Auto?“ bleibt links stehen, rechts wechselt der Inhalt.
+- **Text-Einblendung zeilenweise**: Headlines steigen aus einer Maske, Absatz färbt sich Wort für Wort.
+- **Mikrointeraktionen** (`techniken/mikrointeraktionen.md`): Bildstreifen hinter Leistungszeilen, Pfeil fährt mit, Buttons reagieren; auf Touch erscheinen die Bilder, sobald die Zeile in der Bildschirmmitte ist.
+- **Bild-Storyboard und Konsistenz** (`techniken/bild-und-video.md`): eine Serie, Reihenfolge erzählt den Weg vom Problem zum fertigen Auto.
+- **Performance und Barrierefreiheit**: nur `transform`, `opacity`, `clip-path`; `prefers-reduced-motion` schaltet Szenen ab; Inhalte ohne JavaScript lesbar; Videos stumm, mit Poster, Hochformat-Version fürs Handy.
 
-- [ ] Öffnungszeiten Samstag
-- [ ] Handwerkskammer und Berufsbezeichnung (Impressum)
-- [ ] Domain und geschäftliche E-Mail-Adresse (heute Hotmail), Absender in `public/anfrage.php`
-- [ ] Hosting-Anbieter (für Datenschutzerklärung); Datenschutz rechtlich prüfen lassen
-- [ ] Kurzer Text über Werkstatt und Team (seit wann, wer arbeitet mit)
-- [ ] Freigabe der Formulierungen „Ein Ansprechpartner“ und „Wer hier anruft, redet mit der Werkstatt“
-- [ ] Echte Google-Bewertungen? Nur echte, mit Quelle, keine erfundenen
-- [ ] Testanfrage über das Formular auf dem echten Hosting abschicken und Eingang prüfen
+## 4 · Tokens
 
-## Bildliste (für Fotograf oder Handy-Fotos)
+| | Wert |
+|---|---|
+| Nacht | `#0b0d0e` |
+| Nebelweiß | `#eef1f0` |
+| Nebel | `#9fb0b1` (zweite Headline-Farbe, Labels) |
+| Lampe | `#ff8a3d` (nur kleine Lichtpunkte: Status, aktive Zeile) |
+| Display/Text | Archivo, Gewicht 500, eng gesetzt; riesige Einzelwörter schmal (wdth 75) |
+| Akzentschrift | Instrument Serif kursiv, nur für die zweite Hälfte zweifarbiger Headlines |
+| Buttons | Pillenform: hell auf dunkel, dunkel auf hell |
 
-| Wo | Motiv | Format |
-|---|---|---|
-| Hero | Video 6 bis 10 s ohne Ton: Tor geht auf, Licht an, Auto auf der Hebebühne, Thomas Kern bei der Arbeit (nicht gestellt). Alternativ Foto | 4:5, min. 1600 px |
-| Werkstatt | Porträt Thomas Kern, Blick in die Kamera, Arbeitskleidung, Licht vom Tor | 4:5 |
-| Werkstatt | Detail: Hände an Bremsscheibe oder Diagnosegerät | 1:1 |
-| Werkstatt | Innenraum mit Hebebühne, aufgeräumt | 3:2 |
-| Anfahrt | Außenansicht von der Straße: Einfahrt, Schild, Tor | 16:9 |
+## 5 · Bilder und Videos
 
-Einheitlicher Look: Tageslicht, eher kühl, echte Werkstatt, keine Stockfotos mit Models.
-KI darf Licht und Schärfe verbessern, aber nichts hinzufügen (siehe `docs/wissen/`).
+Quelle: eine zusammenhängende Serie von Pexels (Pexels-Lizenz, kostenlos, kommerziell nutzbar).
+Geprüft auf fremde Marken: Bilder mit lesbaren Logos (Dickies, Castrol, Mopar u. a.) und eine Flagge wurden
+aussortiert oder beschnitten. Die abgebildete Person ist ein Fotomodell, **nicht Thomas Kern**; auf der Seite
+steht deshalb „Symbolbilder“. Sobald echte Fotos der Werkstatt da sind, werden sie in dieselben Rahmen gesetzt.
+
+Fehlende echte Motive (für einen späteren Foto-/Videotag): Außenansicht mit Schild, Thomas Kern bei der Arbeit,
+Hebebühne mit Kundenauto, Bremsenprüfstand, Reifenlager, HU-Prüfer am Freitag.
+
+## 6 · Offen vor dem Go-live
+
+Samstagszeiten, Handwerkskammer (Impressum), Domain und geschäftliche E-Mail, Hosting (Datenschutz),
+Text über die Werkstatt, echte Fotos, Testanfrage über das Formular.

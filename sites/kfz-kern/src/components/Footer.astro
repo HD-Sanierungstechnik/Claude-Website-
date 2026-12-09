@@ -1,45 +1,50 @@
 ---
 import { WERKSTATT } from "../data/werkstatt";
 ---
-<footer class="ftr on-dark">
-  <div class="wrap ftr__in">
+<footer class="ftr dunkel">
+  <div class="innen spalten">
     <div>
-      <span class="ftr__name">Kern</span>
-      <p>{WERKSTATT.name}<br />{WERKSTATT.strasse} · {WERKSTATT.plz} {WERKSTATT.ort}</p>
+      <p class="label">Werkstatt</p>
+      <p>{WERKSTATT.name}<br />{WERKSTATT.strasse}<br />{WERKSTATT.plz} {WERKSTATT.ort}</p>
     </div>
-    <div class="ftr__kontakt">
-      <a href={WERKSTATT.telefonLink}>{WERKSTATT.telefonAnzeige}</a>
-      <a href={`mailto:${WERKSTATT.email}`}>{WERKSTATT.email}</a>
+    <div>
+      <p class="label">Kontakt</p>
+      <p><a href={WERKSTATT.telefonLink}>{WERKSTATT.telefonAnzeige}</a><br /><a href={`mailto:${WERKSTATT.email}`}>{WERKSTATT.email}</a></p>
     </div>
-    <nav class="ftr__recht" aria-label="Rechtliches">
-      <a href="impressum.html">Impressum</a>
-      <a href="datenschutz.html">Datenschutz</a>
+    <div>
+      <p class="label">Öffnungszeiten</p>
+      <p>Mo–Fr 8:00–12:00 und 12:45–18:00<br />HU/AU freitags</p>
+    </div>
+    <nav aria-label="Rechtliches">
+      <p class="label">Rechtliches</p>
+      <p><a href="impressum.html">Impressum</a><br /><a href="datenschutz.html">Datenschutz</a></p>
     </nav>
   </div>
+  <p class="innen nachweis">Fotos und Videos sind Symbolbilder (Pexels-Lizenz) und zeigen nicht die Werkstatt Kern.</p>
+  <p class="marke" aria-hidden="true">KERN</p>
 </footer>
-<div class="mbar" data-mbar>
-  <a class="btn" href={WERKSTATT.telefonLink} data-ziel="anruf-leiste">Anrufen</a>
-  <a class="mbar__zwei" href="#anfrage">Anfrage</a>
+<div class="leiste" data-leiste>
+  <a class="pille pille--hell" href={WERKSTATT.telefonLink} data-ziel="anruf-leiste">Anrufen</a>
+  <a class="pille pille--rand" href="#anfrage">Anfrage</a>
 </div>
 
 <style>
-  .ftr { background: var(--graphite-950); color: var(--steel-300); padding: var(--s-8) 0 calc(var(--s-8) + 72px); border-top: 1px solid rgba(255,255,255,.08); font-size: var(--fs-sm); }
-  .ftr__in { display: grid; gap: var(--s-6); }
-  .ftr__name { display: inline-block; font-weight: 900; font-stretch: 62%; font-size: 2.4rem; line-height: 1; text-transform: uppercase; color: var(--paper); border-bottom: 4px solid var(--signal); margin-bottom: var(--s-3); }
-  .ftr__kontakt, .ftr__recht { display: grid; gap: var(--s-2); align-content: start; }
-  .ftr a { text-decoration: none; }
-  .ftr a:hover { color: var(--paper); text-decoration: underline; }
-  @media (min-width: 800px) { .ftr__in { grid-template-columns: 2fr 1.4fr 1fr; } .ftr { padding-bottom: var(--s-8); } }
-
-  .mbar {
+  .ftr { padding: clamp(72px, 9vw, 120px) 0 0; overflow: hidden; border-top: 1px solid var(--linie-dunkel); font-size: .9375rem; }
+  .spalten { display: grid; gap: 36px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .spalten .label { margin-bottom: 10px; }
+  .spalten p { color: rgba(238,241,240,.8); line-height: 1.6; }
+  .spalten a { text-decoration: none; }
+  .spalten a:hover { text-decoration: underline; }
+  .nachweis { margin-top: 48px; font-size: .75rem; color: rgba(238,241,240,.45); }
+  .marke { font-weight: 900; font-size: 34vw; line-height: .74; letter-spacing: -.07em; text-align: center; margin: 3vw 0 -3vw; color: var(--nacht-3); user-select: none; }
+  .leiste {
     position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 60;
-    display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; padding: 8px;
-    background: rgba(16,18,20,.92); backdrop-filter: blur(10px); border-radius: 6px;
-    box-shadow: 0 12px 30px -10px rgba(0,0,0,.6);
-    transform: translateY(140%); transition: transform 320ms var(--ease);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px; border-radius: 999px;
+    background: rgba(11,13,14,.86); backdrop-filter: blur(12px); color: var(--weiss);
+    transform: translateY(150%); transition: transform .5s var(--ease);
   }
-  :global(.mbar.ist-sichtbar) { transform: none; }
-  .mbar .btn { min-height: 52px; }
-  .mbar__zwei { display: grid; place-items: center; color: var(--paper); font-weight: 700; text-decoration: none; border: 1px solid rgba(255,255,255,.25); border-radius: var(--radius); }
-  @media (min-width: 800px) { .mbar { display: none; } }
+  .leiste .pille { justify-content: center; min-height: 48px; padding: 0 16px; }
+  :global(.leiste.ist-sichtbar) { transform: none; }
+  @media (min-width: 900px) { .leiste { display: none; } }
+  @media (max-width: 899px) { .ftr { padding-bottom: 80px; } }
 </style>

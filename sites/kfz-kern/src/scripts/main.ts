@@ -1,61 +1,121 @@
 import { status, jetztBerlin } from "./oeffnung";
 
 const reduziert = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const ohneHover = matchMedia("(hover: none)").matches;
+const $$ = <T extends Element = HTMLElement>(s: string) => [...document.querySelectorAll<T>(s)] as T[];
+const klemm = (v: number) => Math.min(1, Math.max(0, v));
 
-// 1 · Live-Status und "heute" in der Zeitentabelle
+// 1 · Öffnungsstatus (Zeitzone Berlin) und "heute" in der Tabelle
 function aktualisiereStatus() {
   const s = status();
-  document.querySelectorAll<HTMLElement>("[data-status]").forEach((el) => {
-    el.dataset.offen = s.offen === null ? "unklar" : s.offen ? "ja" : "nein";
-    const t = el.querySelector("[data-status-text]");
-    if (t) t.textContent = s.text;
-  });
+  const offen = s.offen === null ? "unklar" : s.offen ? "ja" : "nein";
+  $$("[data-status-punkt]").forEach((el) => (el.dataset.offen = offen));
+  $$("[data-status-text]").forEach((el) => (el.textContent = s.text));
   const { tag } = jetztBerlin();
-  document.querySelectorAll("tr[data-tag]").forEach((tr) => tr.classList.toggle("heute", Number((tr as HTMLElement).dataset.tag) === tag));
+  $$("tr[data-tag]").forEach((tr) => tr.classList.toggle("heute", Number(tr.dataset.tag) === tag));
 }
 aktualisiereStatus();
 setInterval(aktualisiereStatus, 60_000);
 
-// 2 · Einblendungen beim Scrollen
-const io = new IntersectionObserver(
-  (eintraege) => eintraege.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }),
-  { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
+// 2 · Headlines steigen aus der Maske, Blöcke blenden ein
+const sichtbar = new IntersectionObserver(
+  (es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("ist-da"); sichtbar.unobserve(e.target); } }),
+  { rootMargin: "0px 0px -10% 0px", threshold: 0.15 },
 );
-document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
+$$("[data-zeilen], [data-auf]").forEach((el) => sichtbar.observe(el));
 
-// 3 · Dezente Tiefe: Ebenen im Hero und die Prüfscheibe bewegen sich mit dem Scrollen
-if (!reduziert && matchMedia("(min-width: 960px)").matches) {
-  const ebenen = [...document.querySelectorAll<HTMLElement>("[data-parallax]")];
-  const scheibe = document.querySelector<SVGElement>("[data-dreh]");
-  let laeuft = false;
-  const rahmen = () => {
-    const y = scrollY;
-    if (y < innerHeight * 1.5) ebenen.forEach((el) => { el.style.transform = `translate3d(0, ${y * Number(el.dataset.parallax)}px, 0)`; });
-    if (scheibe) {
-      const r = scheibe.getBoundingClientRect();
-      const p = (innerHeight - r.top) / (innerHeight + r.height);
-      if (p > -0.2 && p < 1.2) scheibe.style.transform = `rotate(${(p - 0.5) * -60}deg)`;
+// 3 · Scroll-Fortschritt als CSS-Variable --p (Hero-Szene, Bildmasken, Parallax)
+const szenen = $$("[data-szene]");
+const sichtElemente = $$("[data-sicht]");
+const zeilen = $$("[data-zeile]");
+const nav = document.querySelector<HTMLElement>("[data-nav]");
+const leiste = document.querySelector<HTMLElement>("[data-leiste]");
+const anfrage = document.querySelector<HTMLElement>("#anfrage");
+let geplant = false;
+
+function rahmen() {
+  geplant = false;
+  const vh = innerHeight;
+  if (!reduziert) {
+    for (const s of szenen) {
+      const r = s.getBoundingClientRect();
+      if (r.bottom < -50 || r.top > vh) continue;
+      s.style.setProperty("--p", klemm(-r.top / (r.height - vh)).toFixed(4));
     }
-    laeuft = false;
-  };
-  addEventListener("scroll", () => { if (!laeuft) { laeuft = true; requestAnimationFrame(rahmen); } }, { passive: true });
-  rahmen();
+    for (const el of sichtElemente) {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > vh + 100) continue;
+      el.style.setProperty("--p", klemm((vh - r.top) / (vh + r.height)).toFixed(4));
+    }
+  }
+  const heroEnde = szenen[0] ? szenen[0].getBoundingClientRect().bottom : 0;
+  // Navigation: über dem Hero durchsichtig, danach fest; Farbe je nach Abschnitt darunter
+  if (nav && !nav.hasAttribute("data-immer-fest")) {
+    const hr = szenen[0]?.getBoundingClientRect();
+    // Ab der weißen Blende am Hero-Ende (p > 0.8) braucht die Navigation schon ihren festen, hellen Grund
+    const inBlende = hr ? -hr.top / (hr.height - vh) > 0.86 && hr.bottom > 0 : false;
+    nav.classList.toggle("ist-fest", heroEnde < 80 || inBlende);
+    const unter = document.elementsFromPoint(innerWidth / 2, 70).find((e) => e.closest("section, footer") && !e.closest("[data-nav]"));
+    nav.classList.toggle("auf-dunkel", !inBlende && !!unter?.closest(".dunkel"));
+  }
+  // Mobile Leiste: nach dem Hero sichtbar, nicht über dem Formular
+  if (leiste) {
+    const ar = anfrage?.getBoundingClientRect();
+    const amFormular = ar ? ar.top < vh * 0.8 && ar.bottom > 0 : false;
+    leiste.classList.toggle("ist-sichtbar", heroEnde < vh * 0.3 && !amFormular);
+  }
+  // Leistungen auf Touch-Geräten: die Zeile in der Bildschirmmitte zeigt ihr Bild
+  if (ohneHover) {
+    let beste: HTMLElement | null = null;
+    let abstand = Infinity;
+    for (const z of zeilen) {
+      const r = z.getBoundingClientRect();
+      const d = Math.abs(r.top + r.height / 2 - vh / 2);
+      if (d < abstand && d < vh * 0.25) { abstand = d; beste = z; }
+    }
+    for (const z of zeilen) {
+      const an = z === beste;
+      if (z.classList.contains("ist-aktiv") !== an) { z.classList.toggle("ist-aktiv", an); spieleVideo(z, an); }
+    }
+  }
 }
+const planen = () => { if (!geplant) { geplant = true; requestAnimationFrame(rahmen); } };
+addEventListener("scroll", planen, { passive: true });
+addEventListener("resize", planen);
 
-// 4 · "Genau das anfragen" kreuzt das passende Kästchen im Auftragszettel an
-document.querySelectorAll<HTMLAnchorElement>("[data-anliegen]").forEach((a) =>
+// 4 · Videos: erst laden, wenn sie gebraucht werden; nur abspielen, wenn sichtbar
+function ladeVideo(v: HTMLVideoElement) {
+  if (v.dataset.src && !v.getAttribute("src")) { v.src = v.dataset.src; v.load(); }
+}
+function spieleVideo(z: Element, an: boolean) {
+  const v = z.querySelector<HTMLVideoElement>("video");
+  if (!v) return;
+  if (an) { ladeVideo(v); if (!reduziert) v.play().catch(() => {}); } else v.pause();
+}
+const videoBeobachter = new IntersectionObserver((es) => es.forEach((e) => {
+  const v = e.target as HTMLVideoElement;
+  if (e.isIntersecting) { ladeVideo(v); if (!reduziert && !v.closest("[data-zeile]")) v.play().catch(() => {}); }
+  else v.pause();
+}), { rootMargin: "200px 0px" });
+$$<HTMLVideoElement>("video").forEach((v) => videoBeobachter.observe(v));
+if (reduziert) $$<HTMLVideoElement>("[data-video]").forEach((v) => { v.autoplay = false; v.pause(); });
+for (const z of zeilen) {
+  z.addEventListener("mouseenter", () => spieleVideo(z, true));
+  z.addEventListener("mouseleave", () => spieleVideo(z, false));
+}
+rahmen();
+
+// 5 · "Genau das anfragen" wählt das passende Anliegen im Formular
+$$<HTMLAnchorElement>("[data-anliegen]").forEach((a) =>
   a.addEventListener("click", () => {
     const box = document.querySelector<HTMLInputElement>(`[data-anliegen-box="${a.dataset.anliegen}"]`);
     if (box) box.checked = true;
-    setTimeout(() => document.querySelector<HTMLInputElement>('#anfrage input[name="fahrzeug"]')?.focus({ preventScroll: true }), 600);
   }),
 );
 
-// 5 · Auftragszettel: Datum, Zeitstempel, freundliche Prüfung vor dem Absenden
+// 6 · Formular: Zeitstempel (Spamschutz), freundliche Prüfung, Vorschau-Hinweis
 const form = document.querySelector<HTMLFormElement>("#anfrage form");
 if (form) {
-  const datum = form.querySelector("[data-auftragsdatum]");
-  if (datum) datum.textContent = new Date().toLocaleDateString("de-DE");
   const ts = form.querySelector<HTMLInputElement>("[data-ts]");
   if (ts) ts.value = String(Math.floor(Date.now() / 1000));
   const fehler = form.querySelector<HTMLElement>("[data-fehler]")!;
@@ -65,8 +125,8 @@ if (form) {
   }
   form.addEventListener("submit", (ev) => {
     const vorschau = document.documentElement.dataset.vorschau !== undefined;
-    const leer = [...form.querySelectorAll<HTMLInputElement>("[required]")].filter((f) => (f.type === "checkbox" ? !f.checked : !f.value.trim()));
-    form.querySelectorAll("[aria-invalid]").forEach((f) => f.removeAttribute("aria-invalid"));
+    const leer = $$<HTMLInputElement>("#anfrage [required]").filter((f) => (f.type === "checkbox" ? !f.checked : !f.value.trim()));
+    form.querySelectorAll("[aria-invalid]").forEach((f) => f.setAttribute("aria-invalid", "false"));
     if (leer.length) {
       ev.preventDefault();
       leer.forEach((f) => f.setAttribute("aria-invalid", "true"));
@@ -75,21 +135,9 @@ if (form) {
       fehler.hidden = false;
       leer[0].focus();
     } else if (vorschau) {
-      // Klickbare Vorschau ohne PHP: nichts wird verschickt, das sagen wir offen.
       ev.preventDefault();
       fehler.textContent = "Vorschau: Hier wird nichts verschickt. Auf der fertigen Seite geht die Anfrage per E-Mail an die Werkstatt.";
       fehler.hidden = false;
     }
   });
-}
-
-// 6 · Mobile Leiste erscheint, sobald der Anruf-Button im Hero aus dem Bild ist
-const leiste = document.querySelector("[data-mbar]");
-const ruf = document.querySelector("#anrufen");
-const anfrage = document.querySelector("#anfrage");
-if (leiste && ruf) {
-  let rufWeg = false, anfrageDa = false;
-  const setze = () => leiste.classList.toggle("ist-sichtbar", rufWeg && !anfrageDa);
-  new IntersectionObserver(([e]) => { rufWeg = !e.isIntersecting && e.boundingClientRect.top < 0; setze(); }).observe(ruf);
-  if (anfrage) new IntersectionObserver(([e]) => { anfrageDa = e.isIntersecting; setze(); }, { threshold: 0.15 }).observe(anfrage);
 }

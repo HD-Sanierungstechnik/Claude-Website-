@@ -1,76 +1,71 @@
 ---
 import { WERKSTATT, OEFFNUNGSZEITEN } from "../data/werkstatt";
-import Platzhalter from "./Platzhalter.astro";
-const fmt = (z: [string, string]) => `${z[0]} – ${z[1]}`;
+import Titel from "./Titel.astro";
+import Pfeil from "./Pfeil.astro";
 ---
-<section class="anf" id="anfahrt" aria-labelledby="anf-titel">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 id="anf-titel" data-reveal style="--i:1">So finden Sie uns.</h2>
+<section class="anf hell" id="anfahrt" aria-labelledby="anf-titel">
+  <div class="innen kopf">
+    <div>
+      <p class="label">Anfahrt und Öffnungszeiten</p>
+      <Titel id="anf-titel" zeilen={["So finden", "*Sie uns."]} class="titel" />
     </div>
-    <div class="anf__grid">
-      <div class="adresse" data-reveal>
-        <span class="label">Adresse</span>
-        <address>
-          <strong>{WERKSTATT.name}</strong><br />
-          {WERKSTATT.strasse}<br />
-          {WERKSTATT.plz} {WERKSTATT.ort}
-        </address>
-        <div class="adresse__links">
-          <a class="link-arrow" href={WERKSTATT.routeLink} target="_blank" rel="noopener">Route planen <span aria-hidden="true">↗</span></a>
-          <a class="link-arrow" href={WERKSTATT.telefonLink}>{WERKSTATT.telefonAnzeige}</a>
-          <a class="link-arrow" href={`mailto:${WERKSTATT.email}`}>E-Mail schreiben</a>
-        </div>
+    <div class="adresse" data-auf>
+      <address>{WERKSTATT.name}<br />{WERKSTATT.strasse}<br />{WERKSTATT.plz} {WERKSTATT.ort}</address>
+      <div class="links">
+        <a class="pille" href={WERKSTATT.routeLink} target="_blank" rel="noopener">Route planen<span class="pfeil"><Pfeil /></span></a>
+        <a class="pille pille--rand" href={`mailto:${WERKSTATT.email}`}>E-Mail schreiben</a>
       </div>
-
-      <div class="zeiten" data-reveal style="--i:1">
-        <span class="label">Öffnungszeiten</span>
-        <table>
-          <caption class="sr-only">Öffnungszeiten der Werkstatt</caption>
-          <tbody>
-            {OEFFNUNGSZEITEN.map((t, i) => (
-              <tr data-tag={i}>
-                <th scope="row">{t.name}</th>
-                <td>
-                  {t.zeiten === null && <span class="offen-frage">wird ergänzt</span>}
-                  {t.zeiten && t.zeiten.length === 0 && <span class="zu">geschlossen</span>}
-                  {t.zeiten && t.zeiten.length > 0 && t.zeiten.map((z) => <span class="slot">{fmt(z)}</span>)}
-                  {t.hinweis && <span class="hinweis">{t.hinweis}</span>}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <p class="zeiten__fuss">Mittagspause 12:00 bis 12:45 Uhr.</p>
-      </div>
-
-      <Platzhalter class="anf__ph" ton="hell" motiv="Außenansicht von der Straße: Einfahrt, Schild und Tor, so dass man die Werkstatt beim ersten Besuch sofort erkennt." format="Querformat 16:9" />
     </div>
+  </div>
+
+  <div class="innen zeiten">
+    <p class="gross" aria-hidden="true" data-auf><span>Mo–Fr</span> <span>8–18</span></p>
+    <div class="status-zeile" data-auf style="--i:1">
+      <span class="punkt" data-status-punkt></span><span data-status-text>Montag bis Freitag, 8 bis 18 Uhr</span>
+    </div>
+    <table>
+      <caption class="sr-only">Öffnungszeiten der Werkstatt</caption>
+      <tbody>
+        {OEFFNUNGSZEITEN.map((t, i) => (
+          <tr data-tag={i}>
+            <th scope="row">{t.name}</th>
+            <td>
+              {t.zeiten === null && <span class="offen">wird ergänzt</span>}
+              {t.zeiten && t.zeiten.length === 0 && <span class="zu">geschlossen</span>}
+              {t.zeiten && t.zeiten.length > 0 && t.zeiten.map((z) => <span>{z[0]}–{z[1]}</span>)}
+            </td>
+            <td class="hinw">{t.hinweis ?? ""}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
   </div>
 </section>
 
 <style>
-  .anf { padding: var(--s-10) 0; background: var(--paper-hi); border-top: 1px solid var(--paper-line); }
-  .anf__grid { display: grid; gap: var(--s-7); }
-  .label { color: var(--steel-500); display: block; margin-bottom: var(--s-4); }
-  address { font-style: normal; font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.1rem); line-height: 1.2; font-stretch: 80%; }
-  address strong { font-weight: 800; }
-  .adresse__links { display: flex; flex-wrap: wrap; gap: var(--s-4) var(--s-6); margin-top: var(--s-6); }
-  table { width: 100%; border-collapse: collapse; border-top: 2px solid var(--ink); }
-  tr { border-bottom: 1px solid var(--paper-line); }
-  th, td { padding: var(--s-3) 0; text-align: left; vertical-align: top; }
-  th { font-weight: 600; width: 38%; }
-  td { font-family: var(--mono); font-size: var(--fs-sm); display: flex; flex-wrap: wrap; gap: 4px var(--s-4); }
-  .zu { color: var(--steel-500); }
-  .offen-frage { background: var(--signal); padding: 1px 8px; border-radius: 2px; font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .06em; }
-  .hinweis { flex-basis: 100%; color: var(--pen); font-family: var(--font); font-weight: 600; }
-  :global(tr.heute) { background: var(--paper); }
-  :global(tr.heute) th { position: relative; }
-  :global(tr.heute) th::after { content: "heute"; display: block; margin-top: 2px; font: 500 var(--fs-xs) var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--pen); }
-  .zeiten__fuss { margin-top: var(--s-3); font-size: var(--fs-sm); color: var(--ink-soft); }
-  .anf__grid :global(.anf__ph) { aspect-ratio: 4 / 3; min-height: 0; }
-  @media (min-width: 900px) {
-    .anf__grid { grid-template-columns: 1fr 1fr; column-gap: var(--s-9); }
-    .anf__grid :global(.anf__ph) { grid-column: 1 / -1; aspect-ratio: 21 / 8; }
-  }
+  .anf { padding: clamp(96px, 12vw, 180px) 0; background: var(--weiss-2); }
+  .kopf { display: grid; gap: 40px; align-items: end; }
+  .kopf > div:first-child { display: grid; gap: 22px; }
+  section :global(.titel) { font-size: var(--fs-h2); }
+  address { font-style: normal; font-size: var(--fs-h3); letter-spacing: -.04em; line-height: 1.12; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .zeiten { margin-top: clamp(64px, 9vw, 140px); display: grid; gap: 28px; }
+  .gross { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 4vw; font-size: var(--fs-riesig); font-weight: 500; font-stretch: 82%; letter-spacing: -.06em; line-height: .82; border-bottom: 1px solid var(--linie-hell); padding-bottom: 24px; }
+  .gross span:last-child { font-family: var(--serif); font-style: italic; font-weight: 400; font-stretch: 100%; letter-spacing: -.03em; color: var(--nebel-dunkel); }
+  .status-zeile { display: flex; align-items: center; gap: 10px; font-size: var(--fs-klein); color: #3c4648; }
+  .punkt { width: 8px; height: 8px; border-radius: 50%; background: var(--nebel); }
+  :global(.punkt[data-offen="ja"]) { background: #2fb760; box-shadow: 0 0 0 4px rgba(47,183,96,.15); }
+  :global(.punkt[data-offen="nein"]) { background: var(--lampe); }
+  table { border-collapse: collapse; width: 100%; max-width: 760px; font-variant-numeric: tabular-nums; }
+  tr { border-bottom: 1px solid var(--linie-hell); }
+  th, td { text-align: left; padding: 12px 16px 12px 0; vertical-align: top; font-weight: 400; }
+  th { width: 34%; }
+  td span { margin-right: 18px; white-space: nowrap; }
+  .zu { color: var(--nebel-dunkel); }
+  .offen { background: var(--nacht); color: var(--weiss); padding: 2px 10px; border-radius: 999px; font-size: var(--fs-klein); }
+  .hinw { color: var(--nebel-dunkel); font-size: var(--fs-klein); }
+  :global(tr.heute) th { font-weight: 600; }
+  :global(tr.heute) th::after { content: "heute"; display: block; font-size: var(--fs-klein); font-weight: 500; color: var(--lampe); }
+  @media (min-width: 900px) { .kopf { grid-template-columns: 7fr 5fr; } }
+  @media (max-width: 600px) { .hinw { display: none; } th { width: 42%; } }
 </style>

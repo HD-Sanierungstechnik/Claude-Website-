@@ -1,27 +1,31 @@
 ---
 import Base from "../layouts/Base.astro";
-import Header from "../components/Header.astro";
-import Hero from "../components/Hero.astro";
+import Nav from "../components/Nav.astro";
+import HeroSzene from "../components/HeroSzene.astro";
+import Intro from "../components/Intro.astro";
+import Ablauf from "../components/Ablauf.astro";
 import Anliegen from "../components/Anliegen.astro";
 import Leistungen from "../components/Leistungen.astro";
 import Prueftag from "../components/Prueftag.astro";
-import Werkstatt from "../components/Werkstatt.astro";
 import Anfahrt from "../components/Anfahrt.astro";
+import Abschluss from "../components/Abschluss.astro";
 import Anfrage from "../components/Anfrage.astro";
 import Footer from "../components/Footer.astro";
 ---
 <Base
   title="Kfz-Werkstatt Thomas Kern · Abenberg · alle Marken, HU/AU freitags"
-  description="Freie Kfz-Werkstatt in Kleinabenberg bei Abenberg: Inspektion, Bremsen, Reifen, Klima, Unfallreparatur und freitags HU/AU im Haus. Jetzt anrufen: 09178 9961448."
+  description="Freie Kfz-Werkstatt in Kleinabenberg bei Abenberg: Inspektion, Bremsen, Reifen, Diagnose, Unfallreparatur und freitags HU/AU im Haus. Jetzt anrufen: 09178 9961448."
 >
-  <Header />
+  <Nav />
   <main id="inhalt">
-    <Hero />
+    <HeroSzene />
+    <Intro />
+    <Ablauf />
     <Anliegen />
     <Leistungen />
     <Prueftag />
-    <Werkstatt />
     <Anfahrt />
+    <Abschluss />
     <Anfrage />
   </main>
   <Footer />
