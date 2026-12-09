@@ -1,6 +1,6 @@
 # Deployment, Domain und funktionierende Formulare
 
-Typ: Workflow · Quellen: [Q2], [eigen]
+Typ: Workflow · Quellen: [Q2], [Q3], [eigen]
 
 „Die Seite muss wirklich funktionieren“ ist eines der fünf Premium-Merkmale [Q2].
 
@@ -21,9 +21,11 @@ Typ: Workflow · Quellen: [Q2], [eigen]
 - Manche Anbieter haben Connectoren für Claude, über die Claude Website und Domain direkt einrichten
   kann [Q2]. Bewertung: **Mit Bedingungen.** Praktisch, aber Veröffentlichung, Domainkauf und
   Zahlungen immer bewusst freigeben; Zugangsdaten nie in Dateien oder Chats.
+- Updates [Q3][eigen]: Änderungen erst in einer Vorschau prüfen und freigeben, dann live stellen. Kein automatisches Live-Schalten ungeprüfter Änderungen.
+- Nach dem Go-live die Seite nochmals auf echten Mobilgeräten prüfen [Q3].
 
-Verworfen aus [Q2]: Die Anbieterempfehlung im Video ist bezahlte Werbung mit Rabattcode und wird
-hier nicht als Empfehlung übernommen.
+Verworfen aus [Q2] und [Q3]: Die Hosting-Anbieterempfehlung ist in beiden Videos bezahlte Werbung mit
+Rabattcode und wird hier nicht als Empfehlung übernommen.
 
 ## Nach dem Go-live [eigen]
 

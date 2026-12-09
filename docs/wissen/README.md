@@ -3,7 +3,7 @@
 Zentrale, fortlaufend gepflegte Wissensbasis für alle Kundenprojekte (Websites, Werbung, Kurzvideos).
 Gespeist aus Transkripten und Lernmaterialien, **kritisch bewertet**, nicht blind übernommen.
 
-Letzte Aktualisierung: 9. Dezember 2026 · Quellen eingearbeitet: 2
+Letzte Aktualisierung: 9. Dezember 2026 · Quellen eingearbeitet: 3
 
 ---
 
@@ -34,6 +34,7 @@ Letzte Aktualisierung: 9. Dezember 2026 · Quellen eingearbeitet: 2
 |---|---|
 | [ebenen-und-parallax.md](techniken/ebenen-und-parallax.md) | Tiefe durch Ebenen, Text hinter Ebenen |
 | [scroll-animationen.md](techniken/scroll-animationen.md) | Scroll-getriebene Szenen, Einblendungen |
+| [scroll-video-und-bildsequenz.md](techniken/scroll-video-und-bildsequenz.md) | Hero-Film, der im Takt des Scrollens abläuft |
 | [mikrointeraktionen.md](techniken/mikrointeraktionen.md) | Hover, Buttons, Cursor-Effekte |
 | [interaktive-hero-und-3d.md](techniken/interaktive-hero-und-3d.md) | Konfiguratoren, 3D-Modelle, Alternativen |
 | [designsystem-farbe-typografie.md](techniken/designsystem-farbe-typografie.md) | Tokens, Farbwelt, Schrift, Abstände |
@@ -68,6 +69,7 @@ Letzte Aktualisierung: 9. Dezember 2026 · Quellen eingearbeitet: 2
 |---|---|---|
 | Q1 | [q01-ebenen-bild-ki.md](quellen/q01-ebenen-bild-ki.md) | Ebenen-Websites mit Bild-KI („Nano Banana 3“) |
 | Q2 | [q02-10000-euro-website.md](quellen/q02-10000-euro-website.md) | „10.000-$-Website“ ohne Code mit Claude Code |
+| Q3 | [q03-scroll-video-skill.md](quellen/q03-scroll-video-skill.md) | Scroll-Video-Websites mit Claude-Skill und Bild-/Video-KI |
 
 ---
 

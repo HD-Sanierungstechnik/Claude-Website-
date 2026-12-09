@@ -33,6 +33,12 @@ liefern fertige Sektionen und Effekte. Genau das ist eine Hauptursache für aust
 - Lizenz jeder Komponente prüfen (siehe [stand-werkzeuge.md](../werkzeuge/stand-werkzeuge.md)).
 - Keine Abhängigkeitslawine: Kein ganzes UI-Framework für einen einzelnen Effekt.
 
+## Feste „Website-Skills“ von Dritten [Q3]
+
+Bewertung: **Verworfen** als Ersatz für Art Direction. Ein Skill, der jede Seite nach demselben Muster
+baut (z. B. immer Scroll-Film im Hero), erzeugt einen neuen Einheits-Look. Übernommen werden nur
+die Prinzipien (Interview, Recherche, Freigabestufen), dokumentiert in dieser Datenbank.
+
 ## Design-Skills für Claude [Q2]
 
 Bewertung: **Mit Bedingungen.** Design-Skills (z. B. Anthropics `frontend-design`) helfen gegen

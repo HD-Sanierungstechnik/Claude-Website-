@@ -1,6 +1,6 @@
 # Bild- und Videointegration
 
-Typ: Technik · Quellen: [Q1], [Q2], [eigen]
+Typ: Technik · Quellen: [Q1], [Q2], [Q3], [eigen]
 
 ## Konsistenz [Q1] · **Empfohlen** (Pflicht)
 
@@ -27,6 +27,12 @@ stimmen.
 2. Echte Fotos, mit Bild-KI verbessert (Licht, Winkel, Freistellung, Upscale), siehe
    [bild-ki-workflow.md](../workflows/bild-ki-workflow.md).
 3. Lizenzfreie Stockfotos als Notlösung, siehe [vertrauen-recht-ethik.md](../prinzipien/vertrauen-recht-ethik.md).
+
+## Video-KI [Q3] · **Mit Bedingungen**
+
+- Bild-zu-Video aus einem freigegebenen Startbild ergibt konsistente kurze Clips (z. B. für Scroll-Filme).
+- Stufenweise freigeben: Startbild → Video → weitere Bilder. Kosten je Generierung vorher nennen.
+- Für echte Kunden: Video-KI für Atmosphäre und Visualisierung, nicht als Nachweis echter Arbeit.
 
 ## Technische Regeln [eigen]
 

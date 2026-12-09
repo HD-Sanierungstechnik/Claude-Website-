@@ -12,7 +12,8 @@ Typ: Workflow · Quellen: [Q1], [Q2], [eigen]
 ## Gestaltung
 - [ ] Designsystem einheitlich über alle Abschnitte, keine Brüche
 - [ ] Ebenen sauber, Text hinter Ebenen lesbar, Parallax dezent
-- [ ] Animationen dezent und mit Zweck
+- [ ] Animationen dezent und mit Zweck; Scroll-Film läuft flüssig, erstes Bild sofort sichtbar
+- [ ] Im echten Browser komplett durchgescrollt, alle Texte vollständig sichtbar (nichts abgeschnitten)
 - [ ] Alle Bilder konsistent und entsprechen der Realität
 
 ## Technik

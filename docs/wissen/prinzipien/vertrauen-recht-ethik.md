@@ -20,6 +20,12 @@ Typ: Prinzip · Quellen: [Q1], [Q2], [eigen]
   einer fremden Animation „mit dem exakten Code“ übernommen. Nur zulässig, wenn die Lizenz es erlaubt
   (z. B. MIT mit Lizenzhinweis).
 
+## „Alles per KI erzeugen“ [Q3]
+
+In [Q3] entstehen Marke, Bilder und Video komplett per KI, ohne echtes Geschäft. Bewertung:
+**nur für Konzepte, Pitches und Moodboards.** Für echte Kunden zeigt die Seite echte Produkte, Orte
+und Menschen; KI-Material ergänzt (Atmosphäre, Visualisierung) und wird nicht als echt ausgegeben.
+
 ## Kennzeichnung
 
 - Stark KI-bearbeitete oder generierte Bilder, die ein geplantes Ergebnis zeigen, als „Visualisierung“ kennzeichnen.

@@ -1,6 +1,6 @@
 # Anwendung: Sanierung und Handwerk (HD Sanierungstechnik)
 
-Typ: Branchenwissen · Quellen: [Q1], [Q2], [eigen]
+Typ: Branchenwissen · Quellen: [Q1], [Q2], [Q3], [eigen]
 
 Sanierung lebt von **sichtbarer Veränderung** und **Vertrauen**. Daraus folgt:
 
@@ -11,6 +11,9 @@ Sanierung lebt von **sichtbarer Veränderung** und **Vertrauen**. Daraus folgt:
 - **Schnitt durch die Wand:** Ebenen zeigen den Aufbau (Putz, Mauerwerk, Dämmung, Abdichtung) und
   erklären die Leistung. Das ist der passende „interaktive Hero“ für Dienstleister statt eines
   3D-Produktkonfigurators [Q2-Ableitung].
+- **Scroll-Film „Schaden verschwindet“** [Q3-Ableitung]: Ein Raum, in dem beim Scrollen die
+  Feuchtigkeit zurückgeht, Flecken verschwinden und der Raum wieder hell wird. Am besten aus echtem
+  Zeitraffer oder echten Vorher/Nachher-Fotos; KI-Version nur als gekennzeichnete Visualisierung.
 - **Ablauf als Sticky-Szene:** Anruf, Begutachtung, Trocknung/Sanierung, Übergabe. Nimmt die Angst vor dem Unbekannten.
 - **Ein Ziel:** Anfrage oder Anruf. Bei Notfällen (Wasserschaden) Notfall-Button immer sichtbar,
   Telefonnummer per Klick wählbar.

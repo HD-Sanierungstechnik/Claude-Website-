@@ -1,6 +1,6 @@
 # Interaktiver Hero und 3D
 
-Typ: Technik · Quellen: [Q2], [eigen] · Bewertung: **Mit Bedingungen**
+Typ: Technik · Quellen: [Q2], [Q3], [eigen] · Bewertung: **Mit Bedingungen**
 
 In [Q2] wird der Hero zu einem Produkt-Konfigurator: Auto öffnen/schließen, Farbe wechseln, Felgen
 tauschen, Ansichten „Röntgen / Motorhaube offen / Außen“, Klick auf Bauteile mit Infos.
@@ -22,7 +22,8 @@ tauschen, Ansichten „Röntgen / Motorhaube offen / Außen“, Klick auf Bautei
 
 | Weg | Aufwand | Qualität | Hinweis |
 |---|---|---|---|
-| Bildsequenz / Video, per Scroll gesteuert | mittel | sehr hoch (echte Fotos/Renderings) | Oft die beste Wahl: sieht hochwertig aus, läuft auf Mobil |
+| Bildsequenz / Video, per Scroll gesteuert | mittel | sehr hoch (echte Fotos/Renderings) | Oft die beste Wahl, siehe [scroll-video-und-bildsequenz.md](scroll-video-und-bildsequenz.md) |
+| Kleine Produkt-Interaktion (z. B. Kaffee selbst „ziehen“) [Q3] | gering bis mittel | hoch, wenn passend | Ein Element zum Anfassen statt ganzer Konfigurator |
 | 2,5D aus Ebenen | gering | hoch | siehe [ebenen-und-parallax.md](ebenen-und-parallax.md) |
 | Echtes 3D (Three.js / React Three Fiber, glTF/GLB) | hoch | abhängig vom Modell | Modell komprimieren (Draco/Meshopt), Ladezustand, Fallback-Bild |
 | 3D-Modell per KI aus einem Foto (z. B. Meshy) [Q2] | gering | **noch nicht premium** | In [Q2] selbst „nicht glänzend genug“, Download teils kostenpflichtig, Lizenz prüfen |
