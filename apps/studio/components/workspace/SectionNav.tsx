@@ -23,7 +23,7 @@ export function SectionNav({ projectId }: { projectId: string }) {
       <ol className={styles.list} ref={listRef}>
         {WORKSPACE_SECTIONS.map((s) => {
           const href = sectionHref(projectId, s.slug);
-          const active = pathname === href;
+          const active = pathname.replace(/\/$/, "") === href;
           return (
             <li key={s.slug || "ueberblick"}>
               <Link href={href} className={styles.link} aria-current={active ? "page" : undefined}>
