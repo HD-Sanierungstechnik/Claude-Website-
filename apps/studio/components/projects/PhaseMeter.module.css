@@ -1,0 +1,6 @@
+.meter { display: flex; align-items: center; gap: var(--s-3); }
+.track { display: flex; gap: 3px; }
+.track li { width: 18px; height: 3px; background: var(--line-strong); }
+.track .done { background: var(--ink); }
+.track .current { background: var(--accent); }
+.label { font-size: 13px; color: var(--ink-muted); }

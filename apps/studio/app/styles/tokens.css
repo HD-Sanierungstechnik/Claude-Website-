@@ -1,0 +1,26 @@
+/* Studio-Designsprache. Farbwerte gespiegelt in lib/tokens.ts (Kontrasttest). */
+:root {
+  --paper: #f3f0e8;
+  --paper-raised: #faf8f3;
+  --ink: #16161a;
+  --ink-muted: #5a5852;
+  --accent: #a63c17;
+  --night: #121214;
+  --night-text: #ece8df;
+  --line: rgb(22 22 26 / 0.12);
+  --line-strong: rgb(22 22 26 / 0.28);
+
+  --font-display: "Instrument Serif", "Times New Roman", serif;
+  --font-text: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
+
+  --gutter: clamp(20px, 4vw, 56px);
+  --max: 1360px;
+  --radius: 2px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 180ms;
+  --t-slow: 700ms;
+}
