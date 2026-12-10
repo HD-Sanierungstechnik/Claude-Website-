@@ -1,6 +1,6 @@
 # Layout und Komposition
 
-Typ: Technik · Quellen: [Q4], [eigen] · Bewertung: **Empfohlen**, je nach Leitidee
+Typ: Technik · Quellen: [Q4], [Q5], [eigen] · Bewertung: **Empfohlen**, je nach Leitidee
 
 Gegenmittel zum Standard-Layout (Hero, drei Karten, Testimonials, CTA). Beobachtet an einer
 hochwertigen Immobilien-Seite [Q4].
@@ -42,3 +42,32 @@ Gedächtnis. **Wann:** Kurze, starke Markennamen. Bei langen Namen eher Signet o
 
 Vor dem Footer ein ruhiger, emotionaler Abschnitt mit einem Satz und einem Button (in [Q4]:
 „Wir helfen dir, dorthin zu kommen“). Letzte Chance für die Hauptaktion.
+
+## Ganze Fläche, wiederkehrende Kanten, wechselnde Anteile [Q5.6]
+
+- **Ganze Fläche nutzen:** Elemente bis nahe an den Rand statt in einer schmalen Mittelspalte. Das ist
+  ein Hauptunterschied zwischen Template und Award-Seite.
+- **Kanten wiederholen:** Ein Raster, dessen Kanten sich über die Seite wiederholen, schafft Rhythmus und Zusammenhalt.
+- **Anteile modulieren:** Nicht Text-Bild-Text-Bild. Mal 100 % Bild mit wenig Text, mal fast nur Text,
+  mal Vollfarbe. Vorhersehbarkeit langweilt und treibt Besucher weg.
+
+## Robuste CSS-Layoutmuster [Q5.7][Q5.9][Q5.11]
+
+- **Intrinsisch statt fest:** keine festen Höhen (`min-height` statt `height`), `max-width` +
+  `margin-inline: auto` statt fester Breiten, nichts deklarieren, was der Browser schon richtig macht
+  (z. B. kein `width: 100vw` am `body`, erzeugt horizontalen Scroll). Bilder: `max-width: 100%; display: block`.
+- **Auto-Grid ohne Media Queries:** `grid-template-columns: repeat(auto-fit, minmax(min(var(--min, 18rem), 100%), 1fr))`.
+  Das `min(…, 100%)` verhindert Überlauf auf kleinen Bildschirmen.
+- **Container Queries** (`container-type: inline-size` + `@container`): Eine Komponente passt sich dem
+  Platz an, in dem sie steht (Seitenleiste vs. Hauptspalte), statt der Bildschirmbreite. So entsteht
+  visuelle Hierarchie aus **einer** Komponente (z. B. Karte quadratisch mit Text über Bild, oder hochformatig).
+- **Breakpoints nach Inhalt**, nicht nach Geräten; Media Queries nur zum Hinzufügen von Komplexität.
+- **Horizontaler Scroller ohne JavaScript:** Grid mit `grid-auto-flow: column`, `overflow-x: auto`,
+  `scroll-snap-type: x mandatory`, Kinder `scroll-snap-align`. Snap nie für ganze Seitenabschnitte
+  (wirkt wie Scroll-Entführung). Als Veredelung: Karten wachsen zur Mitte per `animation-timeline: view(x)`.
+- **Gute Scroller** [Q5.12]: Struktur Container > Viewport (`overflow`) > Inhalt (Padding hier, sonst
+  verschwindet es am Ende); `overscroll-behavior-x: contain` (kein versehentliches „Zurück“);
+  Hinweise auf mehr Inhalt (Schatten an den Rändern, Ein-/Ausblenden der Karten, Pfeil-Buttons, die
+  an den Enden deaktiviert sind); horizontal randlos bis zum Bildschirmrand oder klar begrenzt.
+- **Neue Formen** als Progressive Enhancement: `corner-shape` (z. B. `scoop`, `squircle`) mit
+  `border-radius` als Fallback [Q5.7].

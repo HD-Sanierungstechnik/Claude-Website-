@@ -1,6 +1,6 @@
 # Was eine Premium-Website ausmacht
 
-Typ: Prinzip · Quellen: [Q2], [eigen]
+Typ: Prinzip · Quellen: [Q2], [Q5], [eigen]
 
 [Q2] nennt fünf Merkmale, die eine „10.000-$-Website“ von einer „1.000-$-Website“ unterscheiden.
 Bewertung: **Empfohlen** als Abnahmemaßstab. Die Liste ist richtig, aber unvollständig; Ergänzungen
@@ -21,3 +21,10 @@ sind markiert.
 Kritische Anmerkung zu [Q2]: Das Video zeigt eine Seite für ein **erfundenes** Produkt. Bei echten
 Kunden entscheidet Punkt 6 bis 8 oft mehr über den Erfolg als Punkt 3. Effekte sind der Verstärker,
 nicht das Fundament.
+
+## Award-Niveau vs. Conversion [Q5.3][Q5.6]
+
+Viele Award-Seiten sind Kunstwerke: beeindruckend, aber langsam, schwer bedienbar, wenig barrierefrei
+und unklar im Zweck [Q5.3]. Für Kunden gilt die **Mitte**: Award-Handwerk bei Typografie, Komposition
+und Details [Q5.6], aber der Besucher versteht in Sekunden, was angeboten wird und wie er anfängt.
+Effekte nur mit Zweck. Award-Experimente gehören ins eigene Portfolio, nicht ungefragt in Kundenprojekte.

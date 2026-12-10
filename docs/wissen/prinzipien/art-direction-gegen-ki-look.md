@@ -33,6 +33,12 @@ liefern fertige Sektionen und Effekte. Genau das ist eine Hauptursache für aust
 - Lizenz jeder Komponente prüfen (siehe [stand-werkzeuge.md](../werkzeuge/stand-werkzeuge.md)).
 - Keine Abhängigkeitslawine: Kein ganzes UI-Framework für einen einzelnen Effekt.
 
+## Was richtig ist, nicht was trendy ist [Q5.6]
+
+Jede Gestaltungsentscheidung (Bildstil, Farbe, Schrift, Komposition) wird aus Marke und Thema
+abgeleitet: Produkt → saubere Studiofotos; verspielte Marke → Illustration; Abenteuer → Reportage-
+Fotografie. Bewegung ebenso: die Marke als Person denken (siehe [motion-grundlagen](../techniken/motion-grundlagen.md)).
+
 ## Feste „Website-Skills“ von Dritten [Q3]
 
 Bewertung: **Verworfen** als Ersatz für Art Direction. Ein Skill, der jede Seite nach demselben Muster

@@ -1,6 +1,6 @@
 # Responsiv, Performance, Barrierefreiheit
 
-Typ: Technik · Quellen: [Q1], [Q2], [eigen] · Bewertung: **Empfohlen** (Pflicht)
+Typ: Technik · Quellen: [Q1], [Q2], [Q5], [eigen] · Bewertung: **Empfohlen** (Pflicht)
 
 Mobile ist eines der fünf Premium-Merkmale [Q2]. Mehr als die Hälfte der Besucher kommt per Handy,
 bei Handwerk und Notfällen deutlich mehr.
@@ -19,6 +19,18 @@ bei Handwerk und Notfällen deutlich mehr.
 
 Nach dem Design einen eigenen Durchgang (ggf. separater Agent) nur für Mobile, Fehlerbehebung und
 Dateigrößen-Komprimierung. Nicht mit Designänderungen mischen.
+
+## Core Web Vitals verstehen [Q5.1]
+
+- **LCP** (größtes Element sichtbar) < 2,5 s: Bilder komprimieren, moderne Formate, wenige Schriften,
+  CDN, kein blockierendes JavaScript vor dem Hauptinhalt, wichtige Ressourcen per `preload`,
+  `fetchpriority="high"` fürs Hero-Bild und `low` für Unwichtiges.
+- **INP** (Reaktion auf Eingaben) < 200 ms: JavaScript reduzieren, aufteilen, verzögert laden.
+  (Das Video nennt noch „FID“; FID wurde 2024 durch INP ersetzt.)
+- **CLS** (Layout-Sprünge) < 0,1: Bilder immer mit `width`/`height` oder `aspect-ratio`, keine
+  nachträglich eingeschobenen Elemente, keine überladenen Animationen.
+- Werkzeuge: Netzwerk-Wasserfall in den DevTools, Web-Vitals-Erweiterung (zeigt, **welches** Element
+  LCP/CLS verursacht), Unlighthouse (prüft alle Unterseiten auf einmal, auch in CI).
 
 ## Performance-Ziele [eigen]
 
