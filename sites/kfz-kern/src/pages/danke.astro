@@ -1,0 +1,8 @@
+---
+import Recht from "../layouts/Recht.astro";
+import { WERKSTATT } from "../data/werkstatt";
+---
+<Recht title="Danke, angekommen.">
+  <p>Ihr Auftragszettel ist bei uns. Thomas Kern meldet sich bei Ihnen, um den Termin auszumachen.</p>
+  <p>Eilig? Rufen Sie direkt an: <a href={WERKSTATT.telefonLink}>{WERKSTATT.telefonAnzeige}</a></p>
+</Recht>

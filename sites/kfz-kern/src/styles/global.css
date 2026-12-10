@@ -1,0 +1,116 @@
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource/instrument-serif/latin-400-italic.css";
+
+/* ------------------------------------------------------------------
+   Kern v2 · „Halle im Morgenlicht“
+   Fast nur Nacht und Nebelweiß, Farbe kommt aus den Bildern.
+   Lampe (warmes Orange) nur als kleiner Lichtpunkt.
+   ------------------------------------------------------------------ */
+:root {
+  --nacht: #0b0d0e;
+  --nacht-2: #121618;
+  --nacht-3: #1b2124;
+  --weiss: #eef1f0;
+  --weiss-2: #f7f8f7;
+  --nebel: #9fb0b1;
+  --nebel-dunkel: #5d6b6d;
+  --linie-hell: rgba(11, 13, 14, .12);
+  --linie-dunkel: rgba(238, 241, 240, .14);
+  --lampe: #ff8a3d;
+
+  --font: "Archivo Variable", "Archivo", system-ui, sans-serif;
+  --serif: "Instrument Serif", Georgia, serif;
+
+  --fs-klein: .875rem;
+  --fs-text: clamp(1.0625rem, 1rem + .2vw, 1.1875rem);
+  --fs-lead: clamp(1.25rem, 1.05rem + .8vw, 1.75rem);
+  --fs-h3: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+  --fs-h2: clamp(2.6rem, 1.4rem + 5vw, 6.5rem);
+  --fs-riesig: clamp(3.6rem, 1rem + 11vw, 12.5rem);
+
+  --rand: clamp(20px, 5vw, 72px);
+  --breite: 1440px;
+  --ease: cubic-bezier(.2, .7, .1, 1);
+  --ease-film: cubic-bezier(.65, 0, .15, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 80px; }
+body {
+  margin: 0; overflow-x: clip;
+  font-family: var(--font); font-size: var(--fs-text); line-height: 1.55;
+  color: var(--nacht); background: var(--weiss);
+  -webkit-font-smoothing: antialiased;
+}
+img, video, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-weight: 500; letter-spacing: -.045em; line-height: .95; text-wrap: balance; }
+em.zwei { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; color: var(--nebel); }
+.dunkel em.zwei { color: var(--nebel); }
+.hell em.zwei { color: var(--nebel-dunkel); }
+
+.innen { width: min(100% - 2 * var(--rand), var(--breite)); margin-inline: auto; }
+.label { font-size: var(--fs-klein); font-weight: 500; letter-spacing: -.01em; color: var(--nebel-dunkel); }
+.dunkel .label { color: var(--nebel); }
+.dunkel { background: var(--nacht); color: var(--weiss); }
+.hell { background: var(--weiss); color: var(--nacht); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Pillen-Buttons wie in der Referenz */
+.pille {
+  --bg: var(--nacht); --fg: var(--weiss);
+  position: relative; overflow: hidden; isolation: isolate;
+  display: inline-flex; align-items: center; gap: 12px;
+  min-height: 52px; padding: 0 22px 0 26px; border-radius: 999px;
+  background: var(--bg); color: var(--fg);
+  font: 500 1rem/1 var(--font); letter-spacing: -.01em; text-decoration: none; white-space: nowrap;
+  border: 0; cursor: pointer;
+  transition: transform .35s var(--ease);
+}
+.pille .pfeil { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--fg); color: var(--bg); transition: transform .45s var(--ease); }
+.pille .pfeil svg { width: 14px; height: 14px; }
+.pille:hover .pfeil { transform: translateX(4px) rotate(-45deg); }
+.pille:active { transform: scale(.98); }
+.pille--hell { --bg: var(--weiss); --fg: var(--nacht); }
+.pille--rand { --bg: transparent; --fg: currentColor; box-shadow: inset 0 0 0 1px currentColor; }
+.pille--rand .pfeil { background: currentColor; }
+.pille--rand .pfeil svg { color: var(--nacht); }
+.dunkel .pille--rand .pfeil svg { color: var(--nacht); }
+
+:focus-visible { outline: 2px solid var(--lampe); outline-offset: 4px; border-radius: 4px; }
+
+/* Headline-Zeilen steigen aus einer Maske */
+.zeilen > span { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+.zeilen > span > span { display: block; }
+.js .zeilen > span > span { transform: translateY(105%); transition: transform 1.1s var(--ease-film); transition-delay: calc(var(--z, 0) * 90ms); }
+.js .zeilen.ist-da > span > span { transform: none; }
+
+.js [data-auf] { opacity: 0; transform: translateY(28px); transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: calc(var(--i, 0) * 80ms); }
+.js [data-auf].ist-da { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+  .js .zeilen > span > span, .js [data-auf] { transform: none; opacity: 1; }
+}
+
+/* Seitenübergänge: nativ zwischen den Seiten, ohne Router. Die Navigation bleibt stehen,
+   der Inhalt blendet kurz über. Browser ohne Unterstützung wechseln einfach normal. */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: seite-raus .28s var(--ease) both; }
+::view-transition-new(root) { animation: seite-rein .45s var(--ease) both; }
+@keyframes seite-raus { to { opacity: 0; transform: translateY(-12px); } }
+@keyframes seite-rein { from { opacity: 0; transform: translateY(18px); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
+
+/* Gemeinsame Bausteine der Unterseiten */
+.video { width: 100%; height: 100%; object-fit: cover; }
+.hinweis-symbol { font-size: .75rem; color: rgba(238,241,240,.7); }
+.fehlt { display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border-radius: 999px; background: var(--nacht); color: var(--weiss); font-size: .8125rem; font-weight: 500; letter-spacing: 0; vertical-align: middle; }
+.dunkel .fehlt { background: var(--weiss); color: var(--nacht); }
+.lead { font-size: var(--fs-lead); line-height: 1.35; letter-spacing: -.02em; }
+.hell .lead { color: #3c4648; }
+.dunkel .lead { color: rgba(238,241,240,.8); }

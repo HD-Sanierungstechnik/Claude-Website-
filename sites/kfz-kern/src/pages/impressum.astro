@@ -1,0 +1,18 @@
+---
+import Recht from "../layouts/Recht.astro";
+import { WERKSTATT } from "../data/werkstatt";
+---
+<Recht title="Impressum" entwurf="Angaben aus dem bisherigen Impressum übernommen.">
+  <h2>Angaben gemäß § 5 DDG</h2>
+  <p>{WERKSTATT.name}<br />Inhaber: {WERKSTATT.inhaber} ({WERKSTATT.rechtsform})<br />{WERKSTATT.strasse}<br />{WERKSTATT.plz} {WERKSTATT.ort}</p>
+  <h2>Kontakt</h2>
+  <p>Telefon: <a href={WERKSTATT.telefonLink}>{WERKSTATT.telefonAnzeige}</a><br />E-Mail: <a href={`mailto:${WERKSTATT.email}`}>{WERKSTATT.email}</a></p>
+  <h2>Umsatzsteuer-ID</h2>
+  <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: {WERKSTATT.ustId}</p>
+  <h2>Berufsrechtliche Angaben</h2>
+  <p>Zuständige Handwerkskammer: Handwerkskammer für Mittelfranken<br />Berufsbezeichnung: Land- und Baumaschinenmechaniker-Meister, verliehen in Deutschland<br />Berufsrechtliche Regelung: Handwerksordnung (HwO), einsehbar unter <a href="https://www.gesetze-im-internet.de/hwo/" rel="noopener">gesetze-im-internet.de/hwo</a></p>
+  <h2>Verantwortlich für den Inhalt</h2>
+  <p>{WERKSTATT.inhaber}, Anschrift wie oben</p>
+  <h2>Verbraucherstreitbeilegung</h2>
+  <p>Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+</Recht>

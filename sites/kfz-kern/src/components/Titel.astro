@@ -1,0 +1,11 @@
+---
+// Mehrzeilige Headline, jede Zeile steigt aus einer Maske. Zeilen mit "*" am Anfang werden zur Akzentschrift.
+interface Props { zeilen: string[]; ebene?: "h1" | "h2" | "h3"; class?: string; id?: string }
+const { zeilen, ebene = "h2", class: cls, id } = Astro.props;
+const Tag = ebene;
+---
+<Tag class:list={["zeilen", cls]} id={id} data-zeilen>
+  {zeilen.map((z, i) => (
+    <span><span style={`--z:${i}`}>{z.startsWith("*") ? <em class="zwei">{z.slice(1)}</em> : z}</span></span>
+  ))}
+</Tag>

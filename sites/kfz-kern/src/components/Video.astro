@@ -1,0 +1,23 @@
+---
+// Stimmungsvideo: stumm, Loop, ohne Steuerung. Wählt selbst die passende Fassung
+// (Hochformat fürs Handy, 1280 für mittlere, 1920 für große Bildschirme; WebM vor MP4).
+// laden="spaeter": Dateien werden erst geladen, wenn das Video in die Nähe kommt (Standard).
+import { quellen, type VideoId } from "../data/medien";
+interface Props { id: VideoId; laden?: "sofort" | "spaeter"; groesse?: "gross" | "klein"; class?: string; ausschnitt?: string }
+const { id, laden = "spaeter", groesse = "gross", class: cls, ausschnitt } = Astro.props;
+const q = quellen(id);
+const attr = laden === "sofort" ? "src" : "data-src";
+const pos = ausschnitt ?? q.video.ausschnitt ?? "50% 50%";
+const liste: { src: string; type: string; media?: string }[] = [];
+if (q.hoch) liste.push({ src: q.hoch.webm, type: "video/webm", media: "(max-aspect-ratio: 4/5)" }, { src: q.hoch.mp4, type: "video/mp4", media: "(max-aspect-ratio: 4/5)" });
+if (groesse === "gross") liste.push({ src: q.gross.webm, type: "video/webm", media: "(min-width: 1101px)" }, { src: q.gross.mp4, type: "video/mp4", media: "(min-width: 1101px)" });
+liste.push({ src: q.klein.webm, type: "video/webm" }, { src: q.klein.mp4, type: "video/mp4" });
+---
+<video
+  class:list={["video", cls]} style={`object-position:${pos}`}
+  muted loop playsinline disablepictureinpicture
+  autoplay={laden === "sofort"} preload={laden === "sofort" ? "auto" : "none"}
+  poster={q.posterWebp} data-stimmung aria-hidden="true"
+>
+  {liste.map((s) => <source {...{ [attr]: s.src }} type={s.type} media={s.media} />)}
+</video>
