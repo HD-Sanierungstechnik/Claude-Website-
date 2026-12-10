@@ -9,6 +9,7 @@ das Datum aktualisieren.**
 | **Claude Code** (Desktop-App) | Planen, Bauen, Testen | [Q2] nutzt „Opus 5.5“, [Q3] „Fable“ (laut Video nur im Max-Plan oder per Zusatz-Credits, „Opus“ im Pro-Plan), jeweils höchste Denkstufe. Stand Videos, Dezember 2026; Tarife ändern sich | Empfohlen. Stärkstes verfügbares Modell für Design und Bau, kleinere für Routine | [Q2][Q3] |
 | **frontend-design** (Skill von Anthropic) | Gestaltungsregeln gegen generischen Look | In dieser Umgebung verfügbar, 09.12.2026 | Empfohlen als Ergänzung zu dieser Datenbank | [Q2] |
 | **UI UX Pro Max** (Skill von Drittanbieter, GitHub `nextlevelbuilder/ui-ux-pro-max-skill`) | Durchsuchbare Sammlung: laut README u. a. 194 Farbpaletten, 74 Schriftpaare, 141 UX-Regeln, 34 Landingpage-Muster; Python-Suchskript; MIT-Lizenz | Geprüft 09.12.2026 | Mit Bedingungen: vor Installation Code lesen; Paletten/Muster nur als Ausgangspunkt, sonst droht genau der Einheits-Look | [Q2] |
+| **apple-design** (Skill von Drittanbieter, GitHub `dickwu/apple-design-skill`, im Repo unter `.agents/skills/apple-design-skill`, für Claude Code verlinkt als `.claude/skills/apple-design`, PR 4) | Design-Review nach Apples Human Interface Guidelines: fünf Prüflinsen (Barrierefreiheit, Plattform, Gestaltung/Handwerk, Interaktion, Text), Kontrast mit Zahlen, Mindestgrößen für Klickflächen, „Ist das ein Template?“-Prüfung; Web-Bau im Apple-Stil; MIT-Lizenz | Geprüft 10.12.2026 (Commit 244c446). Apples HIG-Texte, Skripte und Plugin bewusst entfernt; der Skill arbeitet dann aus Modellwissen und kennzeichnet Zitate als ungeprüft. Texte-Teil ist für brasilianisches Portugiesisch | Mit Bedingungen: als Prüfwerkzeug neben `qualitaetscheck.md` nutzen; Apple-Look nicht als Standard übernehmen, Designidentität kommt aus dem Kundenprojekt | [eigen] |
 | **21st.dev** | Komponenten-Bibliothek (Sektionen, Buttons, Hintergründe), Code oder Prompt kopierbar | Meist MIT, Lizenz steht je Komponente; geprüft 09.12.2026 | Mit Bedingungen: Inspiration und Technikvorlage, auf eigene Tokens umbauen, Lizenz je Komponente prüfen | [Q2] |
 | **motionsites.ai** | Sammlung animierter Hero-Sektionen als Prompts/Code | Existiert, geprüft 09.12.2026; Lizenz der Vorlagen vor Nutzung prüfen | Mit Bedingungen: wie 21st.dev | [Q2] |
 | **Pexels** | Lizenzfreie Fotos/Videos | Regeln: Personen nicht in schlechtem Licht, keine angedeutete Empfehlung, nicht als Marke nutzen. Geprüft 09.12.2026 | Mit Bedingungen: Notlösung, echte Fotos haben Vorrang | [Q2] |
@@ -23,6 +24,7 @@ Quellen der Prüfung:
 [Google Blog](https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/) ·
 [Google Cloud Doku](https://docs.cloud.google.com/gemini/platform/models/gemini/nano-banana-3) ·
 [UI UX Pro Max README](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) ·
+[apple-design-skill README](https://github.com/dickwu/apple-design-skill) ·
 [21st.dev Hilfe](https://help.21st.dev/community) ·
 [Pexels Regeln](https://help.pexels.com/hc/en-us/articles/360042332714-What-are-the-rules-for-using-Pexels-photos-or-videos) ·
 [Meshy Free-Plan](https://intercom.help/meshy/en/articles/15696428-what-is-included-on-the-free-plan) ·
