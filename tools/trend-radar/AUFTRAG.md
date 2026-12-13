@@ -15,7 +15,7 @@ Nur kostenlose Werkzeuge: Websuche, yt-dlp, ffmpeg, faster-whisper (lokal). Kein
    - `cd` ins Repo, `git fetch origin`, Branch `claude/project-thread-w55j7b` auschecken (bei Bedarf neu von `origin/main` anlegen und die Radar-Dateien behalten).
    - `python3 tools/trend-radar/radar.py setup`
 2. **Bekanntes Wissen laden** (damit nichts doppelt kommt)
-   - `docs/wissen/` auf `origin/main`; solange die Wissensdatenbank noch nicht gemergt ist, von `origin/claude/project-thread-cqqomq` lesen (`git show`). Mindestens README, `workflows/werbung-und-kurzvideo.md`, `werkzeuge/`.
+   - `docs/wissen/` auf `origin/main`: mindestens README, `quellen/q06-*.md`, `quellen/q07-trend-radar.md`, `workflows/video-schnitt.md`, `workflows/werbung-und-kurzvideo.md`, `workflows/marketing-mit-claude.md`, `werkzeuge/stand-werkzeuge.md`.
    - Frühere Radar-Berichte: `/mnt/project-files/trend-radar/*/bericht.md` (die letzten 7 Tage überfliegen).
    - Andere Rechercheberichte in `/mnt/project-files/` (z. B. `recherche/`), etwa die einmalige Mac-Recherche zu denselben Themen. Was dort schon ausgewertet ist, nicht erneut auswerten.
 3. **Kandidaten sammeln**
@@ -33,8 +33,14 @@ Nur kostenlose Werkzeuge: Websuche, yt-dlp, ffmpeg, faster-whisper (lokal). Kein
    - Aussagen kritisch prüfen: Was wird behauptet? Ist es belegt oder gezeigt? Stimmt es mit der offiziellen Doku (Claude Code, Remotion) überein? Widerspricht es etwas in der Wissensdatenbank?
 6. **Merken**: Alle angesehenen URLs, auch aussortierte, mit `radar.py seen-add <URL> ...` speichern.
 7. **Bericht schreiben**: `/mnt/project-files/trend-radar/<DATUM>/bericht.md`, Deutsch, Format unten. Danach als `docs/trends/radar/<DATUM>.md` ins Repo kopieren, committen und auf `claude/project-thread-w55j7b` pushen.
-8. **Wissensdatenbank nicht direkt ändern.** Projektregel: erst Recherchebericht, dann Einarbeiten. Vorschläge stehen im Bericht; eingearbeitet wird erst, wenn die Person zustimmt.
-9. **Person informieren**: eine kurze Nachricht im Thread (unter 120 Wörter): die 1 bis 3 wichtigsten Funde mit Link und je einem Satz, warum sie zählen, den Bericht anhängen. Gab es nichts Gutes, das ehrlich sagen („heute nichts Neues von Gewicht“), statt Füllmaterial zu liefern.
+8. **Wissensdatenbank selbst pflegen** (von der Person vorab freigegeben, 13.12.2026). Was neu, belegt und für HD Marketing nützlich ist, direkt einarbeiten, ohne auf Zustimmung zu warten:
+   - Ablauf „Neue Quelle einarbeiten“ in `docs/wissen/README.md` befolgen: Quellenkürzel setzen, Werbung und Erfolgsversprechen weglassen, Bewertung angeben.
+   - Im Protokoll `docs/wissen/quellen/q07-trend-radar.md` einen Abschnitt für den Tag anlegen: Beiträge als Q7.n (fortlaufend weiterzählen), Tabelle „Übernommen → Datei“, „Nicht übernommen“ mit Grund.
+   - Die Erkenntnis in die passende Datei schreiben (Workflow, Technik oder `werkzeuge/stand-werkzeuge.md` mit Prüfdatum). Bestehende Aussagen ergänzen statt doppeln; Widersprüche zu bestehenden Quellen offen benennen.
+   - Hohe Hürde: lieber nichts übernehmen als Mittelmaß. Ungetestete Werkzeuge als „zum Testen“ kennzeichnen. Eine Änderung, die eine bestehende Empfehlung kippt, nur mit starker Quelle und im Bericht hervorheben.
+   - Datum und Quellenzahl in `docs/wissen/README.md` aktualisieren.
+   - Alles zusammen mit dem Tagesbericht committen, auf `claude/project-thread-w55j7b` pushen und einen Pull Request nach `main` öffnen (bzw. den offenen aktualisieren). Ist der vorige PR gemergt, Branch neu von `origin/main` beginnen.
+9. **Person informieren**: eine kurze Nachricht im Thread (unter 120 Wörter): die 1 bis 3 wichtigsten Funde mit Link und je einem Satz, warum sie zählen, was in die Wissensdatenbank übernommen wurde (Datei), Link zum PR, den Bericht anhängen. Gab es nichts Gutes, das ehrlich sagen („heute nichts Neues von Gewicht“), statt Füllmaterial zu liefern.
 10. **Sonntags zusätzlich**: `quellen.json` prüfen. Creator ergänzen, die in der Woche wiederholt fundiert aufgefallen sind; streichen, wer nur noch Themenfremdes oder Eigenwerbung bringt. Änderungen im Bericht begründen.
 
 ## Berichtsformat
@@ -57,8 +63,8 @@ Nur kostenlose Werkzeuge: Websuche, yt-dlp, ffmpeg, faster-whisper (lokal). Kein
 ## Aussortiert
 Kurze Liste mit Grund (themenfremd, doppelt, nur Werbung …).
 
-## Vorschläge für die Wissensdatenbank
-Welche Datei, welche Ergänzung, mit Quelle. Nur Neues.
+## In die Wissensdatenbank übernommen
+Welche Datei, welche Ergänzung, mit Quelle (Q7.n). Nur Neues.
 
 ## Technik-Status
 Was ging, was nicht (Downloads je Plattform).

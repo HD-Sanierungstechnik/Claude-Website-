@@ -3,7 +3,7 @@
 Zentrale, fortlaufend gepflegte Wissensbasis für alle Kundenprojekte (Websites, Werbung, Kurzvideos).
 Gespeist aus Transkripten und Lernmaterialien, **kritisch bewertet**, nicht blind übernommen.
 
-Letzte Aktualisierung: 13. Dezember 2026 · Quellen eingearbeitet: 6 (davon Q5 mit 12 und Q6 mit 24 Videos)
+Letzte Aktualisierung: 13. Dezember 2026 · Quellen eingearbeitet: 7 (davon Q5 mit 12 und Q6 mit 24 Videos, Q7 laufend durch den Trend-Radar)
 
 ---
 
@@ -78,6 +78,7 @@ Letzte Aktualisierung: 13. Dezember 2026 · Quellen eingearbeitet: 6 (davon Q5 m
 | Q4 | [q04-referenz-immobilien-find.md](quellen/q04-referenz-immobilien-find.md) | Referenzanalyse Immobilien-Website (Bildschirmaufnahme) |
 | Q5 | [q05-youtube-recherche-2026-12.md](quellen/q05-youtube-recherche-2026-12.md) | Eigene YouTube-Recherche: 12 Expertenvideos (CSS, Motion, Typo, Award vs. Conversion) |
 | Q6 | [q06-editing-marketing-claude-code-2026-12.md](quellen/q06-editing-marketing-claude-code-2026-12.md) | Eigene YouTube-Recherche: 24 Videos zu Editing und Marketing mit Claude Code |
+| Q7 | [q07-trend-radar.md](quellen/q07-trend-radar.md) | Täglicher Trend-Radar (laufend): Editing, Marketing, Websites mit Claude Code |
 
 ---
 
