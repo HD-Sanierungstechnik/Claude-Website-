@@ -1,6 +1,6 @@
 # Videoschnitt mit Claude Code
 
-Typ: Workflow · Quellen: [Q6], [eigen] · Bewertung: **Empfohlen**
+Typ: Workflow · Quellen: [Q6], [Q7], [eigen] · Bewertung: **Empfohlen**
 
 Ergänzt [werbung-und-kurzvideo.md](werbung-und-kurzvideo.md) (was ein gutes Kurzvideo ausmacht) um den
 Ablauf beim Schneiden.
@@ -21,7 +21,10 @@ waren im Vergleichstest deutlich schwächer.
 2. **Transkript mit Zeitstempel pro Wort** erstellen (Whisper, lokal). Zusätzlich die Tonkurve prüfen,
    damit kein Wort angeschnitten wird [Q6.2].
 3. **Rohschnitt** (ffmpeg). → **Freigabe 1:** Ein Mensch hört ihn ganz an.
-4. **Schnittplan oder Bildübersicht** zeigen: Was ist wann zu sehen, welcher Text steht wo [Q6.1][Q6.7]?
+4. **Stil festlegen:** 2 bis 3 Referenz-Reels (eigene oder solche, die dem Kunden gefallen) mitgeben.
+   Claude leitet daraus Farbstimmung, Schriften, Untertitel-Stil und Tempo ab [Q7.1]. Nur Stil und
+   Technik übernehmen, keine fremden Inhalte.
+   **Schnittplan oder Bildübersicht** zeigen: Was ist wann zu sehen, welcher Text steht wo [Q6.1][Q6.7]?
    Änderungen am Plan kosten Sekunden, am fertigen Video viel Zeit.
 5. **Grafiken, Untertitel und Musik** ergänzen. → **Freigabe 2:** Vorschau in niedriger Auflösung
    freigeben, erst dann in voller Qualität ausgeben [Q6.6].

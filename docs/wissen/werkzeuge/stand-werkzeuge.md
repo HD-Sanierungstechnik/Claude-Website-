@@ -18,6 +18,9 @@ das Datum aktualisieren.**
 | **Hosting-Anbieter mit Claude-Connector** | Website und Domain direkt aus Claude einrichten | In [Q2] und [Q3] derselbe Anbieter (Werbung mit Rabattcode) | Anbieter je Projekt nach EU-/DSGVO-Kriterien wählen, Werbung nicht übernommen | [Q2][Q3] |
 | **ffmpeg + Whisper** (`whisper-cli`, Modell `large-v3-turbo`) | Rohschnitt, Untertitel, Lautstärke, Export | Kostenlos, läuft ohne Cloud. Auf dem Mac der Agentur getestet 13.12.2026: 33 Sekunden Sprache in 9,5 Sekunden mit Zeitstempel pro Wort. Erkennt keine Bildinhalte | Empfohlen, Ablauf in [video-schnitt.md](../workflows/video-schnitt.md) | [Q6][eigen] |
 | **HyperFrames** (HeyGen, GitHub `heygen-com/hyperframes`) | Animierte Grafiken und Kurzvideos aus HTML | Apache 2.0, kostenlos, ohne Grenze bei der Firmengröße. Braucht Node.js (auf dem Mac noch nicht installiert). Geprüft 13.12.2026, selbst noch nicht getestet | Empfohlen zum Testen: erst an einem echten Kundenvideo prüfen, vor der Installation Code lesen | [Q6] |
+| **ContentSkills** (Blotato, GitHub `blotato/contentskills`) | Claude Code schneidet aus Rohclip + Referenz-Reel ein fertiges Reel, mit Storyboard vor dem Rendern | AGPL-3.0, Schnitt läuft lokal (FFmpeg, lokale Transkription), ca. 1,5 bis 2 GB Download; Posten über Blotato kostet. Geprüft 13.12.2026, selbst noch nicht getestet | Zum Testen: an einem Kundenclip mit unserem Ablauf vergleichen; AGPL beachten, wenn Code an Kunden geht; Werbung des Herstellers nicht übernehmen | [Q7] |
+| **claude-video** (`/watch`, GitHub `bradautomates/claude-video`) | Claude „sieht“ ein Video: Einzelbilder mit Zeitmarken plus Transkript | MIT, rund 7.300 Sterne, kostenlos. Geprüft 13.12.2026. Unser Trend-Radar macht dasselbe mit eigenem Skript | Empfohlen für Referenz- und Konkurrenzanalyse; vor Installation Code lesen | [Q7] |
+| **rea-video** (GitHub `JuneYaooo/rea-video`) | Video Shot für Shot zerlegen (gefilmt, KI, Code-Animation), Drehplan zum Nachbauen | Open Source, kostenlos. Geprüft 13.12.2026, selbst noch nicht getestet | Mit Bedingungen: nur Struktur und Technik übernehmen, keine fremden Inhalte | [Q7] |
 | GSAP + ScrollTrigger, Lenis, Three.js | Animation, weiches Scrollen, 3D | Versionen beim Projektstart festlegen | Empfohlen, wo nötig | [eigen] |
 | Playwright, Lighthouse, axe | Screenshots, Performance, Barrierefreiheit | – | Empfohlen (Pflicht) | [Q1][eigen] |
 
@@ -31,4 +34,7 @@ Quellen der Prüfung:
 [Pexels Regeln](https://help.pexels.com/hc/en-us/articles/360042332714-What-are-the-rules-for-using-Pexels-photos-or-videos) ·
 [Meshy Free-Plan](https://intercom.help/meshy/en/articles/15696428-what-is-included-on-the-free-plan) ·
 [Higgsfield: Claude verbinden](https://higgsfield.ai/creator-hub/help-center/mcp-cli/how-do-i-connect-higgsfield-to-claude) ·
-[HyperFrames README](https://github.com/heygen-com/hyperframes)
+[HyperFrames README](https://github.com/heygen-com/hyperframes) ·
+[ContentSkills](https://www.blotato.com/contentskills) ·
+[claude-video](https://github.com/bradautomates/claude-video) ·
+[rea-video](https://github.com/JuneYaooo/rea-video)

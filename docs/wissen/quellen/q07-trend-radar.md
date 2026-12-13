@@ -1,0 +1,28 @@
+# Q7: Täglicher Trend-Radar (laufendes Protokoll)
+
+Art: Automatische tägliche Recherche in der Cloud (`tools/trend-radar/`) · Ausführliche Tagesberichte:
+`docs/trends/radar/<Datum>.md` · Auswertung: Transkript (Whisper) und Einzelbilder, bei YouTube nur
+Titel und Beschreibung (Cloud-Download blockiert).
+
+Je Tag ein Abschnitt. Übernommen wird nur, was neu ist und dem Qualitätsanspruch der Datenbank genügt.
+
+## 13.12.2026
+
+| Nr. | Beitrag | Creator | Einordnung |
+|---|---|---|---|
+| Q7.1 | [Rohclip zum Reel mit ContentSkills](https://www.tiktok.com/@sabrina_ramonov/video/7718130910377381151), [Variante mit Stil aus eigenen Reels](https://www.tiktok.com/@sabrina_ramonov/video/7718857667900493086) | Sabrina Ramonov (Gründerin von Blotato) | Eigenwerbung; Editing-Teil laut [Repo](https://github.com/blotato/contentskills) trotzdem Open Source (AGPL-3.0) und lokal |
+| Q7.2 | [Claude sieht Videos Bild für Bild](https://www.tiktok.com/@benkimball.ai/video/7717871402623323405) | Ben Kimball | Tool-Name im Video nicht auffindbar, Link nur gegen Kommentar; gemeint ist sehr wahrscheinlich [claude-video](https://github.com/bradautomates/claude-video) |
+| Q7.3 | [Videos Shot für Shot zerlegen](https://www.tiktok.com/@benkimball.ai/video/7718587073845939486) | Ben Kimball | Zeigt [rea-video](https://github.com/JuneYaooo/rea-video), Open Source |
+
+**Übernommen:**
+
+| Erkenntnis | Wohin |
+|---|---|
+| Stil aus 2 bis 3 Referenz-Reels ableiten lassen (Look, Schrift, Untertitel, Tempo) | [video-schnitt](../workflows/video-schnitt.md) |
+| Referenz- und Konkurrenzvideos vor dem Skript zerlegen lassen | [werbung-und-kurzvideo](../workflows/werbung-und-kurzvideo.md) |
+| Layout-Muster „Grafik oben, Sprecher unten“ (aus den Einzelbildern von Q7.1) | [werbung-und-kurzvideo](../workflows/werbung-und-kurzvideo.md) |
+| ContentSkills, claude-video, rea-video | [stand-werkzeuge](../werkzeuge/stand-werkzeuge.md) |
+
+**Nicht übernommen:** Storyboard-Freigabe vor dem Rendern (steht schon als Schritt 4 in video-schnitt).
+Instagram per Handysteuerung automatisch bespielen (wahrscheinlich gegen die Nutzungsbedingungen,
+Werkzeug nicht auffindbar). Gesponserte Tools (HighLevel). Erfolgsversprechen der Creator.
