@@ -34,7 +34,7 @@ Nur kostenlose Werkzeuge: Websuche, yt-dlp, ffmpeg, faster-whisper (lokal). Kein
 6. **Merken**: Alle angesehenen URLs, auch aussortierte, mit `radar.py seen-add <URL> ...` speichern.
 7. **Bericht schreiben**: `/mnt/project-files/trend-radar/<DATUM>/bericht.md`, Deutsch, Format unten. Danach als `docs/trends/radar/<DATUM>.md` ins Repo kopieren, committen und auf `claude/project-thread-w55j7b` pushen.
 8. **Wissensdatenbank selbst pflegen** (von der Person vorab freigegeben, 13.12.2026). Was neu, belegt und für HD Marketing nützlich ist, direkt einarbeiten, ohne auf Zustimmung zu warten:
-   - Die Einarbeitungsregeln am Ende von `docs/wissen/README.md` befolgen: Quellenkürzel setzen, Werbung und Erfolgsversprechen weglassen, Bewertung angeben.
+   - Ablauf „Neue Quelle einarbeiten“ in `docs/wissen/README.md` befolgen: Quellenkürzel setzen, Werbung und Erfolgsversprechen weglassen, Bewertung angeben.
    - Im Protokoll `docs/wissen/quellen/q07-trend-radar.md` einen Abschnitt für den Tag anlegen: Beiträge als Q7.n (fortlaufend weiterzählen), Tabelle „Übernommen → Datei“, „Nicht übernommen“ mit Grund.
    - Die Erkenntnis in die passende Datei schreiben (Workflow, Technik oder `werkzeuge/stand-werkzeuge.md` mit Prüfdatum). Bestehende Aussagen ergänzen statt doppeln; Widersprüche zu bestehenden Quellen offen benennen.
    - Hohe Hürde: lieber nichts übernehmen als Mittelmaß. Ungetestete Werkzeuge als „zum Testen“ kennzeichnen. Eine Änderung, die eine bestehende Empfehlung kippt, nur mit starker Quelle und im Bericht hervorheben.
