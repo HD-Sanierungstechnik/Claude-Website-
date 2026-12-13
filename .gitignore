@@ -1,0 +1,9 @@
+# Geheimnisse
+.env
+.env.*
+!.env.example
+
+# Abhängigkeiten und Builds
+node_modules/
+dist/
+.DS_Store
