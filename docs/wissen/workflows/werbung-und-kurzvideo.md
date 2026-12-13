@@ -2,6 +2,8 @@
 
 Typ: Workflow · Quellen: [Q1], [eigen]
 
+Ablauf beim Schneiden: [video-schnitt.md](video-schnitt.md).
+
 Dieselben Prinzipien gelten außerhalb der Website:
 - **Ebenen-Assets wiederverwenden:** Website-Ebenen ergeben mit leichtem Kamera-Schwenk sofort kurze
   Clips (2,5D-Effekt) für Reels, Shorts und Ads [eigen].

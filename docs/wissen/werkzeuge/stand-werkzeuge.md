@@ -16,6 +16,8 @@ das Datum aktualisieren.**
 | **Meshy** | 3D-Modell aus einem Foto | Free: 100 Credits/Monat, Downloads nur eingeschränkt, Free-Modelle unter CC BY 4.0 (Namensnennung nötig). Geprüft 09.12.2026 | Mit Bedingungen: Qualität im Video selbst „nicht glänzend genug“; für Premium-Hero meist Bildsequenz/Video besser | [Q2] |
 | **Higgsfield** (Plattform für Bild-/Video-KI, Anbindung an Claude per MCP-Connector) | Bilder, Bild-zu-Video, Upscaling, Freistellen; Modelle u. a. Seedance, Kling 3.0 Motion Control | Laut Hilfe-Seite: MCP braucht aktives Bezahl-Abo, jede Generierung kostet Credits, Claude hat kein eigenes Credit-Limit (nur per Anweisung). Lizenz/kommerzielle Nutzung dort nicht genannt. In diesem Projekt ist ein Higgsfield-Connector nur lesend verbunden (kann nicht generieren). Geprüft 09.12.2026 | Mit Bedingungen: Credit-Budget je Projekt festlegen, vor jeder Generierung Kosten nennen; Nutzungsrechte vor Kundeneinsatz klären | [Q3] |
 | **Hosting-Anbieter mit Claude-Connector** | Website und Domain direkt aus Claude einrichten | In [Q2] und [Q3] derselbe Anbieter (Werbung mit Rabattcode) | Anbieter je Projekt nach EU-/DSGVO-Kriterien wählen, Werbung nicht übernommen | [Q2][Q3] |
+| **ffmpeg + Whisper** (`whisper-cli`, Modell `large-v3-turbo`) | Rohschnitt, Untertitel, Lautstärke, Export | Kostenlos, läuft ohne Cloud. Auf dem Mac der Agentur getestet 13.12.2026: 33 Sekunden Sprache in 9,5 Sekunden mit Zeitstempel pro Wort. Erkennt keine Bildinhalte | Empfohlen, Ablauf in [video-schnitt.md](../workflows/video-schnitt.md) | [Q6][eigen] |
+| **HyperFrames** (HeyGen, GitHub `heygen-com/hyperframes`) | Animierte Grafiken und Kurzvideos aus HTML | Apache 2.0, kostenlos, ohne Grenze bei der Firmengröße. Braucht Node.js (auf dem Mac noch nicht installiert). Geprüft 13.12.2026, selbst noch nicht getestet | Empfohlen zum Testen: erst an einem echten Kundenvideo prüfen, vor der Installation Code lesen | [Q6] |
 | GSAP + ScrollTrigger, Lenis, Three.js | Animation, weiches Scrollen, 3D | Versionen beim Projektstart festlegen | Empfohlen, wo nötig | [eigen] |
 | Playwright, Lighthouse, axe | Screenshots, Performance, Barrierefreiheit | – | Empfohlen (Pflicht) | [Q1][eigen] |
 
@@ -28,4 +30,5 @@ Quellen der Prüfung:
 [21st.dev Hilfe](https://help.21st.dev/community) ·
 [Pexels Regeln](https://help.pexels.com/hc/en-us/articles/360042332714-What-are-the-rules-for-using-Pexels-photos-or-videos) ·
 [Meshy Free-Plan](https://intercom.help/meshy/en/articles/15696428-what-is-included-on-the-free-plan) ·
-[Higgsfield: Claude verbinden](https://higgsfield.ai/creator-hub/help-center/mcp-cli/how-do-i-connect-higgsfield-to-claude)
+[Higgsfield: Claude verbinden](https://higgsfield.ai/creator-hub/help-center/mcp-cli/how-do-i-connect-higgsfield-to-claude) ·
+[HyperFrames README](https://github.com/heygen-com/hyperframes)

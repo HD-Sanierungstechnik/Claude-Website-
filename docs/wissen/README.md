@@ -3,7 +3,7 @@
 Zentrale, fortlaufend gepflegte Wissensbasis für alle Kundenprojekte (Websites, Werbung, Kurzvideos).
 Gespeist aus Transkripten und Lernmaterialien, **kritisch bewertet**, nicht blind übernommen.
 
-Letzte Aktualisierung: 10. Dezember 2026 · Quellen eingearbeitet: 5 (davon Q5 mit 12 Videos)
+Letzte Aktualisierung: 13. Dezember 2026 · Quellen eingearbeitet: 6 (davon Q5 mit 12 und Q6 mit 24 Videos)
 
 ---
 
@@ -53,6 +53,8 @@ Letzte Aktualisierung: 10. Dezember 2026 · Quellen eingearbeitet: 5 (davon Q5 m
 | [deployment-und-formulare.md](workflows/deployment-und-formulare.md) | Hosting, Domain, funktionierende Formulare |
 | [qualitaetscheck.md](workflows/qualitaetscheck.md) | Checkliste vor jeder Abgabe |
 | [werbung-und-kurzvideo.md](workflows/werbung-und-kurzvideo.md) | Übertragung auf Ads, Reels, Shorts |
+| [video-schnitt.md](workflows/video-schnitt.md) | Videos mit Claude Code schneiden: sieben Schritte, zwei Freigaben, Prüfliste |
+| [marketing-mit-claude.md](workflows/marketing-mit-claude.md) | Kontextordner pro Kunde, Monatsauswertung aus CSV-Dateien |
 
 ### Werkzeuge (datiert, veralten schnell)
 
@@ -75,6 +77,7 @@ Letzte Aktualisierung: 10. Dezember 2026 · Quellen eingearbeitet: 5 (davon Q5 m
 | Q3 | [q03-scroll-video-skill.md](quellen/q03-scroll-video-skill.md) | Scroll-Video-Websites mit Claude-Skill und Bild-/Video-KI |
 | Q4 | [q04-referenz-immobilien-find.md](quellen/q04-referenz-immobilien-find.md) | Referenzanalyse Immobilien-Website (Bildschirmaufnahme) |
 | Q5 | [q05-youtube-recherche-2026-12.md](quellen/q05-youtube-recherche-2026-12.md) | Eigene YouTube-Recherche: 12 Expertenvideos (CSS, Motion, Typo, Award vs. Conversion) |
+| Q6 | [q06-editing-marketing-claude-code-2026-12.md](quellen/q06-editing-marketing-claude-code-2026-12.md) | Eigene YouTube-Recherche: 24 Videos zu Editing und Marketing mit Claude Code |
 
 ---
 
