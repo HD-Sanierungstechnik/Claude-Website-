@@ -21,6 +21,7 @@ das Datum aktualisieren.**
 | **ContentSkills** (Blotato, GitHub `blotato/contentskills`) | Claude Code schneidet aus Rohclip + Referenz-Reel ein fertiges Reel, mit Storyboard vor dem Rendern | AGPL-3.0, Schnitt läuft lokal (FFmpeg, lokale Transkription), ca. 1,5 bis 2 GB Download; Posten über Blotato kostet. Geprüft 13.12.2026, selbst noch nicht getestet | Zum Testen: an einem Kundenclip mit unserem Ablauf vergleichen; AGPL beachten, wenn Code an Kunden geht; Werbung des Herstellers nicht übernehmen | [Q7] |
 | **claude-video** (`/watch`, GitHub `bradautomates/claude-video`) | Claude „sieht“ ein Video: Einzelbilder mit Zeitmarken plus Transkript | MIT, rund 7.300 Sterne, kostenlos. Geprüft 13.12.2026. Unser Trend-Radar macht dasselbe mit eigenem Skript | Empfohlen für Referenz- und Konkurrenzanalyse; vor Installation Code lesen | [Q7] |
 | **rea-video** (GitHub `JuneYaooo/rea-video`) | Video Shot für Shot zerlegen (gefilmt, KI, Code-Animation), Drehplan zum Nachbauen | Open Source, kostenlos. Geprüft 13.12.2026, selbst noch nicht getestet | Mit Bedingungen: nur Struktur und Technik übernehmen, keine fremden Inhalte | [Q7] |
+| **claude-editing-skills** (Artem Novitckii, GitHub `artemnovitckii/claude-editing-skills`) | Elf Skills: Sprecher-Clip → fertiges Reel-Format (Split-Screen, Erklärer, Ranking-Liste, Trial-Reels u. a.), Rendern mit HyperFrames, Sicherheitszonen-Prüfung | MIT, rund 50 Sterne. Braucht ffmpeg, Node 22+, Python; Transkript über Groq (kostenloser Schlüssel, externes Konto), Freistellungsmodell RobustVideoMatting unter GPL-3.0. Geprüft 14.12.2026, selbst noch nicht getestet | Zum Testen: gut dokumentiert, Formate passen zu Handwerker-Reels; Groq durch lokales Whisper ersetzen, Code vor Installation lesen | [Q7] |
 | GSAP + ScrollTrigger, Lenis, Three.js | Animation, weiches Scrollen, 3D | Versionen beim Projektstart festlegen | Empfohlen, wo nötig | [eigen] |
 | Playwright, Lighthouse, axe | Screenshots, Performance, Barrierefreiheit | – | Empfohlen (Pflicht) | [Q1][eigen] |
 
@@ -37,4 +38,5 @@ Quellen der Prüfung:
 [HyperFrames README](https://github.com/heygen-com/hyperframes) ·
 [ContentSkills](https://www.blotato.com/contentskills) ·
 [claude-video](https://github.com/bradautomates/claude-video) ·
-[rea-video](https://github.com/JuneYaooo/rea-video)
+[rea-video](https://github.com/JuneYaooo/rea-video) ·
+[claude-editing-skills](https://github.com/artemnovitckii/claude-editing-skills)

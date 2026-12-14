@@ -26,3 +26,19 @@ Je Tag ein Abschnitt. Übernommen wird nur, was neu ist und dem Qualitätsanspru
 **Nicht übernommen:** Storyboard-Freigabe vor dem Rendern (steht schon als Schritt 4 in video-schnitt).
 Instagram per Handysteuerung automatisch bespielen (wahrscheinlich gegen die Nutzungsbedingungen,
 Werkzeug nicht auffindbar). Gesponserte Tools (HighLevel). Erfolgsversprechen der Creator.
+
+## 14.12.2026
+
+| Nr. | Beitrag | Creator | Einordnung |
+|---|---|---|---|
+| Q7.4 | [claude-editing-skills](https://github.com/artemnovitckii/claude-editing-skills) | Artem Novitckii | MIT, rund 50 Sterne, sehr nachvollziehbar dokumentiert (SKILL.md mit Maßen und Geschmacksregeln); Beispielbilder geprüft, selbst noch nicht getestet |
+
+**Übernommen:**
+
+| Erkenntnis | Wohin |
+|---|---|
+| Formatbaukasten für Sprecher-Reels, jede Grafik an ein gesprochenes Wort gebunden | [werbung-und-kurzvideo](../workflows/werbung-und-kurzvideo.md) |
+| Sicherheitszonen für 1080×1920 (oben 220 px frei, Gesicht und Text über y 1500) | [video-schnitt](../workflows/video-schnitt.md) |
+| claude-editing-skills als Werkzeug zum Testen | [stand-werkzeuge](../werkzeuge/stand-werkzeuge.md) |
+
+**Nicht übernommen:** Transkription über Groq (externes Konto); bei uns lokales Whisper.
