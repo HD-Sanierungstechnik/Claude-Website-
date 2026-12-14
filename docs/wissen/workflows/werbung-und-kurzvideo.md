@@ -20,3 +20,10 @@ Dieselben Prinzipien gelten außerhalb der Website:
   (fett, ein Akzentwort kursiv in Serifenschrift) und einer Grafik oder Bildschirmkarte, untere Hälfte
   die sprechende Person im abgerundeten Rahmen, Schlüsselwörter im Untertitel in Akzentfarbe [Q7.1].
   Für Handwerk: oben Vorher/Nachher oder Detail, unten der Meister. Wirkt hochwertig, weil es ruhig bleibt.
+- **Formatbaukasten für Sprecher-Reels** [Q7.4]: Erklärer (Grafik oben, Sprecher unten), Split-Screen
+  mit Schritt-Nummer („Schritt 1“, ein Schritt pro Reel, daraus eine Serie), Grafik hinter der
+  freigestellten Person, Ranking-Liste, drei Bildkarten zum Erzählen. Pro Kunde 2 bis 3 Formate festlegen
+  und konsequent wiederholen, statt jedes Reel neu zu erfinden.
+- **Jede Grafik landet auf dem gesprochenen Wort** [Q7.4]: Einblendungen, Klicks und Häkchen an die
+  Wortzeiten aus dem Transkript binden, nicht an feste Sekunden. Zahlen und Belege kommen vom Kunden,
+  nie erfunden.

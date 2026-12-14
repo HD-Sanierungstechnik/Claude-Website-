@@ -38,7 +38,9 @@ Beim ersten Entwurf 60 bis 70 % Reife einplanen [Q6.7], nicht das fertige Video.
 - [ ] Komplett mit Ton angehört. **Claude hört den Ton nicht**, es liest nur Transkript und Einzelbilder
 - [ ] Kein Wort angeschnitten, keine doppelten Sätze, keine Sprünge im Raumton
 - [ ] Untertitel stimmen mit dem Gesagten überein, Namen und Fachwörter von Hand geprüft
-- [ ] Kein Text über dem Gesicht oder unter den Bedienelementen der App
+- [ ] Kein Text über dem Gesicht oder unter den Bedienelementen der App. Richtwerte für 1080×1920:
+  obere 220 px frei, Gesicht und wichtiger Text über y 1500, darunter liegen bei Instagram die
+  Bedienelemente [Q7.4]. Mit einem Kontaktbogen (Einzelbilder mit eingezeichneten Zonen) prüfen
 - [ ] Lautstärke etwa −14 LUFS (verbreiteter Richtwert [Q6], vor Auftragsarbeit prüfen)
 - [ ] Export in H.264 und AAC, damit die Datei überall läuft [eigen]
 - [ ] Nur eigenes oder lizenziertes Bild- und Tonmaterial. Fremde Videos dienen nur der Analyse [eigen]

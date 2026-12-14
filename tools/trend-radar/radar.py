@@ -21,6 +21,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -78,7 +79,14 @@ def scan_youtube(src, since, seen, out):
         if not cid:
             cid = yt_channel_id(src["handle"])
         url = f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}"
-        xml = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30).read()
+        for versuch in range(4):  # YouTube-Feeds antworten zeitweise mit 503
+            try:
+                xml = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30).read()
+                break
+            except Exception:  # noqa: BLE001
+                if versuch == 3:
+                    raise
+                time.sleep(5 * (versuch + 1))
     except Exception as e:  # noqa: BLE001
         out.append({"quelle": src["handle"], "plattform": "youtube", "fehler": str(e)[:200]})
         return
