@@ -42,3 +42,21 @@ Werkzeug nicht auffindbar). Gesponserte Tools (HighLevel). Erfolgsversprechen de
 | claude-editing-skills als Werkzeug zum Testen | [stand-werkzeuge](../werkzeuge/stand-werkzeuge.md) |
 
 **Nicht übernommen:** Transkription über Groq (externes Konto); bei uns lokales Whisper.
+
+## 15.12.2026
+
+| Nr. | Beitrag | Creator | Einordnung |
+|---|---|---|---|
+| Q7.5 | [Bang Motion](https://github.com/bangtutorial/bang-motion), gefunden über [TikTok](https://www.tiktok.com/@benkimball.ai/video/7719379481219140894) | bangtutorial | MIT, rund 2.000 Sterne, README mit klar begründeten Regeln; selbst noch nicht getestet |
+| Q7.6 | [HyperFrames Community Skills](https://github.com/heygen-com/hyperframes-community-skills) | HeyGen und Community | Apache 2.0, Skills aus der Community, vor Nutzung lesen |
+| Q7.7 | [ContentSkills „Automate Instagram“](https://www.tiktok.com/@sabrina_ramonov/video/7719248031727504671) | Sabrina Ramonov | Eigenwerbung, Einplanen kostet |
+
+**Übernommen:**
+
+| Erkenntnis | Wohin |
+|---|---|
+| Video, keine Folien: durchgehende Welt, bewegte Kamera, bleibendes Motiv, Text in der Szene, Look aus der Marke | [art-direction-gegen-ki-look](../prinzipien/art-direction-gegen-ki-look.md) |
+| Bang Motion, HyperFrames Community Skills, Ergänzung ContentSkills | [stand-werkzeuge](../werkzeuge/stand-werkzeuge.md) |
+
+**Nicht übernommen:** Wasserzeichen-Entferner und Foto-Ortung aus einem Skill-Listicle (Rechte und
+Privatsphäre). Gesponserte Werbe-Agenten (Creatify, Clay).

@@ -1,6 +1,6 @@
 # Art Direction statt KI-Look
 
-Typ: Prinzip · Quellen: [Q1], [Q2], [eigen]
+Typ: Prinzip · Quellen: [Q1], [Q2], [Q7], [eigen]
 
 ## Woran man KI-Websites erkennt [Q2][eigen]
 
@@ -51,3 +51,15 @@ Bewertung: **Mit Bedingungen.** Design-Skills (z. B. Anthropics `frontend-design
 generische Standardentscheidungen. Sie ersetzen keine Art Direction: Die Leitidee und die Tokens
 kommen aus dem Projekt, nicht aus dem Skill. Skills von Dritten vor der Installation lesen
 (siehe [stand-werkzeuge.md](../werkzeuge/stand-werkzeuge.md)).
+
+## Animierte Werbemittel: Video, keine Folien [Q7.5]
+
+Bei Spots, Openern und Erklärvideos entsteht der KI-Look vor allem durch Folien: ein Abschnitt pro Idee,
+Titel, Foto, Überblendung. Stattdessen gelten diese Regeln:
+- **Eine durchgehende Welt** statt einzelner Folien. Szenen gehen ineinander über.
+- **Die Kamera bewegt sich wirklich** (Fahrt, Zoom, Schwenk), statt dass Elemente nur ein- und ausblenden.
+- **Ein Motiv bleibt** über mehrere Szenen sichtbar und trägt die Geschichte, zum Beispiel das Bad
+  vom Rohbau bis zur Fertigstellung.
+- **Text lebt in der Szene**, statt als Titel über dem Bild zu stehen.
+- **Der Look kommt aus der Marke**, also aus Farben, Schrift und echten Fotos des Kunden. Vorlagen und
+  Referenzen liefern nur die Technik.
