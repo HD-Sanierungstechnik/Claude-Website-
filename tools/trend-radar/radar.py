@@ -73,6 +73,55 @@ def yt_channel_id(handle):
     return m.group(1) if m else None
 
 
+def _alter_tage(text):
+    """'8h ago', '2 days ago', 'vor 3 Tagen' -> Alter in Tagen (grob)."""
+    m = re.search(r"(\d+)\s*(min|h|hour|Std|day|Tag|week|Woche|month|Monat|year|Jahr)", text or "")
+    if not m:
+        return 999
+    n, e = int(m.group(1)), m.group(2).lower()
+    f = {"min": 1 / 1440, "h": 1 / 24, "hour": 1 / 24, "std": 1 / 24, "day": 1, "tag": 1,
+         "week": 7, "woche": 7, "month": 30, "monat": 30, "year": 365, "jahr": 365}
+    return n * f.get(e, 999)
+
+
+def scan_youtube_seite(src, since, seen, out):
+    req = urllib.request.Request(f"https://www.youtube.com/@{src['handle']}/videos",
+                                 headers={**UA, "Accept-Language": "en"})
+    html = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "ignore")
+    data = json.loads(re.search(r"var ytInitialData = (\{.*?\});</script>", html).group(1))
+    funde = []
+
+    def walk(o):
+        if isinstance(o, dict):
+            if "lockupViewModel" in o:
+                funde.append(o["lockupViewModel"])
+                return
+            for x in o.values():
+                walk(x)
+        elif isinstance(o, list):
+            for x in o:
+                walk(x)
+    walk(data)
+    max_tage = (dt.datetime.now(dt.timezone.utc) - since).total_seconds() / 86400
+    for v in funde:
+        vid = v.get("contentId")
+        md = v.get("metadata", {}).get("lockupMetadataViewModel", {})
+        parts = [p for r in md.get("metadata", {}).get("contentMetadataViewModel", {})
+                 .get("metadataRows", []) for p in r.get("metadataParts", [])]
+        teile = [p.get("text", {}).get("content", "") for p in parts]
+        # Alter aus dem ausgeschriebenen Label lesen ("2 days ago"), nicht aus "2d ago" oder "21K"
+        alter = min((_alter_tage(p.get("accessibilityLabel", "")) for p in parts
+                     if "ago" in p.get("accessibilityLabel", "")), default=999)
+        link = f"https://www.youtube.com/watch?v={vid}"
+        if not vid or alter > max_tage or norm(link) in seen:
+            continue
+        out.append({"plattform": "youtube", "quelle": src["handle"], "themen": src.get("themen", []),
+                    "url": link, "titel": md.get("title", {}).get("content"),
+                    "datum": (dt.date.today() - dt.timedelta(days=int(alter))).isoformat(),
+                    "aufrufe_text": teile[0] if teile else None, "beschreibung": "",
+                    "hinweis": "aus Kanalseite (Feed nicht erreichbar)"})
+
+
 def scan_youtube(src, since, seen, out):
     cid = src.get("channel_id")
     try:
@@ -88,7 +137,12 @@ def scan_youtube(src, since, seen, out):
                     raise
                 time.sleep(5 * (versuch + 1))
     except Exception as e:  # noqa: BLE001
-        out.append({"quelle": src["handle"], "plattform": "youtube", "fehler": str(e)[:200]})
+        # Ersatzweg: Kanalseite /videos lesen (Feeds liefern oft tagelang 503)
+        try:
+            scan_youtube_seite(src, since, seen, out)
+        except Exception as e2:  # noqa: BLE001
+            out.append({"quelle": src["handle"], "plattform": "youtube",
+                        "fehler": f"Feed: {str(e)[:100]} / Seite: {str(e2)[:100]}"})
         return
     ns = {"a": "http://www.w3.org/2005/Atom", "m": "http://search.yahoo.com/mrss/",
           "yt": "http://www.youtube.com/xml/schemas/2015"}

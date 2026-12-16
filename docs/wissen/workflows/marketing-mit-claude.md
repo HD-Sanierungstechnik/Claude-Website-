@@ -1,6 +1,6 @@
 # Marketing mit Claude: Kundenordner und Monatsauswertung
 
-Typ: Workflow · Quellen: [Q6], [eigen] · Bewertung: **Empfohlen**
+Typ: Workflow · Quellen: [Q6], [Q7], [eigen] · Bewertung: **Empfohlen**
 
 **Grundsatz:** Claude bereitet Daten und Entwürfe auf, der Mensch zieht die Schlüsse und entscheidet
 [Q6.13][Q6.14].
@@ -39,3 +39,17 @@ damit lieber als mit der Direktverbindung [Q6.13], und es ist kein Zugriff auf d
 
 Offene Fragen wie „Welche Anzeigen sind schlecht?“ führten im Praxisbericht zu falschen Antworten
 [Q6.14]. Besser sind Zeitraum, Kennzahl und Mindestlaufzeit im Auftrag.
+
+## Social-Media-Texte und Referenzen [Q7.8]
+
+- **Referenzen richtig auswählen:** Erfolgreiche Beiträge einer Nische nach dem Vielfachen des
+  **eigenen Medians** des jeweiligen Kontos ranken, nicht nach absoluten Aufrufen. So fallen kleine
+  Betriebe mit echten Ausreißern auf, große Konten mit Durchschnittsware nicht.
+- **Hook vor dem Dreh bewerten:** zu jedem Reel drei Hook-Varianten schreiben und bewerten lassen,
+  erst dann drehen. Spart Drehzeit.
+- **Die ersten Zeichen der Bildunterschrift tragen die Botschaft:** Im Feed ist nur der Anfang
+  sichtbar (laut Quelle ca. 125 Zeichen, bei Instagram vor dem Einsatz prüfen). Nutzen und Ort gehören
+  nach vorn, Hashtags nach hinten.
+- **Tonfall aus echten Texten:** siehe Kundenordner oben. Typische KI-Formulierungen vor der Freigabe
+  entfernen.
+- **Nichts ohne Freigabe posten.** Claude schreibt Entwürfe, der Kunde gibt frei.

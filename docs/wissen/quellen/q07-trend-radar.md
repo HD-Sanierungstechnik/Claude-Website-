@@ -60,3 +60,19 @@ Werkzeug nicht auffindbar). Gesponserte Tools (HighLevel). Erfolgsversprechen de
 
 **Nicht übernommen:** Wasserzeichen-Entferner und Foto-Ortung aus einem Skill-Listicle (Rechte und
 Privatsphäre). Gesponserte Werbe-Agenten (Creatify, Clay).
+
+## 16.12.2026
+
+| Nr. | Beitrag | Creator | Einordnung |
+|---|---|---|---|
+| Q7.8 | [Instagram-Agent-Skill](https://github.com/Jakeschincariol/instagram-agent-skill), gefunden über [TikTok](https://www.tiktok.com/@benkimball.ai/video/7719750984032980254) | Jake Schincariol | MIT, gut begründete Methoden (Median-Ranking, Hook-Formeln); selbst noch nicht getestet |
+| Q7.9 | [Hill climbing with Claude Code](https://www.youtube.com/watch?v=rjI-Xieb9v8), [Artikel](https://claude.dev/blog/automating-eval-design-and-hillclimbing/) | Anthropic | Offiziell; Video nur über Kapitel und Artikel ausgewertet |
+
+**Übernommen:**
+
+| Erkenntnis | Wohin |
+|---|---|
+| Referenzen nach Kontomedian ranken, Hook vor dem Dreh bewerten, Anfang der Bildunterschrift | [marketing-mit-claude](../workflows/marketing-mit-claude.md) |
+| Instagram-Agent-Skill, `build-eval` und `hillclimb` | [stand-werkzeuge](../werkzeuge/stand-werkzeuge.md) |
+
+**Nicht übernommen:** Tonfall-Datei (steht als Kundenordner schon drin).
