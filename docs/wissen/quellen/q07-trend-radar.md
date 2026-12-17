@@ -76,3 +76,22 @@ Privatsphäre). Gesponserte Werbe-Agenten (Creatify, Clay).
 | Instagram-Agent-Skill, `build-eval` und `hillclimb` | [stand-werkzeuge](../werkzeuge/stand-werkzeuge.md) |
 
 **Nicht übernommen:** Tonfall-Datei (steht als Kundenordner schon drin).
+
+## 17.12.2026
+
+| Nr. | Beitrag | Creator | Einordnung |
+|---|---|---|---|
+| Q7.10 | [video-agent-skills](https://github.com/Melvynx/video-agent-skills) | Melvyn Malherbe (Codelynx) | MIT, ausführliche Doku mit echten Beispiel-Shorts; selbst noch nicht getestet |
+| Q7.11 | [Local SEO Skills](https://github.com/garrettjsmith/localseoskills) | Garrett Smith | MIT, Praktiker-Sammlung; US-lastig, Daten-Skills kostenpflichtig |
+
+**Übernommen:**
+
+| Erkenntnis | Wohin |
+|---|---|
+| Richtwert für Sprechpausen und Tempo als Prüfpunkt | [video-schnitt](../workflows/video-schnitt.md) |
+| video-agent-skills, Local SEO Skills (nur Strategie-Teil) | [stand-werkzeuge](../werkzeuge/stand-werkzeuge.md) |
+
+**Nicht übernommen:** Nate Herks Vergleich „7x günstiger als Seedance“ (Werbung mit Rabattcode).
+Greg Isenbergs Grok-Bot-Video (gesponsert). Sabrinas neue Videos (wiederholen ContentSkills).
+Sammlung awesome-claude-video-skills (nur Linkliste, beobachten). browser-use/video-use (braucht
+kostenpflichtiges ElevenLabs, älter).
