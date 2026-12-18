@@ -53,3 +53,22 @@ Offene Fragen wie „Welche Anzeigen sind schlecht?“ führten im Praxisbericht
 - **Tonfall aus echten Texten:** siehe Kundenordner oben. Typische KI-Formulierungen vor der Freigabe
   entfernen.
 - **Nichts ohne Freigabe posten.** Claude schreibt Entwürfe, der Kunde gibt frei.
+
+## Sichtbarkeit in KI-Antworten prüfen [Q7.12]
+
+Immer mehr Kunden fragen ChatGPT, Claude oder Google-KI statt zu suchen („Wer saniert Wasserschäden
+in [Ort]?“). Ablauf für ein Audit, kostenlos und ohne API-Schlüssel:
+
+- **20 bis 30 Fragen in Kundensprache** sammeln, auch ohne Fachbegriffe („Keller nass, was tun?“).
+  Fragen mit dem Firmennamen zählen nicht, entscheidend ist, ob der Betrieb ungefragt genannt wird.
+- **Antworten mehrerer KIs** erfassen (Claude direkt, die übrigen per Einfügen) und unterscheiden:
+  genannt, als Quelle zitiert, wirklich empfohlen. Wer stattdessen genannt wird und warum, notieren.
+- **Zuerst falsche Fakten beheben:** Laut Quelle stammen Fehler in KI-Antworten meist von den eigenen
+  Seiten (alte Preise, doppelte Angaben, überzogene Zertifikate).
+- **Drittseiten entscheiden mit:** Verzeichnisse, Bewertungsportale und Listen, die die KI zitiert,
+  prüfen und den Eintrag dort pflegen.
+- **Seiten für leere Fragen:** Wo die KI niemanden nennt, eine ehrliche Antwortseite schreiben.
+
+Einschränkung: Die Zahlen der Quelle stammen aus rund 30 Audits einer Agentur, vor allem bei
+Software-Firmen. Für Handwerksbetriebe ist das nicht belegt, der Ablauf passt trotzdem. Website-Prüfpunkte
+dazu stehen im [Qualitätscheck](qualitaetscheck.md).

@@ -95,3 +95,21 @@ Privatsphäre). Gesponserte Werbe-Agenten (Creatify, Clay).
 Greg Isenbergs Grok-Bot-Video (gesponsert). Sabrinas neue Videos (wiederholen ContentSkills).
 Sammlung awesome-claude-video-skills (nur Linkliste, beobachten). browser-use/video-use (braucht
 kostenpflichtiges ElevenLabs, älter).
+
+## 18.12.2026
+
+| Nr. | Beitrag | Creator | Einordnung |
+|---|---|---|---|
+| Q7.12 | [OpenAEO](https://github.com/wespreadjam/openaeo), gefunden über [TikTok](https://www.tiktok.com/@gregisenberg/video/7720396964524805406) | Jam (Agentur), vorgestellt von Greg Isenberg | MIT, Methode und Zahlen aus rund 30 eigenen Audits (vor allem Software-Firmen); Agentur-Werbung, Inhalt aber frei |
+
+**Übernommen:**
+
+| Erkenntnis | Wohin |
+|---|---|
+| Audit der Sichtbarkeit in KI-Antworten (Kundenfragen, genannt/zitiert/empfohlen, eigene falsche Fakten zuerst, Drittseiten) | [marketing-mit-claude](../workflows/marketing-mit-claude.md) |
+| Prüfpunkte Auffindbarkeit: Text statt Bild/JS, Crawler-Abruf, LocalBusiness-Schema, llms.txt nur optional | [qualitaetscheck](../workflows/qualitaetscheck.md) |
+| OpenAEO | [stand-werkzeuge](../werkzeuge/stand-werkzeuge.md) |
+
+**Nicht übernommen:** Sabrina Ramonov „turn this into a reel“ (wiederholt ContentSkills). Riley Brown
+„GPT-6.3 Astra als Videoeditor“ (kein Claude-Bezug). Nate Herk „Anthropic's New Rules for 24/7 Agents“
+(Agenten-Technik, nicht Editing oder Marketing). Greg Isenbergs Grok-Bot-Shorts.

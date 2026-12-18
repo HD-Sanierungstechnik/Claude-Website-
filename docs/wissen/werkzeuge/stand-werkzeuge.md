@@ -28,6 +28,7 @@ das Datum aktualisieren.**
 | **claude-api-Skill: `build-eval` und `hillclimb`** (Anthropic) | Tests (Evals) für eigene Skills und Anwendungen bauen und Ergebnisse schrittweise verbessern, mit zurückgehaltenen Beispielen gegen Überanpassung | Offiziell, Artikel vom 28.09.2026, Video vom 15.12.2026. Geprüft 16.12.2026 | Empfohlen, bevor ein eigener Skill fest für Kundenarbeit eingesetzt wird: 5 bis 10 echte Fälle als Test | [Q7] |
 | **video-agent-skills** (GitHub `Melvynx/video-agent-skills`) | Claude-Code-Skills für Kurzvideos und YouTube: einmaliges Studio-Setup (Look, Farben, Schriften, Untertitel, Tempo, Vorschau auf eigenem Material), danach Schnitt aus einer Rohaufnahme mit eigener lokaler Render-Engine (Node, Chrome, ffmpeg, whisper.cpp), Untertitel, Beitragstext | MIT, lokal und kostenlos; Veröffentlichen und Übersetzen nur optional über fremde Dienste. Erklärvideos auf Französisch. Geprüft 17.12.2026, selbst noch nicht getestet | Zum Testen als Alternative zu claude-editing-skills; festen Standard-Look an die Marke des Kunden anpassen, Code vor Installation lesen | [Q7] |
 | **Local SEO Skills** (GitHub `garrettjsmith/localseoskills`) | 40 Skills für lokales SEO: Google-Unternehmensprofil, Bewertungen, Verzeichnisse, Berichte, Kundendossier je Standort | MIT. Strategie-Skills ohne Kosten nutzbar, Daten-Skills brauchen den kostenpflichtigen Dienst Local SEO Data. Auf die USA ausgelegt, keine Länderdatei für Deutschland. Geprüft 17.12.2026 | Nur Strategie-Skills, für Handwerkskunden zum Testen; Bewertungsanfragen und Werbung nach deutschem Recht (UWG, DSGVO) prüfen | [Q7] |
+| **OpenAEO** (GitHub `wespreadjam/openaeo`) | Audit der Sichtbarkeit in KI-Antworten: Kundenfragen erzeugen, Antworten von Claude auswerten (andere KIs per Einfügen), falsche Fakten finden, Website-Technik prüfen, priorisierte Maßnahmenliste; dazu eine Wissenssammlung mit Playbooks | MIT, ohne API-Schlüssel und ohne kostenpflichtige Werkzeuge. Von einer Agentur (Jam) als Werbung für ihr Angebot. Sterne ca. 1.500. Geprüft 18.12.2026, selbst noch nicht getestet | Zum Testen: als Zusatzleistung bei Website-Kunden; Code vor Installation lesen, Fragen auf Deutsch und lokal formulieren | [Q7] |
 | GSAP + ScrollTrigger, Lenis, Three.js | Animation, weiches Scrollen, 3D | Versionen beim Projektstart festlegen | Empfohlen, wo nötig | [eigen] |
 | Playwright, Lighthouse, axe | Screenshots, Performance, Barrierefreiheit | – | Empfohlen (Pflicht) | [Q1][eigen] |
 
@@ -51,4 +52,5 @@ Quellen der Prüfung:
 [Instagram-Agent-Skill](https://github.com/Jakeschincariol/instagram-agent-skill) ·
 [Evals und Hill Climbing](https://claude.dev/blog/automating-eval-design-and-hillclimbing/) ·
 [video-agent-skills](https://github.com/Melvynx/video-agent-skills) ·
-[Local SEO Skills](https://github.com/garrettjsmith/localseoskills)
+[Local SEO Skills](https://github.com/garrettjsmith/localseoskills) ·
+[OpenAEO](https://github.com/wespreadjam/openaeo)

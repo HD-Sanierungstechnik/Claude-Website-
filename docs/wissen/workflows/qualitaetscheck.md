@@ -1,6 +1,6 @@
 # Qualitätscheck vor jeder Abgabe
 
-Typ: Workflow · Quellen: [Q1], [Q2], [eigen]
+Typ: Workflow · Quellen: [Q1], [Q2], [Q7], [eigen]
 
 ## Wirkung
 - [ ] Die drei Leitfragen ehrlich beantwortet, die schwächste Stelle verbessert ([leitfragen](../prinzipien/leitfragen-und-psychologie.md))
@@ -23,6 +23,14 @@ Typ: Workflow · Quellen: [Q1], [Q2], [eigen]
 - [ ] Bilder und Videos komprimiert
 - [ ] Formular-Testanfrage erfolgreich angekommen
 - [ ] Keine Geheimnisse im Repo (`git grep -i "api_key\|secret"`), `.env` nicht getrackt
+
+## Auffindbarkeit (Google und KI-Antworten) [Q7.12]
+- [ ] Leistungen, Einzugsgebiet und Preise (wo es sie gibt) als Text, nicht nur im Bild oder erst per JavaScript
+- [ ] Firmenname und Leistung im ersten Satz jeder Leistungsseite
+- [ ] Wichtige Seiten mit `curl` als KI-Crawler abgerufen (z. B. GPTBot, ClaudeBot, PerplexityBot): Status 200, kein `noindex`, keine Bot-Sperre des Hosters; ob KI-Crawler erlaubt sind, entscheidet der Kunde
+- [ ] `LocalBusiness`-Schema mit denselben Daten wie im Google-Unternehmensprofil (Name, Adresse, Telefon)
+- [ ] Keine widersprüchlichen Angaben auf alten Seiten; tote URLs umgeleitet
+- [ ] `llms.txt` nur optional: brachte in den Daten der Quelle kaum etwas
 
 ## Recht
 - [ ] Impressum, Datenschutz, Cookie-Einwilligung (nur wo nötig), Schriften lokal
