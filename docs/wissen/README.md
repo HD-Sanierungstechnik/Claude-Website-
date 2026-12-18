@@ -3,7 +3,7 @@
 Zentrale, fortlaufend gepflegte Wissensbasis für alle Kundenprojekte (Websites, Werbung, Kurzvideos).
 Gespeist aus Transkripten und Lernmaterialien, **kritisch bewertet**, nicht blind übernommen.
 
-Letzte Aktualisierung: 15. Dezember 2026 · Quellen eingearbeitet: 7 (davon Q5 mit 12 und Q6 mit 24 Videos, Q7 laufend durch den Trend-Radar)
+Letzte Aktualisierung: 18. Dezember 2026 · Quellen eingearbeitet: 7 (davon Q5 mit 12 und Q6 mit 24 Videos, Q7 laufend durch den Trend-Radar)
 
 ---
 

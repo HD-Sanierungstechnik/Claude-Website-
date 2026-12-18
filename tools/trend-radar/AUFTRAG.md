@@ -40,6 +40,12 @@ Nur kostenlose Werkzeuge: Websuche, yt-dlp, ffmpeg, faster-whisper (lokal). Kein
    - Hohe Hürde: lieber nichts übernehmen als Mittelmaß. Ungetestete Werkzeuge als „zum Testen“ kennzeichnen. Eine Änderung, die eine bestehende Empfehlung kippt, nur mit starker Quelle und im Bericht hervorheben.
    - Datum und Quellenzahl in `docs/wissen/README.md` aktualisieren.
    - Alles zusammen mit dem Tagesbericht committen, auf `claude/project-thread-w55j7b` pushen und einen Pull Request nach `main` öffnen (bzw. den offenen aktualisieren). Ist der vorige PR gemergt, Branch neu von `origin/main` beginnen.
+8b. **Gemeinsames Repo `HD-Sanierungstechnik/trend-wissen` pflegen** (Wunsch der Person vom 16.12.2026: Funde mit allen Projekten teilen). Vorlage und Stand liegen in `/mnt/project-files/trend-wissen/`.
+   - Repo mit dem Werkzeug `add_repo` (Zugriff `push`) anhängen und klonen. Ist es nicht erreichbar, nur den Ordner in den Projektdateien aktualisieren und das im Bericht vermerken.
+   - Tagesbericht nach `berichte/<DATUM>.md` kopieren.
+   - Geänderte Wissensdateien nach `wissen/` kopieren (gleiche Liste wie dort vorhanden; neue Datei nur, wenn sie für Editing, Marketing oder Websites mit Claude Code zentral ist).
+   - `UEBERSICHT.md` ergänzen: neue Regeln knapp in den passenden Abschnitt, neue Werkzeuge in die Tabelle, Stand-Datum anpassen. Kurz halten, nichts doppelt.
+   - Direkt auf `main` committen und pushen (das Repo ist eine reine Wissensablage, kein Code). Den Ordner in den Projektdateien im selben Stand halten.
 9. **Person informieren**: eine kurze Nachricht im Thread (unter 120 Wörter): die 1 bis 3 wichtigsten Funde mit Link und je einem Satz, warum sie zählen, was in die Wissensdatenbank übernommen wurde (Datei), Link zum PR, den Bericht anhängen. Gab es nichts Gutes, das ehrlich sagen („heute nichts Neues von Gewicht“), statt Füllmaterial zu liefern.
 10. **Sonntags zusätzlich**: `quellen.json` prüfen. Creator ergänzen, die in der Woche wiederholt fundiert aufgefallen sind; streichen, wer nur noch Themenfremdes oder Eigenwerbung bringt. Änderungen im Bericht begründen.
 

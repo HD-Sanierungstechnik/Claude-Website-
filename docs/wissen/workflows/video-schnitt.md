@@ -41,6 +41,7 @@ Beim ersten Entwurf 60 bis 70 % Reife einplanen [Q6.7], nicht das fertige Video.
 - [ ] Kein Text über dem Gesicht oder unter den Bedienelementen der App. Richtwerte für 1080×1920:
   obere 220 px frei, Gesicht und wichtiger Text über y 1500, darunter liegen bei Instagram die
   Bedienelemente [Q7.4]. Mit einem Kontaktbogen (Einzelbilder mit eingezeichneten Zonen) prüfen
+- [ ] Sprechpausen gestrafft: Richtwert Pausen über etwa 0,3 s raus, bei ruhigen Marken mehr Luft lassen; Tempo höchstens leicht anheben und nur, wenn die Stimme natürlich bleibt [Q7.10]
 - [ ] Lautstärke etwa −14 LUFS (verbreiteter Richtwert [Q6], vor Auftragsarbeit prüfen)
 - [ ] Export in H.264 und AAC, damit die Datei überall läuft [eigen]
 - [ ] Nur eigenes oder lizenziertes Bild- und Tonmaterial. Fremde Videos dienen nur der Analyse [eigen]
