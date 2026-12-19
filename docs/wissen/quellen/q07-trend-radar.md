@@ -113,3 +113,21 @@ kostenpflichtiges ElevenLabs, älter).
 **Nicht übernommen:** Sabrina Ramonov „turn this into a reel“ (wiederholt ContentSkills). Riley Brown
 „GPT-6.3 Astra als Videoeditor“ (kein Claude-Bezug). Nate Herk „Anthropic's New Rules for 24/7 Agents“
 (Agenten-Technik, nicht Editing oder Marketing). Greg Isenbergs Grok-Bot-Shorts.
+
+## 19.12.2026
+
+| Nr. | Beitrag | Creator | Einordnung |
+|---|---|---|---|
+| Q7.13 | [Claude + Metricool](https://www.tiktok.com/@benkimball.ai/video/7720860362551069983), [Metricool-Hilfe](https://help.metricool.com/en/article/how-to-connect-metricools-mcp-with-claude-0l84v/) | Ben Kimball | Einrichtung korrekt, Tarifangabe über die Herstellerhilfe geprüft; „warum nicht viral?“-Fragen kritisch gesehen |
+
+**Übernommen:**
+
+| Erkenntnis | Wohin |
+|---|---|
+| Metricool-MCP als Alternative zu CSV für organische Beiträge, mit denselben Prüfregeln | [marketing-mit-claude](../workflows/marketing-mit-claude.md) |
+| Metricool MCP | [stand-werkzeuge](../werkzeuge/stand-werkzeuge.md) |
+
+**Nicht übernommen:** „7 KI-Agenten für den ganzen YouTube-Kanal“ (Repo nur gegen Kommentar,
+vollautomatisches Hochladen widerspricht „nichts ohne Freigabe“). „25 Claude Code plugins“ (Listicle).
+Sabrina Ramonov (ContentSkills, Grok Bot). Greg Isenberg, Nate Herk, Riley Brown (n8n, GPT Live,
+Grok Bot, Agenten-Listen): themenfremd.

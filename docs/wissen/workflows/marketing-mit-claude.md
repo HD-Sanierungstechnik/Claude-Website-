@@ -37,6 +37,13 @@ damit lieber als mit der Direktverbindung [Q6.13], und es ist kein Zugriff auf d
 5. **Mensch deutet und entscheidet:** höchstens drei Maßnahmen für den nächsten Monat.
 6. **Im nächsten Monat prüfen,** ob die Maßnahmen gewirkt haben.
 
+**Organische Beiträge über Metricool [Q7.13]:** Für Instagram- und TikTok-Statistiken gibt es den
+offiziellen MCP-Connector von Metricool (laut Hilfe auch im kostenlosen Metricool-Tarif, Plan-Grenzen
+gelten weiter). Der Kunde verbindet sein Konto selbst. Gute Fragen: „Welche Beiträge der letzten 30 Tage
+lagen über dem Median, und was haben sie gemeinsam?“. Schlechte Fragen: „Warum ging das nicht viral?“.
+Sie laden zu erfundenen Ursachen ein. Es gelten dieselben Regeln wie oben: Zahlen gegen die App
+prüfen, nur beschreiben, ein Mensch entscheidet. Geplant oder gepostet wird nur mit Freigabe.
+
 Offene Fragen wie „Welche Anzeigen sind schlecht?“ führten im Praxisbericht zu falschen Antworten
 [Q6.14]. Besser sind Zeitraum, Kennzahl und Mindestlaufzeit im Auftrag.
 
