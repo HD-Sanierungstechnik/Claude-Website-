@@ -1,0 +1,14 @@
+{
+  "name": "website-studio",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "pnpm --filter studio dev",
+    "build": "pnpm --filter studio build",
+    "lint": "pnpm --filter studio lint",
+    "typecheck": "pnpm --filter studio typecheck",
+    "test": "pnpm --filter studio test",
+    "test:e2e": "pnpm --filter studio test:e2e"
+  }
+}

@@ -51,7 +51,7 @@ bewusst dabei (Q6.4, Q6.5).
 ## Nicht übernommen
 
 **Mit Bedingungen, noch nicht freigegeben:** Remotion weiter nutzen (kostenlos bis drei Personen im
-Unternehmen), direkte Verbindung zu Meta oder Google Ads (nur lesend, mit Zustimmung des Kunden).
+Unternehmen; ab Remotion 5.0 zählen Freelancer und Gründer mit, siehe stand-werkzeuge [Q7.14]), direkte Verbindung zu Meta oder Google Ads (nur lesend, mit Zustimmung des Kunden).
 
 **Verworfen:**
 - Nur zufriedene Kunden zu Google leiten [Q6.19]: verstößt gegen die

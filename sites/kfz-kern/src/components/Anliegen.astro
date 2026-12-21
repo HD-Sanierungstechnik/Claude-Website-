@@ -1,0 +1,70 @@
+---
+import { Image } from "astro:assets";
+import { ANLIEGEN } from "../data/werkstatt";
+import Titel from "./Titel.astro";
+import Pfeil from "./Pfeil.astro";
+import { anfrageLink } from "../data/seiten";
+import bild from "../assets/bilder/silhouette.jpg";
+---
+<section class="anl hell" id="anliegen" aria-labelledby="anl-titel">
+  <div class="innen raster">
+    <div class="links">
+      <p class="label">Ihr Anliegen</p>
+      <Titel id="anl-titel" zeilen={["Was hat", "*Ihr Auto?"]} class="titel" />
+      <p class="text" data-auf>Sie müssen nicht wissen, wie das Teil heißt. Wählen Sie, was Ihnen auffällt. Den Rest finden wir.</p>
+      <figure class="bild" data-auf style="--i:2">
+        <Image src={bild} alt="Mechaniker stützt sich im Gegenlicht auf eine Motorhaube" widths={[400, 700]} sizes="(min-width: 960px) 22vw, 60vw" />
+      </figure>
+    </div>
+    <ol class="liste" role="list">
+      {ANLIEGEN.map((a, i) => (
+        <li>
+          <details name="anliegen" class="punkt" open={i === 0}>
+            <summary>
+              <span class="nr">{String(i + 1).padStart(2, "0")}</span>
+              <span class="frage">{a.frage}</span>
+              <span class="plus" aria-hidden="true"></span>
+            </summary>
+            <div class="antwort">
+              <p>{a.antwort}</p>
+              <p class="leist">{a.leistungen.join(" · ")}</p>
+              <a class="pille" href={anfrageLink(a.id)}>Genau das anfragen<span class="pfeil"><Pfeil /></span></a>
+            </div>
+          </details>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .anl { padding: clamp(96px, 12vw, 180px) 0; background: var(--weiss-2); }
+  .raster { display: grid; gap: 56px; }
+  .links { display: grid; gap: 22px; align-content: start; }
+  section :global(.titel) { font-size: var(--fs-h2); }
+  .text { font-size: var(--fs-lead); line-height: 1.35; letter-spacing: -.02em; max-width: 24ch; color: #3c4648; }
+  .bild { margin: 12px 0 0; width: min(62%, 300px); aspect-ratio: 4 / 5; overflow: hidden; }
+  .bild :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .liste { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linie-hell); }
+  .liste > li { border-bottom: 1px solid var(--linie-hell); }
+  summary { display: grid; grid-template-columns: 3rem 1fr auto; align-items: baseline; gap: 12px; padding: 26px 0; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  .nr { font-size: var(--fs-klein); color: var(--nebel-dunkel); font-variant-numeric: tabular-nums; }
+  .frage { font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.6rem); letter-spacing: -.04em; line-height: 1.05; transition: transform .5s var(--ease), color .4s; }
+  summary:hover .frage { transform: translateX(10px); }
+  .punkt[open] .frage { color: var(--nacht); }
+  .punkt:not([open]) .frage { color: #3c4648; }
+  .plus { position: relative; width: 22px; height: 22px; align-self: center; }
+  .plus::before, .plus::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; background: currentColor; transition: transform .5s var(--ease); }
+  .plus::after { transform: rotate(90deg); }
+  .punkt[open] .plus::after { transform: rotate(0); }
+  .antwort { display: grid; gap: 16px; justify-items: start; padding: 0 0 32px 3.75rem; max-width: 40rem; color: #3c4648; }
+  .leist { font-size: var(--fs-klein); color: var(--nebel-dunkel); }
+  :global(.js) .punkt[open] .antwort { animation: auf .8s var(--ease); }
+  @keyframes auf { from { opacity: 0; transform: translateY(-8px); } }
+  @media (min-width: 960px) {
+    .raster { grid-template-columns: 5fr 7fr; gap: 8vw; align-items: start; }
+    .links { position: sticky; top: 110px; }
+  }
+  @media (max-width: 600px) { .antwort { padding-left: 0; } summary { grid-template-columns: 2.25rem 1fr auto; } .bild { display: none; } }
+</style>

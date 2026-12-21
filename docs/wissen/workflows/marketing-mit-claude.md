@@ -1,6 +1,6 @@
 # Marketing mit Claude: Kundenordner und Monatsauswertung
 
-Typ: Workflow · Quellen: [Q6], [eigen] · Bewertung: **Empfohlen**
+Typ: Workflow · Quellen: [Q6], [Q7], [eigen] · Bewertung: **Empfohlen**
 
 **Grundsatz:** Claude bereitet Daten und Entwürfe auf, der Mensch zieht die Schlüsse und entscheidet
 [Q6.13][Q6.14].
@@ -37,5 +37,45 @@ damit lieber als mit der Direktverbindung [Q6.13], und es ist kein Zugriff auf d
 5. **Mensch deutet und entscheidet:** höchstens drei Maßnahmen für den nächsten Monat.
 6. **Im nächsten Monat prüfen,** ob die Maßnahmen gewirkt haben.
 
+**Organische Beiträge über Metricool [Q7.13]:** Für Instagram- und TikTok-Statistiken gibt es den
+offiziellen MCP-Connector von Metricool (laut Hilfe auch im kostenlosen Metricool-Tarif, Plan-Grenzen
+gelten weiter). Der Kunde verbindet sein Konto selbst. Gute Fragen: „Welche Beiträge der letzten 30 Tage
+lagen über dem Median, und was haben sie gemeinsam?“. Schlechte Fragen: „Warum ging das nicht viral?“.
+Sie laden zu erfundenen Ursachen ein. Es gelten dieselben Regeln wie oben: Zahlen gegen die App
+prüfen, nur beschreiben, ein Mensch entscheidet. Geplant oder gepostet wird nur mit Freigabe.
+
 Offene Fragen wie „Welche Anzeigen sind schlecht?“ führten im Praxisbericht zu falschen Antworten
 [Q6.14]. Besser sind Zeitraum, Kennzahl und Mindestlaufzeit im Auftrag.
+
+## Social-Media-Texte und Referenzen [Q7.8]
+
+- **Referenzen richtig auswählen:** Erfolgreiche Beiträge einer Nische nach dem Vielfachen des
+  **eigenen Medians** des jeweiligen Kontos ranken, nicht nach absoluten Aufrufen. So fallen kleine
+  Betriebe mit echten Ausreißern auf, große Konten mit Durchschnittsware nicht.
+- **Hook vor dem Dreh bewerten:** zu jedem Reel drei Hook-Varianten schreiben und bewerten lassen,
+  erst dann drehen. Spart Drehzeit.
+- **Die ersten Zeichen der Bildunterschrift tragen die Botschaft:** Im Feed ist nur der Anfang
+  sichtbar (laut Quelle ca. 125 Zeichen, bei Instagram vor dem Einsatz prüfen). Nutzen und Ort gehören
+  nach vorn, Hashtags nach hinten.
+- **Tonfall aus echten Texten:** siehe Kundenordner oben. Typische KI-Formulierungen vor der Freigabe
+  entfernen.
+- **Nichts ohne Freigabe posten.** Claude schreibt Entwürfe, der Kunde gibt frei.
+
+## Sichtbarkeit in KI-Antworten prüfen [Q7.12]
+
+Immer mehr Kunden fragen ChatGPT, Claude oder Google-KI statt zu suchen („Wer saniert Wasserschäden
+in [Ort]?“). Ablauf für ein Audit, kostenlos und ohne API-Schlüssel:
+
+- **20 bis 30 Fragen in Kundensprache** sammeln, auch ohne Fachbegriffe („Keller nass, was tun?“).
+  Fragen mit dem Firmennamen zählen nicht, entscheidend ist, ob der Betrieb ungefragt genannt wird.
+- **Antworten mehrerer KIs** erfassen (Claude direkt, die übrigen per Einfügen) und unterscheiden:
+  genannt, als Quelle zitiert, wirklich empfohlen. Wer stattdessen genannt wird und warum, notieren.
+- **Zuerst falsche Fakten beheben:** Laut Quelle stammen Fehler in KI-Antworten meist von den eigenen
+  Seiten (alte Preise, doppelte Angaben, überzogene Zertifikate).
+- **Drittseiten entscheiden mit:** Verzeichnisse, Bewertungsportale und Listen, die die KI zitiert,
+  prüfen und den Eintrag dort pflegen.
+- **Seiten für leere Fragen:** Wo die KI niemanden nennt, eine ehrliche Antwortseite schreiben.
+
+Einschränkung: Die Zahlen der Quelle stammen aus rund 30 Audits einer Agentur, vor allem bei
+Software-Firmen. Für Handwerksbetriebe ist das nicht belegt, der Ablauf passt trotzdem. Website-Prüfpunkte
+dazu stehen im [Qualitätscheck](qualitaetscheck.md).

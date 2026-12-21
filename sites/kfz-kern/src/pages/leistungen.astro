@@ -1,0 +1,172 @@
+---
+// Leistungen: Nachschlagen. Typografischer Einstieg, dann vier Kapitel mit stehendem Bild links
+// und durchlaufender Liste rechts. Jede Leistung führt direkt ins vorbefüllte Formular.
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Titel from "../components/Titel.astro";
+import Pfeil from "../components/Pfeil.astro";
+import Video from "../components/Video.astro";
+import { LEISTUNGEN, WERKSTATT } from "../data/werkstatt";
+import { PLAETZE } from "../data/medien";
+import { anfrageLink } from "../data/seiten";
+import motor from "../assets/bilder/motorraum.jpg";
+import werkbank from "../assets/bilder/werkbank-zwei.jpg";
+import felge from "../assets/bilder/felge.jpg";
+
+const gesamt = LEISTUNGEN.reduce((s, g) => s + g.eintraege.length, 0);
+const kapitel = {
+  wartung: { satz: "Damit aus Kleinigkeiten keine Reparatur wird.", bild: motor, alt: "Blick in einen offenen Motorraum", dunkel: false },
+  reparatur: { satz: "Fehler finden, Ursache beheben. Für alle Marken und Baujahre.", bild: werkbank, alt: "Zwei Mechaniker an der Werkbank in der Halle", dunkel: true },
+  karosserie: { satz: "Vom Kratzer bis zum Unfallschaden.", video: true, dunkel: false },
+  nachruesten: { satz: "Was Ihr Auto noch können soll.", bild: felge, alt: "Felge und Reifen in der Werkstatt", dunkel: true },
+} as const;
+// Welche Leistung welches Anliegen im Formular vorauswählt
+const anliegenVon: Record<string, string> = {
+  Inspektion: "inspektion", "Ölwechsel": "inspektion", Licht: "inspektion", "HU und AU": "hu-au", Bremsen: "bremsen", "Stoßdämpfer": "bremsen",
+  Klimaservice: "klima", Reifenservice: "reifen", "Reparaturen aller Marken": "warnleuchte", "Elektrik und Elektronik": "warnleuchte",
+  Motor: "warnleuchte", Getriebe: "warnleuchte", Unfallinstandsetzung: "karosserie", Karosserie: "karosserie", Lackierung: "karosserie",
+  "Smart-Repair": "karosserie", "Anhängerkupplung": "nachruesten", Standheizung: "nachruesten", "Zubehör": "nachruesten", Tuning: "nachruesten",
+};
+---
+<Base
+  title="Leistungen: Inspektion, Bremsen, Reifen, Diagnose, Unfall"
+  krume="Leistungen"
+  description={`Alle ${gesamt} Leistungen der Kfz-Werkstatt Thomas Kern in Abenberg: Wartung, HU/AU, Bremsen, Reifen, Diagnose, Motor, Karosserie, Lack, Anhängerkupplung und Standheizung. Für alle Marken.`}
+>
+  <section class="kopf hell" aria-labelledby="l-titel">
+    <div class="innen kopf__raster">
+      <p class="zahl" aria-hidden="true"><span>{gesamt}</span></p>
+      <div class="kopf__text">
+        <p class="label" data-auf>Leistungen</p>
+        <Titel id="l-titel" ebene="h1" zeilen={[`${gesamt} Leistungen.`, "*Alle Marken."]} class="kopf__titel" />
+        <p class="lead" data-auf style="--i:2">Wartung, Reparatur, Karosserie und Nachrüsten unter einem Dach. Wählen Sie eine Leistung, und das Anfrageformular ist schon ausgefüllt.</p>
+      </div>
+    </div>
+    <ol class="innen inhalt" role="list" aria-label="Kapitel">
+      {LEISTUNGEN.map((g, i) => (
+        <li data-auf style={`--i:${i}`}>
+          <a href={`#${g.id}`}>
+            <span class="nr">{String(i + 1).padStart(2, "0")}</span>
+            <span class="name">{g.titel}</span>
+            <span class="anzahl">{g.eintraege.length}</span>
+            <span class="pfeil-klein"><Pfeil /></span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <div class="kapitelwrap">
+    <nav class="index" data-index aria-label="Kapitel der Leistungen">
+      <div class="innen index__in">
+        {LEISTUNGEN.map((g) => <a href={`#${g.id}`}>{g.titel}</a>)}
+      </div>
+    </nav>
+
+    {LEISTUNGEN.map((g, i) => {
+      const k = kapitel[g.id as keyof typeof kapitel];
+      return (
+        <section id={g.id} class:list={["kap", k.dunkel ? "dunkel" : "hell"]} data-kapitel aria-labelledby={`k-${g.id}`}>
+          <div class="innen kap__raster">
+            <div class="kap__medien">
+              <div class="kap__rahmen" data-sicht>
+                {"bild" in k && k.bild && <Image src={k.bild} alt={k.alt} widths={[600, 1000, 1500]} sizes="(min-width: 1000px) 40vw, 100vw" loading="lazy" class="kap__bild" />}
+                {"video" in k && <Video id={PLAETZE.leistungenKarosserie} groesse="klein" class="kap__bild" />}
+                <span class="kap__marke" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              </div>
+            </div>
+            <div class="kap__text">
+              <p class="label">{String(i + 1).padStart(2, "0")} / {String(LEISTUNGEN.length).padStart(2, "0")}</p>
+              <h2 id={`k-${g.id}`} class="kap__titel" data-auf>{g.titel}</h2>
+              <p class="lead" data-auf style="--i:1">{k.satz}</p>
+              <ul class="liste" role="list">
+                {g.eintraege.map((e) => (
+                  <li>
+                    <a href={anfrageLink(anliegenVon[e.name])} class="eintrag">
+                      <span class="eintrag__name">{e.name}</span>
+                      <span class="eintrag__text">{e.text}</span>
+                      <span class="eintrag__los">Anfragen<span class="pfeil-klein"><Pfeil /></span></span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+      );
+    })}
+  </div>
+
+  <section class="ende dunkel" aria-labelledby="ende-titel">
+    <div class="innen ende__in">
+      <Titel id="ende-titel" zeilen={["Nicht dabei?", "*Fragen Sie trotzdem."]} class="ende__titel" />
+      <p class="lead" data-auf>Vieles, was nicht auf der Liste steht, machen wir trotzdem. Ein Anruf klärt es in einer Minute.</p>
+      <div class="knoepfe" data-auf style="--i:1">
+        <a class="pille pille--hell" href={WERKSTATT.telefonLink} data-ziel="anruf-leistungen">{WERKSTATT.telefonAnzeige}<span class="pfeil"><Pfeil /></span></a>
+        <a class="pille pille--rand" href={anfrageLink()}>Lieber schreiben</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .kopf { padding: clamp(120px, 14vw, 200px) 0 clamp(64px, 8vw, 120px); }
+  .kopf__raster { display: grid; gap: 24px; align-items: end; }
+  .zahl { font-weight: 800; font-stretch: 62%; font-size: clamp(10rem, 46vw, 30rem); line-height: .72; letter-spacing: -.06em; overflow: hidden; padding-bottom: .04em; }
+  .zahl span { display: block; }
+  :global(.js) .zahl span { animation: hoch 1.3s var(--ease-film) both .1s; }
+  @keyframes hoch { from { transform: translateY(100%); } }
+  .kopf__text { display: grid; gap: 22px; max-width: 34rem; padding-bottom: 1vw; }
+  .kopf :global(.kopf__titel) { font-size: var(--fs-h2); }
+  .inhalt { list-style: none; padding: 0; margin-top: clamp(56px, 8vw, 110px); border-top: 1px solid var(--linie-hell); display: grid; }
+  .inhalt a { display: grid; grid-template-columns: 3rem 1fr auto auto; gap: 16px; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--linie-hell); text-decoration: none; }
+  .inhalt .name { font-size: var(--fs-h3); letter-spacing: -.04em; transition: transform .6s var(--ease); }
+  .inhalt a:hover .name { transform: translateX(12px); }
+  .nr, .anzahl { font-size: var(--fs-klein); color: var(--nebel-dunkel); font-variant-numeric: tabular-nums; }
+  .pfeil-klein { display: inline-grid; width: 18px; transition: transform .5s var(--ease); }
+  .pfeil-klein :global(svg) { width: 100%; height: auto; }
+  .inhalt a:hover .pfeil-klein { transform: rotate(90deg); }
+
+  .index { position: sticky; top: 68px; z-index: 30; height: 0; }
+  .index__in { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 10px 0; }
+  .index a { flex: none; padding: 8px 14px; border-radius: 999px; font-size: .8125rem; text-decoration: none; background: rgba(238,241,240,.8); color: var(--nacht); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px var(--linie-hell); transition: background-color .3s, color .3s; }
+  .index a[aria-current] { background: var(--nacht); color: var(--weiss); box-shadow: none; }
+
+  .kap { padding: clamp(96px, 11vw, 170px) 0; }
+  .kap__raster { display: grid; gap: 40px; }
+  .kap__rahmen { --p: .5; position: relative; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 4px;
+    clip-path: inset(calc(clamp(0, .45 - var(--p), .45) * 40%) 0 0 0); }
+  .kap__rahmen :global(.kap__bild) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(calc(1.18 - var(--p) * .18)); }
+  .kap__marke { position: absolute; left: 18px; bottom: 6px; font-weight: 800; font-stretch: 62%; font-size: clamp(4rem, 9vw, 8rem); line-height: 1; color: rgba(238,241,240,.92); letter-spacing: -.05em; mix-blend-mode: overlay; }
+  .kap__text { display: grid; gap: 22px; align-content: start; }
+  .kap__titel { font-size: var(--fs-h2); }
+  .liste { list-style: none; margin: 24px 0 0; padding: 0; border-top: 1px solid var(--linie-hell); }
+  .dunkel .liste, .dunkel .eintrag { border-color: var(--linie-dunkel); }
+  .eintrag { display: grid; grid-template-columns: 1fr auto; gap: 4px 24px; padding: 22px 0; border-bottom: 1px solid var(--linie-hell); text-decoration: none; }
+  .eintrag__name { font-size: var(--fs-h3); letter-spacing: -.04em; line-height: 1.1; transition: transform .6s var(--ease); }
+  .eintrag__text { grid-column: 1; font-size: 1rem; color: var(--nebel-dunkel); }
+  .dunkel .eintrag__text { color: rgba(238,241,240,.6); }
+  .eintrag__los { grid-row: 1 / 3; grid-column: 2; align-self: center; display: inline-flex; gap: 10px; align-items: center; font-size: var(--fs-klein); opacity: .45; transition: opacity .4s, transform .6s var(--ease); }
+  .eintrag:hover .eintrag__name { transform: translateX(12px); }
+  .eintrag:hover .eintrag__los, .eintrag:focus-visible .eintrag__los { opacity: 1; transform: translateX(-6px); }
+
+  .ende { padding: clamp(110px, 13vw, 200px) 0; }
+  .ende__in { display: grid; gap: 28px; justify-items: start; }
+  .ende :global(.ende__titel) { font-size: var(--fs-riesig); line-height: .88; }
+  .ende .lead { max-width: 30ch; }
+  .knoepfe { display: flex; flex-wrap: wrap; gap: 12px; }
+  .knoepfe .pille--rand { color: var(--weiss); }
+
+  @media (min-width: 1000px) {
+    .kopf__raster { grid-template-columns: 6fr 6fr; gap: 4vw; }
+    .inhalt { grid-template-columns: repeat(4, 1fr); border-top: 0; gap: 0 24px; }
+    .inhalt a { grid-template-columns: 2.25rem 1fr auto; border-top: 1px solid var(--linie-hell); border-bottom: 0; align-items: start; }
+    .inhalt .anzahl { display: none; }
+    .inhalt .name { font-size: 1.375rem; }
+    .kap__raster { grid-template-columns: 5fr 7fr; gap: 6vw; align-items: start; }
+    .kap__medien { position: sticky; top: 130px; }
+    .kap__rahmen { aspect-ratio: auto; height: calc(100vh - 190px); max-height: 820px; }
+  }
+  @media (max-width: 999px) { .kap__rahmen { aspect-ratio: 16 / 11; } }
+  @media (max-width: 600px) { .eintrag__los { display: none; } .inhalt a { grid-template-columns: 2.25rem 1fr auto auto; } }
+</style>

@@ -6,4 +6,13 @@
 # Abhängigkeiten und Builds
 node_modules/
 dist/
+.next/
+out/
+coverage/
+/data/
+test-results/
+playwright-report/
+apps/studio/e2e/screenshots/
+*.tsbuildinfo
+next-env.d.ts
 .DS_Store
