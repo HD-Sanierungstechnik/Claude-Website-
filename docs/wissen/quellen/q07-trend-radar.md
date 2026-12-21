@@ -131,3 +131,18 @@ kostenpflichtiges ElevenLabs, älter).
 vollautomatisches Hochladen widerspricht „nichts ohne Freigabe“). „25 Claude Code plugins“ (Listicle).
 Sabrina Ramonov (ContentSkills, Grok Bot). Greg Isenberg, Nate Herk, Riley Brown (n8n, GPT Live,
 Grok Bot, Agenten-Listen): themenfremd.
+
+## 21.12.2026
+
+| Nr. | Beitrag | Creator | Einordnung |
+|---|---|---|---|
+| Q7.14 | [Remotion 5.0 License changes](https://www.remotion.dev/docs/license/5-0-changes), [Resellers](https://www.remotion.dev/docs/license/resellers) | Remotion (Hersteller) | Offizielle Lizenzseiten, Stand 19.12.2026; gefunden über die Websuche nach Remotion-Skills |
+
+**Übernommen:**
+
+| Erkenntnis | Wohin |
+|---|---|
+| Remotion-Zeile mit Lizenz 5.0 (Freelancer zählen mit, Nutzungsmeldung), HyperFrames für Kundenvideos bevorzugen | [stand-werkzeuge](../werkzeuge/stand-werkzeuge.md) |
+
+**Nicht übernommen:** Weitere Instagram-Skills (bmacbuilds, sergebulaev, Upload-Post): gleiche Funktionen
+wie der Instagram-Agent-Skill [Q7.8] bzw. automatisches Posten. HyperFrames: keine neue Version gefunden.
