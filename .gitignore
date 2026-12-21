@@ -9,7 +9,7 @@ dist/
 .next/
 out/
 coverage/
-data/
+/data/
 test-results/
 playwright-report/
 apps/studio/e2e/screenshots/
