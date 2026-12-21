@@ -6,25 +6,117 @@
   "websites": "Websites mit Claude Code (nachrangig)"
  },
  "youtube": [
-  {"handle": "claude", "channel_id": "UCV03SRZXJEz-hchIAogeJOg", "themen": ["editing", "marketing", "websites"], "warum": "offizieller Claude-Kanal"},
-  {"handle": "anthropic-ai", "channel_id": "UCrDwWp7EBBv4NwvScIpBDOA", "themen": ["marketing", "websites"], "warum": "offizieller Anthropic-Kanal"},
-  {"handle": "Remotion", "channel_id": "UCaVsYabdJzYIsJtFIho5dTw", "themen": ["editing"], "warum": "Hersteller von Remotion, offizieller Claude-Code-Skill"},
-  {"handle": "sabrina_ramonov", "channel_id": "UCiGWNa6QK6CiKPvv5-YPv8g", "themen": ["editing", "marketing"], "warum": "zeigt eigene Content-Pipeline mit Claude und Remotion"},
-  {"handle": "learnwithhasan", "channel_id": "UCbGYg_CTUBFsMhLDGTBeDvw", "themen": ["editing", "marketing"], "warum": "Open-Source-Repo für Video-Editing mit Claude Code, nachvollziehbar"},
-  {"handle": "indydevdan", "channel_id": "UC_x36zCEGilGpB1m-V4gmjg", "themen": ["editing", "marketing", "websites"], "warum": "tiefe Claude-Code-Praxis (Agenten, Skills, Hooks)"},
-  {"handle": "GregIsenberg", "channel_id": "UCPjNBjflYl0-HQtUvOx0Ibw", "themen": ["marketing"], "warum": "Gespräche mit Praktikern zu KI-Marketing und Startups"},
-  {"handle": "rileybrownai", "channel_id": "UCMcoud_ZW7cfxeIugBflSBw", "themen": ["marketing", "websites"], "warum": "praktische Claude-Code-Builds"},
-  {"handle": "nateherk", "channel_id": "UC2ojq-nuP8ceeHqiroeKhBA", "themen": ["marketing"], "warum": "Marketing-Automationen mit KI, Schritt für Schritt"}
+  {
+   "handle": "claude",
+   "channel_id": "UCV03SRZXJEz-hchIAogeJOg",
+   "themen": [
+    "editing",
+    "marketing",
+    "websites"
+   ],
+   "warum": "offizieller Claude-Kanal"
+  },
+  {
+   "handle": "anthropic-ai",
+   "channel_id": "UCrDwWp7EBBv4NwvScIpBDOA",
+   "themen": [
+    "marketing",
+    "websites"
+   ],
+   "warum": "offizieller Anthropic-Kanal"
+  },
+  {
+   "handle": "Remotion",
+   "channel_id": "UCaVsYabdJzYIsJtFIho5dTw",
+   "themen": [
+    "editing"
+   ],
+   "warum": "Hersteller von Remotion, offizieller Claude-Code-Skill"
+  },
+  {
+   "handle": "learnwithhasan",
+   "channel_id": "UCbGYg_CTUBFsMhLDGTBeDvw",
+   "themen": [
+    "editing",
+    "marketing"
+   ],
+   "warum": "Open-Source-Repo für Video-Editing mit Claude Code, nachvollziehbar"
+  },
+  {
+   "handle": "indydevdan",
+   "channel_id": "UC_x36zCEGilGpB1m-V4gmjg",
+   "themen": [
+    "editing",
+    "marketing",
+    "websites"
+   ],
+   "warum": "tiefe Claude-Code-Praxis (Agenten, Skills, Hooks)"
+  }
  ],
  "tiktok": [
-  {"handle": "benkimball.ai", "themen": ["marketing", "editing"], "warum": "zeigt konkrete Claude-Skills (Quelle des Trend-Recherche-Skills)"},
-  {"handle": "sabrina_ramonov", "themen": ["editing", "marketing"], "warum": "Kurzform zu ihrer Content-Pipeline"},
-  {"handle": "rileybrownai", "themen": ["marketing", "websites"], "warum": "Kurzform zu Claude-Code-Builds"},
-  {"handle": "gregisenberg", "themen": ["marketing"], "warum": "Kurzform zu KI-Marketing"}
+  {
+   "handle": "benkimball.ai",
+   "themen": [
+    "marketing",
+    "editing"
+   ],
+   "warum": "zeigt konkrete Claude-Skills (Quelle des Trend-Recherche-Skills)"
+  },
+  {
+   "handle": "sabrina_ramonov",
+   "themen": [
+    "editing",
+    "marketing"
+   ],
+   "warum": "Kurzform zu ihrer Content-Pipeline; zeigt fast nur noch das eigene Produkt ContentSkills, bei weiterer Wiederholung streichen"
+  },
+  {
+   "handle": "gregisenberg",
+   "themen": [
+    "marketing"
+   ],
+   "warum": "Kurzform zu KI-Marketing"
+  }
  ],
  "suchbegriffe": [
-  "claude code video editing", "claude code remotion", "claude code hyperframes", "claude code reels workflow",
-  "claude code marketing skills", "claude code content marketing automation", "claude code ads creatives",
-  "claude code seo workflow", "claude code website design"
+  "claude code video editing",
+  "claude code remotion",
+  "claude code hyperframes",
+  "claude code reels workflow",
+  "claude code marketing skills",
+  "claude code content marketing automation",
+  "claude code ads creatives",
+  "claude code seo workflow",
+  "claude code website design",
+  "claude code AEO GEO audit",
+  "claude code instagram skill",
+  "claude code social media analytics MCP"
+ ],
+ "gestrichen": [
+  {
+   "handle": "youtube:nateherk",
+   "datum": "2026-12-20",
+   "grund": "eine Woche nur Gesponsertes und Themenfremdes"
+  },
+  {
+   "handle": "youtube:rileybrownai",
+   "datum": "2026-12-20",
+   "grund": "eine Woche nur GPT-Themen, nichts zu Claude Code"
+  },
+  {
+   "handle": "tiktok:rileybrownai",
+   "datum": "2026-12-20",
+   "grund": "wie YouTube"
+  },
+  {
+   "handle": "youtube:GregIsenberg",
+   "datum": "2026-12-20",
+   "grund": "eine Woche nur Gesponsertes (Grok Bot, HubSpot); TikTok bleibt (Fund OpenAEO)"
+  },
+  {
+   "handle": "youtube:sabrina_ramonov",
+   "datum": "2026-12-20",
+   "grund": "doppelt zu TikTok, fast nur Eigenwerbung"
+  }
  ]
 }
