@@ -1,0 +1,80 @@
+---
+import { ANLIEGEN, WERKSTATT } from "../data/werkstatt";
+import Pfeil from "./Pfeil.astro";
+---
+<div class="afr dunkel" id="anfrage" data-dunkel-flaeche>
+  <div class="afr__kopf">
+    <h2 id="afr-titel" class="afr__titel">Erzählen Sie uns kurz, <em class="zwei">was los ist.</em></h2>
+    <p class="afr__text">Dauert eine Minute. Thomas Kern meldet sich und macht den Termin mit Ihnen aus. Der Termin gilt, sobald wir ihn bestätigt haben.</p>
+  </div>
+    <form action="/anfrage.php" method="post" novalidate class="form" aria-labelledby="afr-titel">
+      <fieldset>
+        <legend>Was ist zu tun?</legend>
+        <div class="chips">
+          {ANLIEGEN.map((a) => (
+            <label class="chip"><input type="checkbox" name="anliegen[]" value={a.frage} data-anliegen-box={a.id} /><span>{a.frage}</span></label>
+          ))}
+          <label class="chip"><input type="checkbox" name="anliegen[]" value="Etwas anderes" /><span>Etwas anderes</span></label>
+        </div>
+      </fieldset>
+
+      <div class="zwei-spalten">
+        <label class="feld"><span>Fahrzeug</span><input name="fahrzeug" autocomplete="off" placeholder="z. B. VW Golf 7, 2016" /></label>
+        <label class="feld"><span>Wunschtermin</span><input name="wunschtermin" placeholder="z. B. nächste Woche vormittags" /></label>
+      </div>
+      <label class="feld"><span>Was fällt Ihnen auf?</span><textarea name="nachricht" rows="3" placeholder="z. B. Beim Bremsen quietscht es vorne links."></textarea></label>
+      <div class="zwei-spalten">
+        <label class="feld"><span>Name *</span><input name="name" autocomplete="name" required /></label>
+        <label class="feld"><span>Telefon *</span><input name="telefon" type="tel" autocomplete="tel" inputmode="tel" required /></label>
+      </div>
+      <label class="feld"><span>E-Mail (optional)</span><input name="email" type="email" autocomplete="email" /></label>
+
+      <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+      <input type="hidden" name="ts" value="" data-ts />
+
+      <label class="dsgvo">
+        <input type="checkbox" name="datenschutz" value="ja" required />
+        <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage per E-Mail an die Werkstatt gehen. Mehr in der <a href="/datenschutz/">Datenschutzerklärung</a>. *</span>
+      </label>
+      <p class="fehler" data-fehler role="alert" hidden></p>
+      <button class="pille pille--hell" type="submit">Anfrage abschicken<span class="pfeil"><Pfeil /></span></button>
+    </form>
+</div>
+
+<style>
+  .afr { padding: clamp(28px, 4vw, 56px); border-radius: clamp(18px, 2vw, 28px); display: grid; gap: 36px; }
+  .afr__kopf { display: grid; gap: 14px; }
+  .afr__titel { font-size: clamp(1.9rem, 1.2rem + 2.4vw, 3.4rem); }
+  .afr__text { font-size: var(--fs-klein); color: rgba(238,241,240,.65); max-width: 46ch; }
+  .form { display: grid; gap: 30px; }
+  fieldset { border: 0; margin: 0; padding: 0; }
+  legend { font-size: var(--fs-klein); color: var(--nebel); margin-bottom: 14px; padding: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { position: relative; cursor: pointer; }
+  .chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .chip span { display: inline-flex; min-height: 42px; align-items: center; padding: 0 16px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--linie-dunkel); font-size: .9375rem; transition: background-color .3s, color .3s, box-shadow .3s; }
+  .chip:hover span { box-shadow: inset 0 0 0 1px rgba(238,241,240,.5); }
+  .chip input:checked + span { background: var(--weiss); color: var(--nacht); }
+  .chip input:focus-visible + span { outline: 2px solid var(--lampe); outline-offset: 3px; }
+  .zwei-spalten { display: grid; gap: 30px; }
+  .feld { display: grid; gap: 6px; }
+  .feld > span { font-size: var(--fs-klein); color: var(--nebel); }
+  input:not([type="checkbox"]), textarea {
+    width: 100%; font: 400 1.125rem/1.4 var(--font); color: var(--weiss); background: transparent;
+    border: 0; border-bottom: 1px solid var(--linie-dunkel); border-radius: 0; padding: 10px 0; resize: vertical;
+    transition: border-color .3s;
+  }
+  input::placeholder, textarea::placeholder { color: rgba(238,241,240,.3); }
+  input:focus, textarea:focus { outline: none; border-bottom-color: var(--weiss); }
+  input[aria-invalid="true"] { border-bottom-color: var(--lampe); }
+  .dsgvo { position: relative; display: flex; gap: 12px; font-size: var(--fs-klein); color: rgba(238,241,240,.65); line-height: 1.5; cursor: pointer; }
+  .dsgvo input { position: absolute; opacity: 0; width: 20px; height: 20px; margin: 0; }
+  .dsgvo::before { content: ""; flex: none; width: 20px; height: 20px; border-radius: 6px; box-shadow: inset 0 0 0 1px rgba(238,241,240,.5); margin-top: 1px; }
+  .dsgvo:has(input:checked)::before { background: var(--weiss) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='%230b0d0e' stroke-width='2'/%3E%3C/svg%3E") center/14px no-repeat; }
+  .dsgvo:has(input:focus-visible)::before { outline: 2px solid var(--lampe); outline-offset: 3px; }
+  .dsgvo a { color: var(--weiss); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .fehler { color: var(--lampe); font-size: var(--fs-klein); }
+  .form .pille { justify-self: start; }
+  @media (min-width: 700px) { .zwei-spalten { grid-template-columns: 1fr 1fr; } }
+</style>

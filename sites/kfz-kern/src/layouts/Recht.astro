@@ -1,0 +1,26 @@
+---
+import Base from "./Base.astro";
+interface Props { title: string; entwurf?: string; robots?: string; description?: string }
+const { title, entwurf, robots = "noindex,follow", description } = Astro.props;
+---
+<Base title={title} krume={title} description={description ?? `${title} der Kfz-Werkstatt Thomas Kern, Abenberg.`} robots={robots}>
+  <div class="recht">
+    <div class="recht__in">
+      <a class="zurueck" href="/">← Zur Startseite</a>
+      <h1>{title}</h1>
+      {entwurf && <p class="entwurf"><span class="label">Entwurf</span> {entwurf}</p>}
+      <slot />
+    </div>
+  </div>
+</Base>
+<style>
+  .recht { padding: 140px 0 120px; }
+  .recht__in { width: min(100% - 2 * var(--rand), 46rem); margin-inline: auto; }
+  .zurueck { font-size: var(--fs-klein); text-decoration: none; }
+  h1 { font-size: var(--fs-h2); margin: 28px 0 32px; }
+  .entwurf { padding: 16px 20px; border-radius: 14px; background: var(--weiss-2); box-shadow: inset 0 0 0 1px var(--linie-hell); font-size: var(--fs-klein); margin-bottom: 32px; }
+  .entwurf .label { color: var(--nacht); font-weight: 600; margin-right: 6px; }
+  .recht :global(h2) { font-size: var(--fs-h3); margin: 48px 0 12px; line-height: 1.1; }
+  .recht :global(p), .recht :global(li) { color: #3c4648; margin-bottom: 12px; }
+  .recht :global(.fehlt) { background: var(--nacht); color: var(--weiss); padding: 1px 8px; border-radius: 999px; font-size: var(--fs-klein); }
+</style>

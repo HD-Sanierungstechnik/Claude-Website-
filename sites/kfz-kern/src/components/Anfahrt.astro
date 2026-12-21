@@ -1,0 +1,71 @@
+---
+import { WERKSTATT, OEFFNUNGSZEITEN } from "../data/werkstatt";
+import Titel from "./Titel.astro";
+import Pfeil from "./Pfeil.astro";
+---
+<section class="anf hell" id="anfahrt" aria-labelledby="anf-titel">
+  <div class="innen kopf">
+    <div>
+      <p class="label">Anfahrt und Öffnungszeiten</p>
+      <Titel id="anf-titel" zeilen={["So finden", "*Sie uns."]} class="titel" />
+    </div>
+    <div class="adresse" data-auf>
+      <address>{WERKSTATT.name}<br />{WERKSTATT.strasse}<br />{WERKSTATT.plz} {WERKSTATT.ort}</address>
+      <div class="links">
+        <a class="pille" href={WERKSTATT.routeLink} target="_blank" rel="noopener">Route planen<span class="pfeil"><Pfeil /></span></a>
+        <a class="pille pille--rand" href={WERKSTATT.osmLink} target="_blank" rel="noopener">OpenStreetMap</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="innen zeiten">
+    <p class="gross" aria-hidden="true" data-auf><span>Mo–Fr</span> <span>8–18</span></p>
+    <div class="status-zeile" data-auf style="--i:1">
+      <span class="punkt" data-status-punkt></span><span data-status-text>Montag bis Freitag, 8 bis 18 Uhr</span>
+    </div>
+    <table>
+      <caption class="sr-only">Öffnungszeiten der Werkstatt</caption>
+      <tbody>
+        {OEFFNUNGSZEITEN.map((t, i) => (
+          <tr data-tag={i}>
+            <th scope="row">{t.name}</th>
+            <td>
+              {t.zeiten === null && <span class="offen">wird ergänzt</span>}
+              {t.zeiten && t.zeiten.length === 0 && <span class="zu">geschlossen</span>}
+              {t.zeiten && t.zeiten.length > 0 && t.zeiten.map((z) => <span>{z[0]}–{z[1]}</span>)}
+            </td>
+            <td class="hinw">{t.hinweis ?? ""}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<style>
+  .anf { padding: clamp(96px, 12vw, 180px) 0; background: var(--weiss-2); }
+  .kopf { display: grid; gap: 40px; align-items: end; }
+  .kopf > div:first-child { display: grid; gap: 22px; }
+  section :global(.titel) { font-size: var(--fs-h2); }
+  address { font-style: normal; font-size: var(--fs-h3); letter-spacing: -.04em; line-height: 1.12; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .zeiten { margin-top: clamp(64px, 9vw, 140px); display: grid; gap: 28px; }
+  .gross { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 4vw; font-size: var(--fs-riesig); font-weight: 500; font-stretch: 82%; letter-spacing: -.06em; line-height: .82; border-bottom: 1px solid var(--linie-hell); padding-bottom: 24px; }
+  .gross span:last-child { font-family: var(--serif); font-style: italic; font-weight: 400; font-stretch: 100%; letter-spacing: -.03em; color: var(--nebel-dunkel); }
+  .status-zeile { display: flex; align-items: center; gap: 10px; font-size: var(--fs-klein); color: #3c4648; }
+  .punkt { width: 8px; height: 8px; border-radius: 50%; background: var(--nebel); }
+  :global(.punkt[data-offen="ja"]) { background: #2fb760; box-shadow: 0 0 0 4px rgba(47,183,96,.15); }
+  :global(.punkt[data-offen="nein"]) { background: var(--lampe); }
+  table { border-collapse: collapse; width: 100%; max-width: 760px; font-variant-numeric: tabular-nums; }
+  tr { border-bottom: 1px solid var(--linie-hell); }
+  th, td { text-align: left; padding: 12px 16px 12px 0; vertical-align: top; font-weight: 400; }
+  th { width: 34%; }
+  td span { margin-right: 18px; white-space: nowrap; }
+  .zu { color: var(--nebel-dunkel); }
+  .offen { background: var(--nacht); color: var(--weiss); padding: 2px 10px; border-radius: 999px; font-size: var(--fs-klein); }
+  .hinw { color: var(--nebel-dunkel); font-size: var(--fs-klein); }
+  :global(tr.heute) th { font-weight: 600; }
+  :global(tr.heute) th::after { content: "heute"; display: block; font-size: var(--fs-klein); font-weight: 500; color: var(--lampe); }
+  @media (min-width: 900px) { .kopf { grid-template-columns: 7fr 5fr; } }
+  @media (max-width: 600px) { .hinw { display: none; } th { width: 42%; } }
+</style>

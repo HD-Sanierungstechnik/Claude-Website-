@@ -1,0 +1,87 @@
+---
+import { Image } from "astro:assets";
+import { LEISTUNGEN } from "../data/werkstatt";
+import Titel from "./Titel.astro";
+import Pfeil from "./Pfeil.astro";
+import Video from "./Video.astro";
+import { PLAETZE } from "../data/medien";
+import motor from "../assets/bilder/motorraum.jpg";
+import buehne from "../assets/bilder/unter-der-buehne.jpg";
+import felge from "../assets/bilder/felge.jpg";
+import stehend from "../assets/bilder/stehend.jpg";
+import abdeckung from "../assets/bilder/abdeckung.jpg";
+
+const zeilen = [
+  { wort: "Wartung", ziel: "wartung", text: "Inspektion nach Herstellervorgaben, Ölwechsel, Licht, Klimaservice.", bild: motor },
+  { wort: "Bremsen", ziel: "wartung", text: "Prüfung auf dem eigenen Bremsenprüfstand, Stoßdämpfer, Fahrwerk.", bild: buehne },
+  { wort: "Reifen", ziel: "wartung", text: "Wechseln, einlagern, reparieren, neu besorgen. Sommer, Winter, Allwetter.", bild: felge },
+  { wort: "Diagnose", ziel: "reparatur", text: "Fehlerspeicher, Elektrik, Elektronik, Motor und Getriebe. Alle Marken.", bild: stehend },
+  { wort: "Karosserie", ziel: "karosserie", text: "Unfallinstandsetzung, Lackierung, Smart-Repair bei kleinen Schäden.", video: true },
+  { wort: "Nachrüsten", ziel: "nachruesten", text: "Anhängerkupplung, Standheizung, Zubehör, Tuning. Mit Einbau.", bild: abdeckung },
+];
+const gesamt = LEISTUNGEN.reduce((s, g) => s + g.eintraege.length, 0);
+---
+<section class="lst dunkel" id="leistungen" data-sicht aria-labelledby="lst-titel">
+  <div class="innen kopf">
+    <p class="label">Leistungen</p>
+    <Titel id="lst-titel" zeilen={["Was wir für", "*Ihr Auto tun."]} class="titel" />
+  </div>
+
+  <ul class="zeilen-liste" role="list">
+    {zeilen.map((z, i) => (
+      <li class="zeile" data-nur-aktiv>
+        <a href={`/leistungen/#${z.ziel}`} class="zeile__link">
+          <span class="zeile__bild" aria-hidden="true">
+            {z.bild && <Image src={z.bild} alt="" widths={[800, 1600]} sizes="100vw" loading="lazy" />}
+            {z.video && <Video id={PLAETZE.leistungenKarosserie} groesse="klein" />}
+          </span>
+          <span class="innen zeile__innen">
+            <span class="nr">{String(i + 1).padStart(2, "0")}</span>
+            <span class="text">{z.text}</span>
+            <span class="wort">{z.wort}</span>
+            <span class="pfeil-gross"><Pfeil /></span>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <div class="innen alle">
+    <p class="alle__text">Dazu Licht, Klima, Auspuff, Getriebe, Standheizung und mehr.</p>
+    <a class="pille pille--hell" href="/leistungen/">Alle {gesamt} Leistungen<span class="pfeil"><Pfeil /></span></a>
+  </div>
+</section>
+
+<style>
+  .lst {
+    --p: 1;
+    position: relative; padding: clamp(96px, 12vw, 180px) 0 clamp(80px, 10vw, 140px);
+    border-radius: calc(clamp(0, 1 - var(--p) * 3, 1) * 56px) calc(clamp(0, 1 - var(--p) * 3, 1) * 56px) 0 0;
+    margin-top: -56px; z-index: 2;
+  }
+  .kopf { display: grid; gap: 22px; margin-bottom: clamp(48px, 7vw, 96px); }
+  section :global(.titel) { font-size: var(--fs-h2); }
+  .zeilen-liste { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linie-dunkel); }
+  .zeile { position: relative; border-bottom: 1px solid var(--linie-dunkel); }
+  .zeile__link { display: block; position: relative; text-decoration: none; overflow: hidden; }
+  .zeile__bild { position: absolute; inset: 0; clip-path: inset(50% 0 50% 0); transition: clip-path .9s var(--ease-film); }
+  .zeile__bild :global(img), .zeile__bild :global(video) { width: 100%; height: 100%; object-fit: cover; transform: scale(1.15); transition: transform 1.4s var(--ease); filter: brightness(.55) saturate(.9); }
+  .zeile__innen { position: relative; display: grid; grid-template-columns: 3rem 1fr auto; align-items: center; gap: 16px 24px; padding: clamp(18px, 2.4vw, 34px) 0; }
+  .nr { font-size: var(--fs-klein); color: var(--nebel); font-variant-numeric: tabular-nums; align-self: start; padding-top: .9em; }
+  .text { display: none; font-size: var(--fs-klein); line-height: 1.45; color: rgba(238,241,240,.7); max-width: 30ch; }
+  .wort { font-size: var(--fs-riesig); font-weight: 500; font-stretch: 82%; letter-spacing: -.055em; line-height: .86; transition: transform .8s var(--ease), color .5s; }
+  .pfeil-gross { width: clamp(36px, 4vw, 64px); color: var(--nebel); transition: transform .7s var(--ease), color .4s; }
+  .pfeil-gross :global(svg) { width: 100%; height: auto; }
+  .zeile:hover .zeile__bild, :global(.zeile.ist-aktiv) .zeile__bild { clip-path: inset(0 0 0 0); }
+  .zeile:hover .zeile__bild :global(img), .zeile:hover .zeile__bild :global(video), :global(.zeile.ist-aktiv) .zeile__bild :global(img) { transform: scale(1.02); }
+  .zeile:hover .wort { transform: translateX(-12px); }
+  .zeile:hover .pfeil-gross, :global(.zeile.ist-aktiv) .pfeil-gross { transform: rotate(-45deg); color: var(--weiss); }
+
+  .alle { margin-top: clamp(56px, 7vw, 100px); display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between; }
+  .alle__text { font-size: var(--fs-lead); letter-spacing: -.02em; color: rgba(238,241,240,.75); max-width: 30ch; }
+  @media (min-width: 1100px) {
+    .zeile__innen { grid-template-columns: 3rem minmax(0, 1fr) auto auto; }
+    .text { display: block; }
+  }
+  @media (max-width: 1099px) { .zeile__innen { grid-template-columns: 2.25rem 1fr auto; } }
+</style>

@@ -1,0 +1,49 @@
+---
+// Kontakt: Handeln. Kein Bild im Einstieg: links die Nummer in Riesenschrift mit Live-Status,
+// rechts sofort das Formular. Darunter Anfahrt und Öffnungszeiten.
+import Base from "../layouts/Base.astro";
+import Anfrage from "../components/Anfrage.astro";
+import Anfahrt from "../components/Anfahrt.astro";
+import { WERKSTATT } from "../data/werkstatt";
+---
+<Base
+  title="Kontakt: Termin, Anfrage und Anfahrt"
+  krume="Kontakt"
+  description="Kfz-Werkstatt Thomas Kern, Kleinabenberg C 9, 91183 Abenberg. Telefon 09178 9961448. Termin anfragen, Öffnungszeiten Mo–Fr 8–12 und 12:45–18 Uhr, Anfahrt."
+>
+  <section class="kontakt hell" aria-labelledby="k-titel">
+    <div class="innen raster">
+      <div class="links">
+        <p class="label" data-auf>Kontakt</p>
+        <h1 id="k-titel" class="nummer">
+          <span class="sr-only">Kontakt. Telefon: </span>
+          <a href={WERKSTATT.telefonLink} data-ziel="anruf-kontakt"><span class="n1">09178</span> <span class="n2">996 14 48</span></a>
+        </h1>
+        <p class="status" data-auf><span class="punkt" data-status-punkt aria-hidden="true"></span><span data-status-text>Montag bis Freitag, 8 bis 18 Uhr</span></p>
+        <p class="lead" data-auf style="--i:1">Am Telefon geht es am schnellsten. Lieber schreiben? Das Formular dauert eine Minute.</p>
+        <p class="mail" data-auf style="--i:2"><a href={`mailto:${WERKSTATT.email}`}>{WERKSTATT.email}</a></p>
+      </div>
+      <Anfrage />
+    </div>
+  </section>
+  <Anfahrt />
+</Base>
+
+<style>
+  .kontakt { padding: clamp(110px, 12vw, 170px) 0 clamp(80px, 10vw, 140px); }
+  .raster { display: grid; gap: 56px; }
+  .links { display: grid; gap: 24px; align-content: start; }
+  .nummer { font-size: clamp(3.6rem, 17vw, 9.5rem); font-weight: 600; font-stretch: 75%; letter-spacing: -.055em; line-height: .86; }
+  .nummer a { text-decoration: none; display: grid; }
+  .nummer .n2 { font-family: var(--serif); font-style: italic; font-weight: 400; font-stretch: 100%; letter-spacing: -.02em; color: var(--nebel-dunkel); transition: color .4s; }
+  .nummer a:hover .n2 { color: var(--nacht); }
+  .status { display: flex; gap: 10px; align-items: center; font-size: var(--fs-klein); }
+  .punkt { width: 9px; height: 9px; border-radius: 50%; background: var(--nebel); }
+  :global(.punkt[data-offen="ja"]) { background: #2fb45e; box-shadow: 0 0 0 4px rgba(47,180,94,.18); }
+  .lead { max-width: 28ch; }
+  .mail a { font-size: 1.125rem; }
+  @media (min-width: 1100px) {
+    .raster { grid-template-columns: 5fr 7fr; gap: 5vw; align-items: start; }
+    .links { position: sticky; top: 120px; }
+  }
+</style>
