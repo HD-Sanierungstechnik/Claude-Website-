@@ -19,6 +19,12 @@ unterscheidet. Das spart Wiederholung, macht Texte passender und bleibt bei eine
 | Erlaubte Aussagen | Belegbare Zahlen, Zertifikate, echte Bewertungen |
 | Freigegebenes Material | Fotos, Videos, Logo, mit Rechten und Einwilligungen |
 
+**In Claude Projects [Q7.15]:** Der Kontextordner kann auch ein Claude-Projekt pro Kunde sein. Dateien
+und Kennzahlen gehören in das Projekt, dazu eine Projektanweisung wie „Nenne keine Fakten ohne Quelle.“,
+die dann für jeden neuen Thread gilt. Mehrere Recherchen (Branchenartikel, Wettbewerber, beste Kanäle)
+laufen parallel als eigene Threads, auch über Nacht. Ergebnisse vor der Nutzung stichprobenartig an den
+Quellen prüfen.
+
 **Datenschutz [eigen]:** Interne Angaben und personenbezogene Daten nie in ein öffentliches Repository
 legen. Kundenordner gehören in einen privaten Speicher.
 
