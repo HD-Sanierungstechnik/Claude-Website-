@@ -146,3 +146,36 @@ Grok Bot, Agenten-Listen): themenfremd.
 
 **Nicht übernommen:** Weitere Instagram-Skills (bmacbuilds, sergebulaev, Upload-Post): gleiche Funktionen
 wie der Instagram-Agent-Skill [Q7.8] bzw. automatisches Posten. HyperFrames: keine neue Version gefunden.
+
+## 22.12.2026
+
+| Nr. | Beitrag | Creator | Einordnung |
+|---|---|---|---|
+| Q7.15 | [Claude Projects: drei Aufgaben über Nacht](https://www.tiktok.com/@sabrina_ramonov/video/7721799273154727199) | Sabrina Ramonov | Funktion stimmt mit der Projekt-Beta überein; Tipp zur Projektanweisung brauchbar |
+| Q7.16 | [Introducing Claude Opus 5.6 and Sonnet 5.6](https://www.anthropic.com/news/claude-opus-5-6), [Short](https://www.youtube.com/shorts/hSEQpCT99fA) | Anthropic | Offiziell, 21.12.2026 |
+
+**Übernommen:**
+
+| Erkenntnis | Wohin |
+|---|---|
+| Kundenkontext als Claude-Projekt mit Projektanweisung „keine Fakten ohne Quelle“, Recherchen parallel | [marketing-mit-claude](../workflows/marketing-mit-claude.md) |
+| Opus 5.6 / Sonnet 5.6 in der Claude-Code-Zeile | [stand-werkzeuge](../werkzeuge/stand-werkzeuge.md) |
+
+**Nicht übernommen:** Ben Kimball „4 Dinge im Creator-Profil für Markendeals“ (für Creator, nicht für
+Handwerksbetriebe), „1 Million Tokens bei Usage-Limit“ und Rabattcode-Video (Werbung). Sabrina Ramonov
+(ContentSkills, ChatGPT-Bewerbung). IndyDevDan (Modellvergleich mit RuneScape).
+
+## 23.12.2026
+
+| Nr. | Beitrag | Creator | Einordnung |
+|---|---|---|---|
+| Q7.17 | [5 Claude-Code-Effekte mit ContentSkills](https://www.tiktok.com/@sabrina_ramonov/video/7722232226024312078) | Sabrina Ramonov (Blotato) | Herstellerwerbung, Befehle aber konkret benannt; selbst noch nicht getestet |
+
+**Übernommen:**
+
+| Erkenntnis | Wohin |
+|---|---|
+| ContentSkills `/effects` mit benannten Looks, Eignung für Handwerkskunden | [stand-werkzeuge](../werkzeuge/stand-werkzeuge.md) |
+
+**Nicht übernommen:** Captions-App (#ad, Werbung). Sabrina Ramonov „Cheat Code“ und „PIN-Diebstahl“
+(themenfremd). Claude-Kanal: Gespräche ohne Editing- oder Marketing-Bezug.
